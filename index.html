@@ -53,11 +53,15 @@
   .btn.ghost:hover{background:var(--ink);color:#fff}
   .btn[disabled]{background:#bbb;border-color:#bbb;cursor:not-allowed}
 
-  /* marquee */
-  .marquee{border-block:2px solid var(--line);background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;padding:10px 0;font-size:18px}
-  .marquee div{display:inline-block;animation:mq 30s linear infinite}
-  @keyframes mq{to{transform:translateX(-50%)}}
-  @media(prefers-reduced-motion:reduce){.marquee div{animation:none}}
+  /* イラストのパレード（右から左へ流れる） */
+  .parade{position:relative;height:170px;overflow:hidden;margin:10px 0}
+  .parade .pi{position:absolute;left:0;bottom:10px;will-change:transform}
+  .parade .pi img{display:block;height:100%;width:auto;animation:var(--mv) var(--d) ease-in-out var(--dl) infinite alternate}
+  @keyframes hop{0%{transform:translateY(0) rotate(-2deg)}100%{transform:translateY(-8px) rotate(2deg)}}
+  @keyframes sway{0%{transform:rotate(-3deg)}100%{transform:rotate(3deg)}}
+  @keyframes fly{0%{transform:translateY(-10px) rotate(-4deg)}100%{transform:translateY(12px) rotate(5deg)}}
+  @media(max-width:640px){.parade{height:120px}}
+  .about .sign{margin-top:18px;font-weight:700;text-align:right}
 
   /* sections */
   section{max-width:1200px;margin:auto;padding:88px 24px}
@@ -128,7 +132,7 @@
   .game-entry{display:flex;align-items:center;gap:24px;flex-wrap:wrap;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:18px 24px;max-width:760px;text-decoration:none;transition:transform .15s, box-shadow .15s}
   .game-entry:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
   .game-entry .cards{display:flex;gap:8px}
-  .game-entry .cards i{width:64px;height:64px;border:2px solid var(--line);border-radius:8px;background:var(--ink);background-image:radial-gradient(circle at 30% 30%,#333 0 18%,transparent 19%),radial-gradient(circle at 75% 70%,#333 0 14%,transparent 15%)}
+  .game-entry .cards i{width:64px;height:64px;border:2px solid var(--line);border-radius:8px;background:var(--card) url(images/illust/card-face.webp) center/auto 72% no-repeat}
   .game-entry .cards i.up{background:#fff3cd;border-color:var(--accent);padding:4px}
   .game-entry .cards img{width:100%;height:100%;object-fit:contain}
   .game-entry .txt b{display:block;font-size:22px}
@@ -242,10 +246,7 @@
   <div class="hero-img"><img id="heroImg" src="images/cutout/all-2.webp?v=5" alt="ペイントしたヘルメット作品6個"></div>
 </div>
 
-<div class="marquee en" aria-hidden="true"><div>
-  PAINTED HELMET ✦ HAND PAINTED ✦ ONE OF A KIND ✦ ART STUDIO CHIPPER ✦ PAINTED HELMET ✦ HAND PAINTED ✦ ONE OF A KIND ✦ ART STUDIO CHIPPER ✦&nbsp;
-  PAINTED HELMET ✦ HAND PAINTED ✦ ONE OF A KIND ✦ ART STUDIO CHIPPER ✦ PAINTED HELMET ✦ HAND PAINTED ✦ ONE OF A KIND ✦ ART STUDIO CHIPPER ✦&nbsp;
-</div></div>
+<div class="parade" id="parade" aria-hidden="true"></div>
 
 <section id="works">
   <div class="head"><h2 class="hand big"><img src="images/lettering/ojizo-helmet-black.webp" alt="おじぞうさんヘルメット" width="1000" height="425"></h2><p>ヘルメット一覧</p></div>
@@ -288,6 +289,7 @@
     <div>
       <p>わたしは山形出身なのですが、通学路にお地蔵さんなのかお釈迦さまの石像がいくつかあった。その前を通る時は、落ち葉や石をお供えして手をあわせていた。なんとなく、それらの石像は自分の登下校を見守ってくれているような気がしていた。</p>
       <p>現在、子育てしていると、「神様、仏様、どうか、この子をお守りください」と思うことが多々ある。それが、このお地蔵さんをつくったきっかけです。</p>
+      <p class="sign">artstudio chipper　藤原千尋</p>
     </div>
   </div>
 </section>
@@ -314,7 +316,7 @@
 <section id="guide">
   <div class="head"><h2 class="hand"><img src="images/lettering/konyu-no-nagare-black.webp" alt="購入の流れ" width="900" height="211"></h2></div>
   <ol class="flow hand-flow">
-    <li><h4><img src="images/lettering/step1-black.webp" alt="1 作品をえらぶ" width="1237" height="187"></h4></li>
+    <li><h4><img src="images/lettering/step1-black.webp" alt="1 作品をえらぶ" width="1237" height="187"></h4><p>好きな色のヘルメットを選んでください。</p></li>
     <li><h4><img src="images/lettering/step2-black.webp" alt="2 お問いあわせ" width="1088" height="192"></h4><p>「購入する」ボタンから、申し込みフォームにご記入ください。</p></li>
     <li><h4><img src="images/lettering/step3-black.webp" alt="3 お支払い" width="915" height="201"></h4><p>折り返し、お支払い方法と送料（発送の場合）をご案内します。</p></li>
     <li><h4><img src="images/lettering/step4-black.webp" alt="4 発送" width="723" height="189"></h4><p>ご入金確認後、丁寧に梱包してお届けします。アトリエでのお引き取りもできます（その場で現金払いOK）。</p></li>
@@ -494,6 +496,85 @@
   document.getElementById("y").textContent = new Date().getFullYear();
   document.getElementById("heroImg").src = SHOP.heroImage || (PRODUCTS[0] && PRODUCTS[0].images[0]);
 
+
+
+  // ===== イラストのパレード：右から左へ、少しずつランダムに流す =====
+  (function(){
+    const box = document.getElementById("parade");
+    if (!box || !box.animate) return;
+    const P = "images/illust/";
+    // h: 帯の高さに対する大きさ、mv: 動き方
+    const GROUND = [
+      {f:"jizo1",h:.5,mv:"sway"},{f:"jizo2",h:.4,mv:"sway"},{f:"jizo3",h:.5,mv:"sway"}];
+    const SKY = [{f:"butterfly",h:.22,mv:"fly"}];
+    const SIZE = {house1:[198,260],house2:[227,260],house3:[171,260],house4:[206,260],flower1:[138,260],flower2:[183,260],lion:[429,260],"net-kid":[231,260],"dog-walk":[300,260],bird:[480,229],butterfly:[180,260],jizo1:[199,260],jizo2:[306,260],jizo3:[184,260]};
+    const rnd = (a,b) => a + Math.random()*(b-a);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // 同じ絵が画面に2つ出ないよう、いま出ている絵は選ばない（全部出ていたら null）
+    const onScreen = new Set();
+    const picker = list => () => { const c = list.filter(it => !onScreen.has(it.f)); return c.length ? c[Math.floor(Math.random()*c.length)] : null; };
+    const nextG = picker(GROUND), nextS = picker(SKY);
+
+    function spawn(it, sky, startAt){
+      const H = box.clientHeight, W = box.clientWidth;
+      const h = Math.round(H * it.h * rnd(.85,1.12)), w = Math.round(h * SIZE[it.f][0] / SIZE[it.f][1]);
+      const d = document.createElement("div"); d.className = "pi";
+      d.style.height = h + "px"; d.style.width = w + "px";
+      if (sky){ d.style.bottom = "auto"; d.style.top = Math.round(rnd(4, H*.12)) + "px"; }
+      d.innerHTML = `<img src="${P}${it.f}.webp" alt="">`;
+      const im = d.firstChild;
+      im.style.setProperty("--mv", it.mv);
+      im.style.setProperty("--d", rnd(.5,1.4).toFixed(2) + "s");
+      im.style.setProperty("--dl", (-rnd(0,1.4)).toFixed(2) + "s");
+      box.appendChild(d);
+      const speed = sky ? rnd(70,110) : 55;           // 1秒に進む px（地面はそろえて追い越しなし）
+      const dist = W + w, dur = dist / speed * 1000;
+      const a = d.animate([{transform:`translateX(${W}px)`},{transform:`translateX(${-w}px)`}], {duration:dur, easing:"linear"});
+      if (startAt) a.currentTime = startAt * dur;
+      onScreen.add(it.f);
+      a.onfinish = () => { d.remove(); onScreen.delete(it.f); };
+      if (document.hidden) a.pause();
+      return {w, speed};
+    }
+    function lane(next, sky){
+      // 最初から帯が埋まっているように、左から順に並べておく
+      let x = rnd(0, 120);
+      const W = box.clientWidth;
+      while (x < W){
+        const it = next(); if (!it) break;
+        const H = box.clientHeight;
+        const h = H*it.h, w = h*SIZE[it.f][0]/SIZE[it.f][1];
+        const dist = W + w; spawn(it, sky, (W - x)/dist);
+        x += w + (sky ? rnd(260,520) : rnd(140,360));
+      }
+      // 並べた最後の絵が右端から出きったころに、次を右端から出す
+      // 画面が見えていない間はタイマーも止める（戻ったときにすき間ができないように）
+      let due = performance.now() + Math.max(0, x - W) / (sky ? 90 : 55) * 1000 + (sky ? rnd(0,3000) : 0), t = null;
+      function arm(){ clearTimeout(t); t = setTimeout(loop, Math.max(0, due - performance.now())); }
+      function loop(){
+        if (document.hidden) return;
+        const it = next();
+        if (!it){ due = performance.now() + 500; arm(); return; }   // 全部出ているときは少し待つ
+        const r = spawn(it, sky, 0);
+        const gap = sky ? rnd(260,620) : rnd(140,360);
+        due = performance.now() + (r.w + gap) / r.speed * 1000; arm();
+      }
+      let hiddenAt = 0;
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden){ hiddenAt = performance.now(); clearTimeout(t); }
+        else { due += performance.now() - hiddenAt; arm(); }
+      });
+      arm();
+    }
+    if (reduce){
+      // 動きを減らす設定の人には、止まった絵を並べるだけ
+      GROUND.forEach(it => { const im = document.createElement("img"); im.src = P+it.f+".webp"; im.alt=""; im.style.cssText = `height:${Math.round(box.clientHeight*it.h)}px;margin:0 14px;vertical-align:bottom`; box.appendChild(im); });
+      box.style.whiteSpace = "nowrap"; return;
+    }
+    document.addEventListener("visibilitychange", () => box.getAnimations({subtree:true}).forEach(a => document.hidden ? a.pause() : a.play()));
+    lane(nextG, false);
+    setTimeout(() => lane(nextS, true), 1500);
+  })();
 
   // ===== あみだくじ =====
   (function(){

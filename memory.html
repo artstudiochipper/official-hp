@@ -61,8 +61,8 @@
   .mem-card{display:block;width:100%;border:0;background:none;padding:0;cursor:pointer;font-family:inherit;position:relative}
   .mem-card::before{content:"";display:block;padding-top:100%}   /* 正方形にする */
   .mem-card .face{position:absolute;top:0;left:0;width:100%;height:100%;border:2px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center}
-  .mem-card .back{background:var(--ink);color:var(--bg);font-family:"Archivo Black";font-size:26px;background-image:radial-gradient(circle at 30% 30%,#333 0 18%,transparent 19%),radial-gradient(circle at 75% 70%,#333 0 14%,transparent 15%)}
-  .mem-card:hover .back{background-color:#2a2a2a}
+  .mem-card .back{background:var(--card,#fffdf8) url(images/illust/card-face.webp) center/auto 72% no-repeat}
+  .mem-card:hover .back{background-color:#fff3cd}
   .mem-card .front{background:#ece8df;flex-direction:column;padding:6px;visibility:hidden}
   .mem-card.open .front,.mem-card.done .front{visibility:visible}
   .mem-card.open .back,.mem-card.done .back{visibility:hidden}
@@ -138,7 +138,7 @@
       deck.forEach(c => {
         const b = document.createElement("button");
         b.type = "button"; b.className = "mem-card"; b.setAttribute("aria-label", "うらのカード");
-        b.innerHTML = `<div class="face back">?</div><div class="face front"><img src="${c.src}" alt="">${c.h ? `<img class="hand-name" src="${c.h}" alt="${c.t}">` : `<span>${c.t}</span>`}</div>`;
+        b.innerHTML = `<div class="face back"></div><div class="face front"><img src="${c.src}" alt="">${c.h ? `<img class="hand-name" src="${c.h}" alt="${c.t}">` : `<span>${c.t}</span>`}</div>`;
         b.onclick = () => flip(b, c);
         grid.appendChild(b);
       });
