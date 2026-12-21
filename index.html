@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CHIPPER HELMET | アートスタジオチッパー</title>
 <meta name="description" content="アートスタジオチッパーが古いヘルメットに手描きでペイントした、飾って楽しむ一点もののアート作品を紹介・販売しています。">
-<link rel="icon" href="images/cutout/yellow-1.webp">
+<link rel="icon" href="images/cutout/yellow-1.webp?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
@@ -32,8 +32,8 @@
 
   /* hero */
   .hero{max-width:1200px;margin:auto;padding:72px 24px 56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
-  .hero h1{font-size:clamp(56px,10vw,132px);line-height:.88}
-  .hero h1 span{color:var(--accent)}
+  .hero h1{margin:0;line-height:0}
+  .hero h1 img{width:100%;max-width:620px;height:auto}
   .hero p{margin-top:24px;font-size:17px;font-weight:700;max-width:30em}
   .hero .btn{margin-top:28px}
   .hero-img{aspect-ratio:1;border:2px solid var(--line);border-radius:50% 50% 8px 8px;overflow:hidden;background:#ece8df}
@@ -57,6 +57,9 @@
   .head{display:flex;align-items:baseline;gap:16px;margin-bottom:36px;flex-wrap:wrap}
   .head h2{font-size:clamp(36px,6vw,64px);line-height:1}
   .head p{font-weight:700;color:var(--sub)}
+  .head h2.hand{line-height:0}
+  .head h2.hand img{height:clamp(44px,7vw,76px);width:auto}
+  .head h2.hand.big img{height:clamp(90px,13vw,150px)}
 
   /* filter */
   .filter{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap}
@@ -99,6 +102,15 @@
   .hero-note{font-size:13px!important;font-weight:700;color:var(--sub);margin-top:12px!important}
   .m-body .note{font-size:12px;color:var(--sub)}
   .close{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:var(--card);font-size:20px;cursor:pointer;z-index:2}
+  .m-img .main{cursor:zoom-in}
+  .zoom-hint{font-size:11px;font-weight:700;color:var(--sub);padding:0 8px 8px}
+  #lb{max-width:none;max-height:none;width:100vw;height:100vh;border:0;border-radius:0;background:rgba(242,239,232,.97);padding:0}
+  #lb::backdrop{background:rgba(20,20,20,.6)}
+  #lb .lb-in{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+  #lb img{max-width:88vw;max-height:84vh;object-fit:contain;cursor:zoom-out}
+  #lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:var(--card);font-size:22px;cursor:pointer}
+  #lb .prev{left:16px} #lb .next{right:16px}
+  #lb .count{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-weight:700;font-size:13px;color:var(--sub)}
   @media(max-width:700px){.m{grid-template-columns:1fr}.m-img{border-right:0;border-bottom:2px solid var(--line)}}
 
   /* about */
@@ -154,12 +166,12 @@
 
 <div class="hero">
   <div>
-    <h1 class="en">PAINTED<br><span>HELMET</span><br>SHOP.</h1>
+    <h1><img src="images/lettering/helmet-ya-san-black.webp" alt="ヘルメット屋さん" width="1400" height="860"></h1>
     <p>役目を終えたヘルメットを、毎日ながめたくなるアートに。<br>アートスタジオチッパーが一つずつ手で描いた、世界にひとつだけのヘルメット作品。</p>
-    <p class="hero-note">※ 飾って楽しむ観賞用の作品です。保護帽（ヘルメット）としての基準は満たしていないため、かぶって身を守る用途には使えません。</p>
+    <p class="hero-note">※ 保護帽（ヘルメット）としての基準は満たしていないため、かぶって身を守る用途には使えません。飾ったり、かぶったりして楽しんでください。</p>
     <a href="#works" class="btn">作品を見る →</a>
   </div>
-  <div class="hero-img"><img id="heroImg" src="images/cutout/all-2.webp" alt="ペイントしたヘルメット作品6個"></div>
+  <div class="hero-img"><img id="heroImg" src="images/cutout/all-2.webp?v=3" alt="ペイントしたヘルメット作品6個"></div>
 </div>
 
 <div class="marquee en" aria-hidden="true"><div>
@@ -168,7 +180,7 @@
 </div></div>
 
 <section id="works">
-  <div class="head"><h2 class="en">WORKS</h2><p>作品一覧 — すべて一点ものです</p></div>
+  <div class="head"><h2 class="hand big"><img src="images/lettering/ojizo-helmet-black.webp" alt="おじぞうさんヘルメット" width="1000" height="425"></h2><p>作品一覧 — すべて一点ものです</p></div>
   <div class="filter" role="group" aria-label="絞り込み">
     <button class="on" data-f="all">すべて</button>
     <button data-f="available">販売中</button>
@@ -190,7 +202,7 @@
 </section>
 
 <section id="guide">
-  <div class="head"><h2 class="en">HOW TO BUY</h2><p>ご購入の流れ</p></div>
+  <div class="head"><h2 class="hand"><img src="images/lettering/konyu-no-nagare-black.webp" alt="購入の流れ" width="900" height="211"></h2><p class="en">HOW TO BUY</p></div>
   <ol class="flow">
     <li><h4>作品を選ぶ</h4><p>作品をクリックして、写真・サイズ・価格をご確認ください。</p></li>
     <li><h4>お問い合わせ</h4><p>「購入する」ボタンから作品名を添えてご連絡ください。</p></li>
@@ -201,7 +213,7 @@
     <strong>ご注意</strong>
     <ul>
       <li>すべて手描きの一点ものです。写真と実物で色味が少し異なる場合があります。</li>
-      <li><strong>観賞用のアート作品です。</strong>ベースには製造から年数のたった古いヘルメットを使い、塗装を施しているため、保護帽（ヘルメット）としての基準は満たしていません。防災・作業・乗車など、頭を守る目的でかぶらないでください。</li>
+      <li>ベースには製造から年数のたった古いヘルメットを使い、塗装を施しています。<strong>保護帽（ヘルメット）としての基準は満たしていないため、かぶって身を守る用途には使えません。</strong>防災・作業・乗車などには使わず、飾ったり、かぶったりして楽しんでください。</li>
       <li>防災用のヘルメットが必要な方は、別途、基準を満たした新しい製品をご用意ください。</li>
       <li>作品の性質上、お客様都合による返品・交換はお受けしておりません。</li>
     </ul>
@@ -210,20 +222,20 @@
 
 <section class="contact" id="contact">
   <div class="inner">
-    <div class="head"><h2 class="en">CONTACT</h2><p>ご購入・オーダーのご相談はこちら</p></div>
+    <div class="head"><h2 class="hand"><img src="images/lettering/otoiawase-white.webp" alt="おといあわせ" width="900" height="195"></h2><p>ご購入・オーダーのご相談はこちら</p></div>
     <div class="btns" id="contactBtns"></div>
 
     <details class="law">
       <summary>特定商取引法に基づく表記</summary>
       <dl>
         <dt>販売業者</dt><dd>アートスタジオチッパー</dd>
-        <dt>運営責任者</dt><dd>（要記入）</dd>
-        <dt>所在地</dt><dd>（要記入。請求があれば遅滞なく開示する旨の記載も可）</dd>
-        <dt>電話番号</dt><dd>（要記入。請求があれば遅滞なく開示する旨の記載も可）</dd>
+        <dt>運営責任者</dt><dd>藤原千尋</dd>
+        <dt>所在地</dt><dd>北海道江別市4条7丁目6-2</dd>
+        <dt>電話番号</dt><dd>080-2817-4662</dd>
         <dt>メールアドレス</dt><dd id="lawMail"></dd>
         <dt>販売価格</dt><dd>各作品ページに記載（税込）</dd>
         <dt>商品代金以外の費用</dt><dd>送料（地域により異なります。ご注文時にご案内します）、振込手数料</dd>
-        <dt>支払方法</dt><dd>（要記入：銀行振込 など）</dd>
+        <dt>支払方法</dt><dd>銀行振込</dd>
         <dt>支払時期</dt><dd>ご注文確定後、7日以内</dd>
         <dt>引渡時期</dt><dd>ご入金確認後、7日以内に発送</dd>
         <dt>返品・交換</dt><dd>商品の性質上、お客様都合による返品はお受けできません。破損・誤送の場合は到着後7日以内にご連絡ください。</dd>
@@ -237,20 +249,28 @@
 <dialog id="modal">
   <button class="close" aria-label="閉じる" onclick="modal.close()">×</button>
   <div class="m">
-    <div class="m-img"><img class="main" id="mImg" alt=""><div class="thumbs" id="mThumbs"></div></div>
+    <div class="m-img"><img class="main" id="mImg" alt="" title="クリックで拡大"><div class="thumbs" id="mThumbs"></div><div class="zoom-hint">写真をクリックすると大きく見られます</div></div>
     <div class="m-body">
       <span id="mBadge"></span>
       <h3 id="mTitle"></h3>
       <div class="price" id="mPrice"></div>
       <p id="mText"></p>
       <dl class="spec" id="mSpec"></dl>
-      <p class="m-warn">観賞用のアート作品です。保護帽としての基準は満たしていないため、頭を守る目的ではお使いいただけません。</p>
+      <p class="m-warn">※ 保護帽（ヘルメット）としての基準は満たしていないため、かぶって身を守る用途には使えません。飾ったり、かぶったりして楽しんでください。</p>
       <div class="actions" id="mActions"></div>
     </div>
   </div>
 </dialog>
 
-<script src="products.js?v=20261221-5"></script>
+<dialog id="lb" aria-label="写真の拡大表示">
+  <button class="close" aria-label="閉じる" onclick="lb.close()">×</button>
+  <div class="lb-in"><img id="lbImg" alt=""></div>
+  <button class="nav prev" aria-label="前の写真">←</button>
+  <button class="nav next" aria-label="次の写真">→</button>
+  <div class="count" id="lbCount"></div>
+</dialog>
+
+<script src="products.js?v=20261221-10"></script>
 <script>
   const yen = n => n == null ? "ASK" : "¥" + n.toLocaleString("ja-JP");
   const priceHtml = (n, note) => n == null ? `<span style="font-size:.8em">価格はお問い合わせください</span>` : `${yen(n)}<small>${note}</small>`;
@@ -283,13 +303,13 @@
   function open(i){
     const p = PRODUCTS[i];
     const img = document.getElementById("mImg");
-    img.src = p.images[0]; img.alt = p.title;
+    img.src = p.images[0]; img.alt = p.title; cur = {p, k:0};
     const th = document.getElementById("mThumbs");
     th.innerHTML = "";
     if (p.images.length > 1) p.images.forEach((src,k) => {
       const t = document.createElement("img");
       t.src = src; t.className = k===0 ? "on" : "";
-      t.onclick = () => { img.src = src; th.querySelectorAll("img").forEach(x=>x.className=""); t.className="on"; };
+      t.onclick = () => { cur.k = k; img.src = src; th.querySelectorAll("img").forEach(x=>x.className=""); t.className="on"; };
       th.appendChild(t);
     });
     document.getElementById("mBadge").innerHTML = `<span class="badge ${p.status}" style="position:static">${LABEL[p.status]}</span>`;
@@ -311,6 +331,31 @@
     modal.showModal();
   }
   modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+
+  // lightbox
+  let cur = null;
+  const lb = document.getElementById("lb"), lbImg = document.getElementById("lbImg");
+  function lbShow(){
+    const n = cur.p.images.length;
+    cur.k = (cur.k + n) % n;
+    lbImg.src = cur.p.images[cur.k]; lbImg.alt = `${cur.p.title}（${cur.k+1}/${n}）`;
+    document.getElementById("lbCount").textContent = n > 1 ? `${cur.k+1} / ${n}` : "";
+    lb.querySelectorAll(".nav").forEach(b => b.hidden = n < 2);
+  }
+  function lbStep(d){
+    cur.k += d; lbShow();
+    document.getElementById("mImg").src = cur.p.images[cur.k];
+    document.querySelectorAll("#mThumbs img").forEach((x,j) => x.className = j===cur.k ? "on" : "");
+  }
+  document.getElementById("mImg").onclick = () => { if (cur){ lbShow(); lb.showModal(); } };
+  lbImg.onclick = () => lb.close();
+  lb.querySelector(".prev").onclick = () => lbStep(-1);
+  lb.querySelector(".next").onclick = () => lbStep(1);
+  lb.addEventListener("click", e => { if (e.target === lb || e.target.classList.contains("lb-in")) lb.close(); });
+  lb.addEventListener("keydown", e => { if (e.key==="ArrowLeft") lbStep(-1); if (e.key==="ArrowRight") lbStep(1); });
+  let tx = null;
+  lb.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
+  lb.addEventListener("touchend", e => { if (tx==null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) lbStep(dx < 0 ? 1 : -1); tx = null; });
 
   document.querySelectorAll(".filter button").forEach(b => b.onclick = () => {
     document.querySelectorAll(".filter button").forEach(x => x.classList.remove("on"));
