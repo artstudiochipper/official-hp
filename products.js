@@ -16,7 +16,7 @@ const PRODUCTS = [
     title: "YELLOW（仮）",
     price: 6600,
     status: "available",
-    images: ["images/yellow-1.jpg", "images/yellow-2.jpg", "images/yellow-3.jpg", "images/yellow-4.jpg"],
+    images: ["images/cutout/yellow-1.webp", "images/cutout/yellow-2.webp", "images/cutout/yellow-3.webp", "images/cutout/yellow-4.webp"],
     size: "フリー（頭囲 55–62cm 目安）（要確認）",
     base: "古いヘルメット（DICプラスチック製）に塗装。保護帽の基準は満たしていません",
     text: "（仮の説明）黄色のヘルメットに、ねむる顔と赤・オレンジ・紫の木々。",
@@ -26,7 +26,7 @@ const PRODUCTS = [
     title: "CHOCOLATE（仮）",
     price: 6600,
     status: "available",
-    images: ["images/brown-1.jpg", "images/brown-2.jpg", "images/brown-3.jpg", "images/brown-4.jpg"],
+    images: ["images/cutout/brown-1.webp", "images/cutout/brown-2.webp", "images/cutout/brown-3.webp", "images/cutout/brown-4.webp"],
     size: "フリー（頭囲 55–62cm 目安）（要確認）",
     base: "古いヘルメット（DICプラスチック製）に塗装。保護帽の基準は満たしていません",
     text: "（仮の説明）こげ茶のヘルメットに、ねむる顔と青・緑・紫の茂み、小さな星。",
@@ -36,7 +36,7 @@ const PRODUCTS = [
     title: "PINK（仮）",
     price: 6600,
     status: "available",
-    images: ["images/pink-1.jpg", "images/pink-2.jpg", "images/pink-3.jpg", "images/pink-4.jpg"],
+    images: ["images/cutout/pink-1.webp", "images/cutout/pink-2.webp", "images/cutout/pink-3.webp", "images/cutout/pink-4.webp"],
     size: "フリー（頭囲 55–62cm 目安）（要確認）",
     base: "古いヘルメット（DICプラスチック製）に塗装。保護帽の基準は満たしていません",
     text: "（仮の説明）ピンクのヘルメットに、ねむる顔と赤・黄・紫の木々。",
@@ -46,7 +46,7 @@ const PRODUCTS = [
     title: "BLUE（仮）",
     price: 6600,
     status: "available",
-    images: ["images/blue-1.jpg", "images/blue-2.jpg", "images/blue-3.jpg", "images/blue-4.jpg"],
+    images: ["images/cutout/blue-1.webp", "images/cutout/blue-2.webp", "images/cutout/blue-3.webp", "images/cutout/blue-4.webp"],
     size: "フリー（頭囲 55–62cm 目安）（要確認）",
     base: "古いヘルメット（DICプラスチック製）に塗装。保護帽の基準は満たしていません",
     text: "（仮の説明）青のヘルメットに、ねむる顔と緑・紫・黄色のしましまの木々。",
@@ -56,7 +56,7 @@ const PRODUCTS = [
     title: "GREEN（仮）",
     price: 6600,
     status: "available",
-    images: ["images/green-1.jpg", "images/green-2.jpg", "images/green-3.jpg", "images/green-4.jpg"],
+    images: ["images/cutout/green-1.webp", "images/cutout/green-2.webp", "images/cutout/green-3.webp", "images/cutout/green-4.webp"],
     size: "フリー（頭囲 55–62cm 目安）（要確認）",
     base: "古いヘルメット（DICプラスチック製）に塗装。保護帽の基準は満たしていません",
     text: "（仮の説明）緑のヘルメットに、ねむる顔と紫・黄色・青の木々。",
@@ -66,7 +66,7 @@ const PRODUCTS = [
     title: "RED（仮）",
     price: 6600,
     status: "available",
-    images: ["images/red-1.jpg", "images/red-2.jpg", "images/red-3.jpg", "images/red-4.jpg"],
+    images: ["images/cutout/red-1.webp", "images/cutout/red-2.webp", "images/cutout/red-3.webp", "images/cutout/red-4.webp"],
     size: "フリー（頭囲 55–62cm 目安）（要確認）",
     base: "古いヘルメット（DICプラスチック製）に塗装。保護帽の基準は満たしていません",
     text: "（仮の説明）赤のヘルメットに、ねむる顔と紫・黄色・オレンジの木々。",
@@ -79,5 +79,5 @@ const SHOP = {
   email: "chihiro19800530@gmail.com", // 購入・問い合わせ用メール
   instagram: "",                    // 例: "art_studio_chipper"（@なし）。空なら非表示
   formUrl: "",                     // Googleフォームなど。空なら非表示
-  heroImage: "images/all-1.jpg"     // トップの大きな写真
+  heroImage: "images/cutout/all-2.webp"     // トップの大きな写真
 };

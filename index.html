@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CHIPPER HELMET | アートスタジオチッパー</title>
 <meta name="description" content="アートスタジオチッパーが古いヘルメットに手描きでペイントした、飾って楽しむ一点もののアート作品を紹介・販売しています。">
-<link rel="icon" href="images/yellow-1.jpg">
+<link rel="icon" href="images/cutout/yellow-1.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@
   .hero p{margin-top:24px;font-size:17px;font-weight:700;max-width:30em}
   .hero .btn{margin-top:28px}
   .hero-img{aspect-ratio:1;border:2px solid var(--line);border-radius:50% 50% 8px 8px;overflow:hidden;background:#ece8df}
-  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .hero-img img{width:100%;height:100%;object-fit:contain;padding:8%}
   @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:40px}.hero-img{max-width:360px}}
 
   .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border:2px solid var(--ink);border-radius:999px;cursor:pointer;font-size:15px;font-family:inherit;transition:.15s}
@@ -68,7 +68,8 @@
   .card{background:var(--card);border:2px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;text-align:left;font-family:inherit;color:inherit;transition:transform .15s, box-shadow .15s}
   .card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
   .card .ph{position:relative;aspect-ratio:4/3;background:#ece8df;border-bottom:2px solid var(--line)}
-  .card .ph img{width:100%;height:100%;object-fit:cover}
+  .card .ph img{width:100%;height:100%;object-fit:contain;padding:6% 8%;transition:transform .2s}
+  .card:hover .ph img{transform:scale(1.04) rotate(-2deg)}
   .card.sold .ph img{filter:grayscale(.8);opacity:.6}
   .badge{position:absolute;top:12px;left:12px;font-family:"Archivo Black";font-size:12px;padding:4px 10px;border-radius:999px;background:var(--accent);color:#fff}
   .badge.sold{background:var(--ink)}
@@ -83,9 +84,9 @@
   dialog::backdrop{background:rgba(20,20,20,.6)}
   .m{display:grid;grid-template-columns:1fr 1fr}
   .m-img{background:#ece8df;border-right:2px solid var(--line)}
-  .m-img .main{aspect-ratio:4/3;width:100%;object-fit:cover}
+  .m-img .main{aspect-ratio:4/3;width:100%;object-fit:contain;padding:6%}
   .thumbs{display:flex;gap:6px;padding:8px}
-  .thumbs img{width:56px;height:56px;object-fit:cover;border:2px solid transparent;border-radius:4px;cursor:pointer}
+  .thumbs img{width:56px;height:56px;object-fit:contain;padding:3px;background:#f6f3ec;border:2px solid transparent;border-radius:4px;cursor:pointer}
   .thumbs img.on{border-color:var(--ink)}
   .m-body{padding:32px 28px;display:flex;flex-direction:column;gap:14px}
   .m-body h3{font-family:"Archivo Black";font-weight:400;font-size:30px;line-height:1.1}
@@ -158,7 +159,7 @@
     <p class="hero-note">※ 飾って楽しむ観賞用の作品です。保護帽（ヘルメット）としての基準は満たしていないため、かぶって身を守る用途には使えません。</p>
     <a href="#works" class="btn">作品を見る →</a>
   </div>
-  <div class="hero-img"><img id="heroImg" src="images/all-1.jpg" alt="ペイントしたヘルメット作品6個"></div>
+  <div class="hero-img"><img id="heroImg" src="images/cutout/all-2.webp" alt="ペイントしたヘルメット作品6個"></div>
 </div>
 
 <div class="marquee en" aria-hidden="true"><div>
@@ -249,7 +250,7 @@
   </div>
 </dialog>
 
-<script src="products.js?v=20261221-3"></script>
+<script src="products.js?v=20261221-5"></script>
 <script>
   const yen = n => n == null ? "ASK" : "¥" + n.toLocaleString("ja-JP");
   const priceHtml = (n, note) => n == null ? `<span style="font-size:.8em">価格はお問い合わせください</span>` : `${yen(n)}<small>${note}</small>`;
