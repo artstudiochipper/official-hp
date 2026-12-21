@@ -7,7 +7,7 @@
   status   : "available"（販売中） / "sold"（SOLD OUT） / "reserved"（商談中）
   images   : 写真のファイル名（images フォルダに入れる）。1枚目が一覧に出ます
   size     : サイズ表記
-  base     : ベースのヘルメット（メーカー・型番・検定の有無など）
+  base     : ベースのヘルメット（メーカー・基準を満たさない旨など）
   text     : 作品の説明
   buyUrl   : BASE・STORES などの商品ページURL。空なら「お問い合わせで購入」になります
 */
@@ -18,7 +18,7 @@ const PRODUCTS = [
     status: "available",
     images: ["images/yellow-1.jpg", "images/yellow-2.jpg", "images/yellow-3.jpg", "images/yellow-4.jpg"],
     size: "フリー（頭囲 55–62cm 目安）（要確認）",
-    base: "防災用安全ヘルメット（メーカー・型番 要記入）",
+    base: "古いヘルメット（DICプラスチック製）に塗装。保護帽の基準は満たしていません",
     text: "（仮の説明）黄色のヘルメットに、ねむる顔と赤・オレンジ・紫の木々。",
     buyUrl: ""
   },
@@ -28,7 +28,7 @@ const PRODUCTS = [
     status: "available",
     images: ["images/brown-1.jpg", "images/brown-2.jpg", "images/brown-3.jpg", "images/brown-4.jpg"],
     size: "フリー（頭囲 55–62cm 目安）（要確認）",
-    base: "防災用安全ヘルメット（メーカー・型番 要記入）",
+    base: "古いヘルメット（DICプラスチック製）に塗装。保護帽の基準は満たしていません",
     text: "（仮の説明）こげ茶のヘルメットに、ねむる顔と青・緑・紫の茂み、小さな星。",
     buyUrl: ""
   },
@@ -38,7 +38,7 @@ const PRODUCTS = [
     status: "available",
     images: ["images/pink-1.jpg", "images/pink-2.jpg", "images/pink-3.jpg", "images/pink-4.jpg"],
     size: "フリー（頭囲 55–62cm 目安）（要確認）",
-    base: "防災用安全ヘルメット（メーカー・型番 要記入）",
+    base: "古いヘルメット（DICプラスチック製）に塗装。保護帽の基準は満たしていません",
     text: "（仮の説明）ピンクのヘルメットに、ねむる顔と赤・黄・紫の木々。",
     buyUrl: ""
   },
@@ -48,7 +48,7 @@ const PRODUCTS = [
     status: "available",
     images: ["images/blue-1.jpg", "images/blue-2.jpg", "images/blue-3.jpg", "images/blue-4.jpg"],
     size: "フリー（頭囲 55–62cm 目安）（要確認）",
-    base: "防災用安全ヘルメット（メーカー・型番 要記入）",
+    base: "古いヘルメット（DICプラスチック製）に塗装。保護帽の基準は満たしていません",
     text: "（仮の説明）青のヘルメットに、ねむる顔と緑・紫・黄色のしましまの木々。",
     buyUrl: ""
   },
@@ -58,7 +58,7 @@ const PRODUCTS = [
     status: "available",
     images: ["images/green-1.jpg", "images/green-2.jpg", "images/green-3.jpg", "images/green-4.jpg"],
     size: "フリー（頭囲 55–62cm 目安）（要確認）",
-    base: "防災用安全ヘルメット（メーカー・型番 要記入）",
+    base: "古いヘルメット（DICプラスチック製）に塗装。保護帽の基準は満たしていません",
     text: "（仮の説明）緑のヘルメットに、ねむる顔と紫・黄色・青の木々。",
     buyUrl: ""
   },
@@ -68,7 +68,7 @@ const PRODUCTS = [
     status: "available",
     images: ["images/red-1.jpg", "images/red-2.jpg", "images/red-3.jpg", "images/red-4.jpg"],
     size: "フリー（頭囲 55–62cm 目安）（要確認）",
-    base: "防災用安全ヘルメット（メーカー・型番 要記入）",
+    base: "古いヘルメット（DICプラスチック製）に塗装。保護帽の基準は満たしていません",
     text: "（仮の説明）赤のヘルメットに、ねむる顔と紫・黄色・オレンジの木々。",
     buyUrl: ""
   }
