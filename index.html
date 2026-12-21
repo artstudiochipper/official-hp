@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CHIPPER HELMET | アートスタジオチッパー</title>
 <meta name="description" content="アートスタジオチッパーが手描きでペイントした防災用安全ヘルメット。一点ものの作品を紹介・販売しています。">
-<link rel="icon" href="images/sample-1.svg">
+<link rel="icon" href="images/yellow-1.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
@@ -67,7 +67,7 @@
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px}
   .card{background:var(--card);border:2px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;text-align:left;font-family:inherit;color:inherit;transition:transform .15s, box-shadow .15s}
   .card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
-  .card .ph{position:relative;aspect-ratio:1;background:#ece8df;border-bottom:2px solid var(--line)}
+  .card .ph{position:relative;aspect-ratio:4/3;background:#ece8df;border-bottom:2px solid var(--line)}
   .card .ph img{width:100%;height:100%;object-fit:cover}
   .card.sold .ph img{filter:grayscale(.8);opacity:.6}
   .badge{position:absolute;top:12px;left:12px;font-family:"Archivo Black";font-size:12px;padding:4px 10px;border-radius:999px;background:var(--accent);color:#fff}
@@ -83,7 +83,7 @@
   dialog::backdrop{background:rgba(20,20,20,.6)}
   .m{display:grid;grid-template-columns:1fr 1fr}
   .m-img{background:#ece8df;border-right:2px solid var(--line)}
-  .m-img .main{aspect-ratio:1;width:100%;object-fit:cover}
+  .m-img .main{aspect-ratio:4/3;width:100%;object-fit:cover}
   .thumbs{display:flex;gap:6px;padding:8px}
   .thumbs img{width:56px;height:56px;object-fit:cover;border:2px solid transparent;border-radius:4px;cursor:pointer}
   .thumbs img.on{border-color:var(--ink)}
@@ -155,7 +155,7 @@
     <p>もしもの備えを、毎日ながめたくなるアートに。<br>アートスタジオチッパーが一つずつ手で描いた、世界にひとつだけの防災ヘルメット。</p>
     <a href="#works" class="btn">作品を見る →</a>
   </div>
-  <div class="hero-img"><img id="heroImg" src="images/sample-1.svg" alt="ペイントした防災ヘルメット"></div>
+  <div class="hero-img"><img id="heroImg" src="images/all-1.jpg" alt="ペイントした防災ヘルメット6個"></div>
 </div>
 
 <div class="marquee en" aria-hidden="true"><div>
@@ -248,7 +248,8 @@
 
 <script src="products.js"></script>
 <script>
-  const yen = n => "¥" + n.toLocaleString("ja-JP");
+  const yen = n => n == null ? "ASK" : "¥" + n.toLocaleString("ja-JP");
+  const priceHtml = (n, note) => n == null ? `<span style="font-size:.8em">価格はお問い合わせください</span>` : `${yen(n)}<small>${note}</small>`;
   const LABEL = {available:"ON SALE", sold:"SOLD OUT", reserved:"商談中"};
   const grid = document.getElementById("grid");
   const modal = document.getElementById("modal");
@@ -269,7 +270,7 @@
       c.innerHTML = `
         <div class="ph"><img src="${p.images[0]}" alt="${p.title}" loading="lazy">
           <span class="badge ${p.status}">${LABEL[p.status]}</span></div>
-        <div class="info"><h3>${p.title}</h3><span class="price">${yen(p.price)}<small>税込</small></span></div>`;
+        <div class="info"><h3>${p.title}</h3><span class="price">${p.price == null ? "<small>価格はお問い合わせ</small>" : yen(p.price) + "<small>税込</small>"}</span></div>`;
       c.onclick = () => open(i);
       grid.appendChild(c);
     });
@@ -289,7 +290,7 @@
     });
     document.getElementById("mBadge").innerHTML = `<span class="badge ${p.status}" style="position:static">${LABEL[p.status]}</span>`;
     document.getElementById("mTitle").textContent = p.title;
-    document.getElementById("mPrice").innerHTML = `${yen(p.price)}<small>税込・送料別</small>`;
+    document.getElementById("mPrice").innerHTML = priceHtml(p.price, "税込・送料別") + (p.price ? `<div style="font-size:13px;font-weight:700;color:var(--sub)">（本体 ${yen(Math.round(p.price/1.1))}＋税）</div>` : "");
     document.getElementById("mText").textContent = p.text;
     document.getElementById("mSpec").innerHTML =
       [["サイズ",p.size],["ベース",p.base]].filter(r=>r[1]).map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
@@ -319,7 +320,7 @@
     + (SHOP.instagram ? `<a class="btn" href="https://www.instagram.com/${SHOP.instagram}/" target="_blank" rel="noopener">Instagram</a>` : "");
   document.getElementById("lawMail").textContent = SHOP.email;
   document.getElementById("y").textContent = new Date().getFullYear();
-  if (PRODUCTS[0]) document.getElementById("heroImg").src = PRODUCTS[0].images[0];
+  document.getElementById("heroImg").src = SHOP.heroImage || (PRODUCTS[0] && PRODUCTS[0].images[0]);
 
   render("all");
 </script>
