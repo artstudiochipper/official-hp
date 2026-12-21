@@ -7,7 +7,7 @@
   status   : "available"（販売中） / "sold"（SOLD OUT） / "reserved"（商談中）
   images   : 写真のファイル名（images フォルダに入れる）。1枚目が一覧に出ます
   size     : サイズ表記
-  base     : ベースのヘルメット（メーカー・型など）
+  base     : ベースのヘルメット（メーカー・型番・検定の有無など）
   text     : 作品の説明
   buyUrl   : BASE・STORES などの商品ページURL。空なら「お問い合わせで購入」になります
 */
@@ -17,8 +17,8 @@ const PRODUCTS = [
     price: 38000,
     status: "available",
     images: ["images/sample-1.svg"],
-    size: "M（57–58cm）",
-    base: "ジェットヘルメット",
+    size: "フリー（頭囲 55–62cm 目安）",
+    base: "防災用安全ヘルメット",
     text: "（仮の説明）太陽と点々をモチーフに、手描きで仕上げた一点もの。",
     buyUrl: ""
   },
@@ -27,8 +27,8 @@ const PRODUCTS = [
     price: 42000,
     status: "available",
     images: ["images/sample-2.svg"],
-    size: "L（59–60cm）",
-    base: "ジェットヘルメット",
+    size: "フリー（頭囲 55–62cm 目安）",
+    base: "防災用安全ヘルメット",
     text: "（仮の説明）",
     buyUrl: ""
   },
@@ -37,8 +37,8 @@ const PRODUCTS = [
     price: 45000,
     status: "reserved",
     images: ["images/sample-3.svg"],
-    size: "M（57–58cm）",
-    base: "ハーフヘルメット",
+    size: "フリー（頭囲 55–62cm 目安）",
+    base: "防災用安全ヘルメット",
     text: "（仮の説明）",
     buyUrl: ""
   },
@@ -47,8 +47,8 @@ const PRODUCTS = [
     price: 36000,
     status: "available",
     images: ["images/sample-4.svg"],
-    size: "フリー",
-    base: "ジェットヘルメット",
+    size: "フリー（頭囲 55–62cm 目安）",
+    base: "防災用安全ヘルメット",
     text: "（仮の説明）",
     buyUrl: ""
   },
@@ -57,8 +57,8 @@ const PRODUCTS = [
     price: 40000,
     status: "sold",
     images: ["images/sample-5.svg"],
-    size: "M（57–58cm）",
-    base: "ジェットヘルメット",
+    size: "フリー（頭囲 55–62cm 目安）",
+    base: "防災用安全ヘルメット",
     text: "（仮の説明）",
     buyUrl: ""
   },
@@ -67,8 +67,8 @@ const PRODUCTS = [
     price: 38000,
     status: "available",
     images: ["images/sample-6.svg"],
-    size: "L（59–60cm）",
-    base: "ジェットヘルメット",
+    size: "フリー（頭囲 55–62cm 目安）",
+    base: "防災用安全ヘルメット",
     text: "（仮の説明）",
     buyUrl: ""
   }
