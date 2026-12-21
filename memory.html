@@ -20,6 +20,13 @@
   a{color:inherit}
   img{max-width:100%;display:block}
   .en{font-family:"Archivo Black",sans-serif;letter-spacing:.02em}
+  /* 手書きの文字（ロゴ・メニュー） */
+  .hand-logo img{display:block;height:30px;width:auto}
+  .hand-logo img.sub{height:15px;margin-bottom:6px;opacity:.75}
+  nav a.hand-nav{display:inline-block;vertical-align:middle}
+  nav a.hand-nav img{display:block;height:22px;width:auto}
+  nav a.hand-nav:hover img{opacity:.6}
+  @media(max-width:640px){.hand-logo img{height:18px} .hand-logo img.sub{height:9px;margin-bottom:4px} nav{white-space:nowrap} nav a.hand-nav{margin-left:10px} nav a.hand-nav img{height:14px}}
   header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
   .bar{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
   .logo{text-decoration:none;font-size:20px;line-height:1}
@@ -44,6 +51,7 @@
   .back{display:inline-block;margin-bottom:24px;font-weight:700;text-decoration:none;color:var(--sub)}
   .back:hover{color:var(--accent)}
   h1{font-size:clamp(30px,5vw,48px);font-weight:900;line-height:1.25}
+  h1.hand-h1 img{display:block;height:clamp(46px,7vw,78px);width:auto;max-width:100%;margin:4px 0 6px}
   .lead{font-weight:700;color:var(--sub);margin:10px 0 22px}
   .mem-box{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:18px;max-width:760px}
   .mem-stat{display:flex;gap:20px;flex-wrap:wrap;font-weight:700;font-size:14px;color:var(--sub);margin-bottom:14px}
@@ -61,9 +69,13 @@
   .mem-card.flip{animation:flip .3s}
   @keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
   .mem-card .front img{width:100%;height:78%;object-fit:contain}
+  .mem-card .front img.hand-name{height:18px;width:auto;max-width:80%;object-fit:contain;margin-top:2px;flex:none}
   .mem-card .front span{font-family:"Archivo Black";font-size:11px;margin-top:2px}
   .mem-card.done .front{background:#fff3cd;border-color:var(--accent)}
   .mem-card.miss{animation:shake .35s}
+  .mem-oops{height:0;overflow:visible;text-align:center;font-weight:900;color:var(--accent);font-size:18px;opacity:0;position:relative;top:-4px;pointer-events:none}
+  .mem-oops.show{animation:oops 1.6s ease forwards}
+  @keyframes oops{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
   @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
   .mem-result{margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .mem-result strong{font-size:18px}
@@ -75,20 +87,21 @@
 <body>
 <header>
   <div class="bar">
-    <a href="index.html" class="logo en">CHIPPER HELMET<small>アートスタジオチッパー</small></a>
+    <a href="index.html" class="logo hand-logo"><img class="sub" src="images/lettering/art-studio-chipper-line-black.webp" alt="アートスタジオチッパー" width="2407" height="290"><img src="images/lettering/helmet-yasan-kana-black.webp" alt="ヘルメットやさん" width="1048" height="139"></a>
     <nav>
-      <a href="index.html#works">作品</a>
-      <a href="index.html#game">ゲームコーナー</a>
+      <a href="index.html#works" class="hand-nav"><img src="images/lettering/helmet-black.webp" alt="ヘルメット" width="822" height="168"></a>
+      <a href="index.html#game" class="hand-nav"><img src="images/lettering/game-corner-black.webp" alt="ゲームコーナー" width="954" height="182"></a>
     </nav>
   </div>
 </header>
 
 <section>
   <a class="back" href="index.html#game">← ゲームコーナーにもどる</a>
-  <h1>ヘルメット神経衰弱</h1>
-  <p class="lead">カードを2枚めくってね。顔の向きがちがっても、同じ色のおじぞうさんならそろうよ。</p>
+  <h1 class="hand-h1"><img src="images/lettering/helmet-shinkeisuijaku-black.webp" alt="ヘルメット神経衰弱" width="1783" height="275"></h1>
+  <p class="lead">カードを2枚めくってね。顔の向きがちがっても、同じ色のおじぞうさんならそろうよ。<br>まちがえたら、そろえたカードもぜんぶうらに戻って、さいしょから。カードの場所は変わらないので、おぼえておこう！</p>
   <div class="mem-box">
-    <div class="mem-stat"><span>めくった回数 <b id="memMoves">0</b></span><span>そろった <b id="memPairs">0</b> / <b id="memTotal">0</b></span><span>時間 <b id="memTime">0:00</b></span></div>
+    <div class="mem-stat"><span>めくった回数 <b id="memMoves">0</b></span><span>そろった <b id="memPairs">0</b> / <b id="memTotal">0</b></span><span>やり直し <b id="memRetry">0</b></span><span>時間 <b id="memTime">0:00</b></span></div>
+    <div class="mem-oops" id="memOops" aria-live="polite"></div>
     <div class="mem-grid" id="memGrid"></div>
     <div class="mem-result" id="memResult"><button class="btn ghost" id="memAgain" type="button">はじめから</button></div>
   </div>
@@ -100,22 +113,23 @@
 
 <footer>© <span id="y"></span> ART STUDIO CHIPPER</footer>
 
-<script src="products.js?v=20261221-13"></script>
+<script src="products.js?v=20261221-15"></script>
 <script>
   // ===== ヘルメット神経衰弱 =====
   (function(){
     const grid = document.getElementById("memGrid"), res = document.getElementById("memResult");
     const $ = id => document.getElementById(id);
-    let first = null, lock = false, moves = 0, pairs = 0, total = 0, t0 = 0, timer = null;
+    let first = null, lock = false, moves = 0, pairs = 0, total = 0, t0 = 0, timer = null, retry = 0;
     function fmt(s){ return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
     function tick(){ $("memTime").textContent = fmt(Math.floor((Date.now()-t0)/1000)); }
     function build(){
-      clearInterval(timer); timer = null; first = null; lock = false; moves = 0; pairs = 0;
+      clearInterval(timer); timer = null; first = null; lock = false; moves = 0; pairs = 0; retry = 0;
+      $("memRetry").textContent = 0; $("memOops").classList.remove("show");
       res.querySelectorAll(":scope > :not(#memAgain)").forEach(e=>e.remove());
       const deck = [];
       PRODUCTS.forEach((p,i) => {
         const a = p.images[0], b = p.images[2] || p.images[1] || p.images[0];   // 顔が左向き・右向き
-        deck.push({k:i, src:a, t:p.title}, {k:i, src:b, t:p.title});
+        deck.push({k:i, src:a, t:p.title, h:p.hand}, {k:i, src:b, t:p.title, h:p.hand});
       });
       total = deck.length/2;
       for (let i=deck.length-1; i>0; i--){ const j = Math.floor(Math.random()*(i+1)); [deck[i],deck[j]] = [deck[j],deck[i]]; }
@@ -124,7 +138,7 @@
       deck.forEach(c => {
         const b = document.createElement("button");
         b.type = "button"; b.className = "mem-card"; b.setAttribute("aria-label", "うらのカード");
-        b.innerHTML = `<div class="face back">?</div><div class="face front"><img src="${c.src}" alt=""><span>${c.t}</span></div>`;
+        b.innerHTML = `<div class="face back">?</div><div class="face front"><img src="${c.src}" alt="">${c.h ? `<img class="hand-name" src="${c.h}" alt="${c.t}">` : `<span>${c.t}</span>`}</div>`;
         b.onclick = () => flip(b, c);
         grid.appendChild(b);
       });
@@ -149,15 +163,25 @@
       } else {
         lock = true;
         setTimeout(() => { [f.b, b].forEach(x => x.classList.add("miss")); }, 350);
-        setTimeout(() => { [f.b, b].forEach(x => { x.classList.remove("miss"); turn(x, false); x.dataset.up = ""; x.setAttribute("aria-label","うらのカード"); }); setTimeout(() => lock = false, 300); }, 1100);
+        // まちがえたら、そろえたカードも全部うらに戻して最初から（並びはそのまま）
+        setTimeout(() => {
+          retry++; $("memRetry").textContent = retry;
+          pairs = 0; $("memPairs").textContent = 0;
+          const oops = $("memOops"); oops.textContent = "ざんねん！さいしょから"; oops.classList.remove("show"); void oops.offsetWidth; oops.classList.add("show");
+          grid.querySelectorAll(".mem-card").forEach(x => {
+            if (!(x === f.b || x === b || x.classList.contains("done"))) return;
+            x.classList.remove("miss", "done"); turn(x, false); x.dataset.up = ""; x.setAttribute("aria-label","うらのカード");
+          });
+          setTimeout(() => lock = false, 350);
+        }, 1100);
       }
     }
     function clear(){
       clearInterval(timer); timer = null; tick();
       const sec = Math.floor((Date.now()-t0)/1000);
-      const rank = moves <= total+2 ? "すごい！記憶の達人！" : moves <= total*2 ? "おみごと！" : "よくがんばりました！";
+      const rank = retry === 0 ? "すごい！一発クリア！" : retry <= 3 ? "おみごと！" : "よくがんばりました！";
       const msg = document.createElement("strong");
-      msg.textContent = `クリア！ ${moves}回・${fmt(sec)}　${rank}`;
+      msg.textContent = `クリア！ やり直し${retry}回・${fmt(sec)}　${rank}`;
       res.prepend(msg);
     }
     $("memAgain").onclick = build;

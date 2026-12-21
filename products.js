@@ -14,6 +14,8 @@
 const PRODUCTS = [
   {
     title: "YELLOW",
+    ja: "イエロー",   // 申し込みフォームの「希望のヘルメット」と同じ名前
+    hand: "images/lettering/c-yellow-black.webp", // 手書きの名前
     price: 6600,
     status: "available",
     images: ["images/cutout/yellow-1.webp?v=5", "images/cutout/yellow-2.webp?v=5", "images/cutout/yellow-3.webp?v=5", "images/cutout/yellow-4.webp?v=5"],
@@ -24,6 +26,8 @@ const PRODUCTS = [
   },
   {
     title: "CHOCOLATE",
+    ja: "チョコレート",   // 申し込みフォームの「希望のヘルメット」と同じ名前
+    hand: "images/lettering/c-chocolate-black.webp", // 手書きの名前
     price: 6600,
     status: "available",
     images: ["images/cutout/brown-1.webp?v=4", "images/cutout/brown-2.webp?v=4", "images/cutout/brown-3.webp?v=4", "images/cutout/brown-4.webp?v=4"],
@@ -34,6 +38,8 @@ const PRODUCTS = [
   },
   {
     title: "PINK",
+    ja: "ピンク",   // 申し込みフォームの「希望のヘルメット」と同じ名前
+    hand: "images/lettering/c-pink-black.webp", // 手書きの名前
     price: 6600,
     status: "available",
     images: ["images/cutout/pink-4.webp?v=4", "images/cutout/pink-2.webp?v=4", "images/cutout/pink-1.webp?v=4", "images/cutout/pink-3.webp?v=4"],
@@ -44,6 +50,8 @@ const PRODUCTS = [
   },
   {
     title: "BLUE",
+    ja: "ブルー",   // 申し込みフォームの「希望のヘルメット」と同じ名前
+    hand: "images/lettering/c-blue-black.webp", // 手書きの名前
     price: 6600,
     status: "available",
     images: ["images/cutout/blue-1.webp?v=4", "images/cutout/blue-2.webp?v=4", "images/cutout/blue-3.webp?v=4", "images/cutout/blue-4.webp?v=4"],
@@ -54,6 +62,8 @@ const PRODUCTS = [
   },
   {
     title: "GREEN",
+    ja: "グリーン",   // 申し込みフォームの「希望のヘルメット」と同じ名前
+    hand: "images/lettering/c-green-black.webp", // 手書きの名前
     price: 6600,
     status: "available",
     images: ["images/cutout/green-1.webp?v=4", "images/cutout/green-2.webp?v=4", "images/cutout/green-3.webp?v=4", "images/cutout/green-4.webp?v=4"],
@@ -64,6 +74,8 @@ const PRODUCTS = [
   },
   {
     title: "RED",
+    ja: "レッド",   // 申し込みフォームの「希望のヘルメット」と同じ名前
+    hand: "images/lettering/c-red-black.webp", // 手書きの名前
     price: 6600,
     status: "available",
     images: ["images/cutout/red-1.webp?v=4", "images/cutout/red-2.webp?v=4", "images/cutout/red-3.webp?v=4", "images/cutout/red-4.webp?v=4"],
@@ -77,6 +89,8 @@ const PRODUCTS = [
 /* 問い合わせ先（ここを本物に書きかえる） */
 const SHOP = {
   email: "chihiro19800530@gmail.com", // 購入・問い合わせ用メール
+  // 購入申し込みフォーム（Googleフォーム）。末尾に色の名前（ja）をつけて開く
+  orderForm: "https://docs.google.com/forms/d/e/1FAIpQLSdC9K9kkgsHVHYO2guFfzK0tPFLA0rewA9z_qzppcWVR_BvYg/viewform?usp=pp_url&entry.2088234959=",
   instagram: "",                    // 例: "art_studio_chipper"（@なし）。空なら非表示
   formUrl: "",                     // Googleフォームなど。空なら非表示
   heroImage: "images/cutout/all-2.webp?v=5"     // トップの大きな写真

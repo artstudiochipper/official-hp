@@ -8,7 +8,7 @@
 <link rel="icon" href="images/cutout/yellow-1.webp?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Gochi+Hand&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#f3f0e8; --ink:#141414; --sub:#6b665c; --line:#141414;
@@ -22,6 +22,13 @@
   .en{font-family:"Archivo Black",sans-serif;letter-spacing:.02em}
 
   /* header */
+  /* 手書きの文字（ロゴ・メニュー） */
+  .hand-logo img{display:block;height:30px;width:auto}
+  .hand-logo img.sub{height:15px;margin-bottom:6px;opacity:.75}
+  nav a.hand-nav{display:inline-block;vertical-align:middle}
+  nav a.hand-nav img{display:block;height:22px;width:auto}
+  nav a.hand-nav:hover img{opacity:.6}
+  @media(max-width:640px){.hand-logo img{height:18px} .hand-logo img.sub{height:9px;margin-bottom:4px} nav{white-space:nowrap} nav a.hand-nav{margin-left:10px} nav a.hand-nav img{height:14px}}
   header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
   .bar{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
   .logo{text-decoration:none;font-size:20px;line-height:1}
@@ -72,10 +79,12 @@
   .card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
   .card .ph{position:relative;aspect-ratio:4/3;background:#ece8df;border-bottom:2px solid var(--line)}
   .card .ph img{width:100%;height:100%;object-fit:contain;padding:6% 8%;transition:transform .2s}
-  .card:hover .ph img{transform:scale(1.04) rotate(-2deg)}
-  .card.sold .ph img{filter:grayscale(.8);opacity:.6}
+  .card:hover .ph img:not(.badge-hand){transform:scale(1.04) rotate(-2deg)}
+  .card.sold .ph img:not(.badge-hand){filter:grayscale(.8);opacity:.6}
   .badge{position:absolute;top:12px;left:12px;font-family:"Archivo Black";font-size:12px;padding:4px 10px;border-radius:999px;background:var(--accent);color:#fff}
   .badge.sold{background:var(--ink)}
+  .card .ph img.badge-hand,.badge-hand{position:absolute;top:8px;left:8px;width:58px;height:auto;padding:0;object-fit:contain;transform:rotate(-6deg);pointer-events:none}
+  .badge-hand.static{position:static;width:72px;display:block}
   .badge.reserved{background:#fff;color:var(--ink);border:2px solid var(--ink)}
   .card .info{padding:16px 18px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
   .card h3{font-family:"Archivo Black";font-size:18px;font-weight:400}
@@ -86,17 +95,18 @@
   #amida .lead{font-weight:700;color:var(--sub);margin-bottom:20px}
   .amida-box{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:20px 12px 24px;max-width:760px}
   .amida-box svg{width:100%;height:auto;display:block;overflow:visible}
-  .amida-box .rail{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+  .amida-box .rail{stroke:var(--ink);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
   .amida-box .rung{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
   .amida-box .trail{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-  .amida-box .dot{fill:var(--accent)}
+  .amida-box .dot{pointer-events:none}
   .amida-box .start{cursor:pointer}
-  .amida-box .start circle{fill:var(--ink);transition:transform .15s}
-  .amida-box .start text{fill:#fff;font-family:"Archivo Black";font-size:15px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-  .amida-box .start:hover circle{fill:var(--accent)}
+  .amida-box .start circle.hit{fill:var(--card,#fffdf6)}
+  .amida-box .start image{transition:transform .15s;transform-box:fill-box;transform-origin:center}
+  .amida-box .start:hover image{transform:scale(1.15)}
+  .amida-box .start text{fill:#fff;font-family:"Gochi Hand",cursive;font-size:32px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
   .amida-box.busy .start{pointer-events:none}
-  .amida-box .start.used circle{fill:#bbb}
-  .amida-box .card-q rect{fill:#ece8df;stroke:var(--ink);stroke-width:2}
+  .amida-box .start.used image{opacity:.3}
+  .amida-box .card-q rect{fill:none;stroke:none}
   .amida-box .card-q text{font-family:"Archivo Black";font-size:22px;text-anchor:middle;dominant-baseline:central;fill:var(--sub)}
   .amida-box .card-q.hit rect{fill:#fff3cd;stroke:var(--accent);stroke-width:4}
   .amida-box .card-q .lbl{font-size:10px;fill:var(--ink)}
@@ -108,6 +118,11 @@
   .game-block{margin-bottom:64px}
   .game-block:last-child{margin-bottom:0}
   .game-block h3{font-size:24px;font-weight:900;margin-bottom:8px}
+  .game-block h3.hand-h3 img{height:clamp(34px,4.5vw,46px);width:auto;vertical-align:middle;margin-right:6px}
+  .game-block h3.hand-h3 img{height:clamp(34px,4.5vw,46px);width:auto;vertical-align:middle;margin-right:6px}
+  .game-block h3.hand-amida{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+  .game-block h3.hand-amida img{height:clamp(40px,5vw,54px);width:auto;display:block}
+  .game-block h3.hand-amida img.sub{height:clamp(34px,4vw,44px)}
   .game-block h3 .en{font-size:clamp(30px,4.5vw,44px);font-weight:400;line-height:1}
   .game-block h3 small{font-size:14px;font-weight:700;color:var(--sub);margin-left:8px}
   .game-entry{display:flex;align-items:center;gap:24px;flex-wrap:wrap;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:18px 24px;max-width:760px;text-decoration:none;transition:transform .15s, box-shadow .15s}
@@ -125,6 +140,13 @@
   .kb-item img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
   .kb-item:hover img{transform:scale(1.05)}
   .kb-item span{position:absolute;left:10px;bottom:8px;background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:1px 10px;font-size:11px}
+  .kb-grid:not(.all) .kb-more{display:none}
+  .kb-more-wrap{text-align:center;margin-top:22px}
+  .kb-head{align-items:center}
+  .kb-head .kb-sub{height:clamp(56px,7vw,80px);width:auto}
+  .kb-more-btn{display:inline-flex;align-items:center;gap:10px;padding:10px 24px}
+  .kb-more-btn img{height:26px;width:auto;display:block}
+  .kb-more-btn small{font-size:12px;color:var(--sub)}
   /* modal */
   dialog{border:2px solid var(--line);border-radius:12px;max-width:920px;width:calc(100% - 32px);padding:0;background:var(--card);color:var(--ink)}
   dialog::backdrop{background:rgba(20,20,20,.6)}
@@ -169,6 +191,10 @@
   .flow li{list-style:none;border:2px solid var(--line);border-radius:10px;padding:24px 20px;background:var(--card)}
   .flow li::before{counter-increment:s;content:"0" counter(s);font-family:"Archivo Black";font-size:32px;color:var(--accent);display:block;line-height:1;margin-bottom:12px}
   .flow h4{font-size:17px;margin-bottom:6px}
+  .flow.hand-flow li::before{display:none}
+  .flow.hand-flow h4 img{height:34px;width:auto;max-width:100%;display:block;margin-bottom:10px}
+  .info h3 img.hand-name{height:24px;width:auto;display:block}
+  #mTitle img.hand-name{height:clamp(34px,5vw,44px);width:auto;display:block}
   .flow p{font-size:14px}
   @media(max-width:860px){.flow{grid-template-columns:1fr 1fr}}
   @media(max-width:480px){.flow{grid-template-columns:1fr}}
@@ -198,12 +224,11 @@
 
 <header>
   <div class="bar">
-    <a href="#" class="logo en">CHIPPER HELMET<small>アートスタジオチッパー</small></a>
+    <a href="#" class="logo hand-logo"><img class="sub" src="images/lettering/art-studio-chipper-line-black.webp" alt="アートスタジオチッパー" width="2407" height="290"><img src="images/lettering/helmet-yasan-kana-black.webp" alt="ヘルメットやさん" width="1048" height="139"></a>
     <nav>
-      <a href="#works">作品</a>
-      <a href="#about" class="hide-sp">チッパーについて</a>
-      <a href="#guide">ご購入</a>
-      <a href="#contact">お問い合わせ</a>
+      <a href="#works" class="hand-nav"><img src="images/lettering/helmet-black.webp" alt="ヘルメット" width="822" height="168"></a>
+      <a href="#guide" class="hand-nav"><img src="images/lettering/go-konyu-black.webp" alt="ご購入" width="660" height="196"></a>
+      <a href="#contact" class="hand-nav"><img src="images/lettering/otoiawase-black.webp" alt="お問い合わせ" width="1824" height="395"></a>
     </nav>
   </div>
 </header>
@@ -211,9 +236,8 @@
 <div class="hero">
   <div>
     <h1><img src="images/lettering/helmet-ya-san-black.webp" alt="ヘルメット屋さん" width="1400" height="860"></h1>
-    <p>役目を終えたヘルメットを、毎日ながめたくなるアートに。<br>アートスタジオチッパーが一つずつ手で描いた、世界にひとつだけのヘルメット作品。</p>
+    <p>飾ってヨシ。かぶってヨシ。<br>大切なあの人へ。プレゼントにも。</p>
     <p class="hero-note">※ 保護帽（ヘルメット）としての基準は満たしていないため、かぶって身を守る用途には使えません。飾ったり、かぶったりして楽しんでください。</p>
-    <a href="#works" class="btn">ヘルメットを見る →</a>
   </div>
   <div class="hero-img"><img id="heroImg" src="images/cutout/all-2.webp?v=5" alt="ペイントしたヘルメット作品6個"></div>
 </div>
@@ -224,7 +248,7 @@
 </div></div>
 
 <section id="works">
-  <div class="head"><h2 class="hand big"><img src="images/lettering/ojizo-helmet-black.webp" alt="おじぞうさんヘルメット" width="1000" height="425"></h2><p>作品一覧</p></div>
+  <div class="head"><h2 class="hand big"><img src="images/lettering/ojizo-helmet-black.webp" alt="おじぞうさんヘルメット" width="1000" height="425"></h2><p>ヘルメット一覧</p></div>
   <div class="filter" role="group" aria-label="絞り込み">
     <button class="on" data-f="all">すべて</button>
     <button data-f="available">販売中</button>
@@ -234,18 +258,28 @@
 </section>
 
 <section id="kabutte">
-  <div class="head"><h2 class="jp-title">かぶってみた</h2><p>チッパーの二人がかぶってみました</p></div>
+  <div class="head kb-head"><h2 class="hand"><img src="images/lettering/kabutte-mita-black.webp" alt="かぶってみた" width="1062" height="177"></h2><img class="kb-sub" src="images/lettering/chipper-futari-black.webp" alt="チッパーのふたりがかぶってみた" width="948" height="439"></div>
   <div class="kb-grid">
     <button type="button" class="kb-item" data-k="0"><img src="images/kabutte/1660.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
-    <button type="button" class="kb-item" data-k="1"><img src="images/kabutte/1620.webp" alt="REDのヘルメットをかぶったところ" loading="lazy"><span class="en">RED</span></button>
+    <button type="button" class="kb-item" data-k="1"><img src="images/kabutte/1622.webp" alt="REDのヘルメットをかぶったところ" loading="lazy"><span class="en">RED</span></button>
     <button type="button" class="kb-item" data-k="2"><img src="images/kabutte/1655.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
-    <button type="button" class="kb-item" data-k="3"><img src="images/kabutte/1669.webp" alt="PINKのヘルメットをかぶったところ" loading="lazy"><span class="en">PINK</span></button>
-    <button type="button" class="kb-item" data-k="4"><img src="images/kabutte/1642.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
+    <button type="button" class="kb-item" data-k="3"><img src="images/kabutte/1670.webp" alt="PINKのヘルメットをかぶったところ" loading="lazy"><span class="en">PINK</span></button>
+    <button type="button" class="kb-item" data-k="4"><img src="images/kabutte/1649.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
     <button type="button" class="kb-item" data-k="5"><img src="images/kabutte/1630.webp" alt="REDのヘルメットをかぶったところ" loading="lazy"><span class="en">RED</span></button>
-    <button type="button" class="kb-item" data-k="6"><img src="images/kabutte/1657.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
-    <button type="button" class="kb-item" data-k="7"><img src="images/kabutte/1649.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
-    <button type="button" class="kb-item" data-k="8"><img src="images/kabutte/1671.webp" alt="PINKのヘルメットをかぶったところ" loading="lazy"><span class="en">PINK</span></button>
+    <button type="button" class="kb-item kb-more" data-k="6"><img src="images/kabutte/1654.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
+    <button type="button" class="kb-item kb-more" data-k="7"><img src="images/kabutte/1664.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
+    <button type="button" class="kb-item kb-more" data-k="8"><img src="images/kabutte/1610.webp" alt="REDのヘルメットをかぶったところ" loading="lazy"><span class="en">RED</span></button>
+    <button type="button" class="kb-item kb-more" data-k="9"><img src="images/kabutte/1645.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
+    <button type="button" class="kb-item kb-more" data-k="10"><img src="images/kabutte/1652.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
+    <button type="button" class="kb-item kb-more" data-k="11"><img src="images/kabutte/1659.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
+    <button type="button" class="kb-item kb-more" data-k="12"><img src="images/kabutte/1615.webp" alt="REDのヘルメットをかぶったところ" loading="lazy"><span class="en">RED</span></button>
+    <button type="button" class="kb-item kb-more" data-k="13"><img src="images/kabutte/1638.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
+    <button type="button" class="kb-item kb-more" data-k="14"><img src="images/kabutte/1671.webp" alt="PINKのヘルメットをかぶったところ" loading="lazy"><span class="en">PINK</span></button>
+    <button type="button" class="kb-item kb-more" data-k="15"><img src="images/kabutte/1663.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
+    <button type="button" class="kb-item kb-more" data-k="16"><img src="images/kabutte/1653.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
+    <button type="button" class="kb-item kb-more" data-k="17"><img src="images/kabutte/1621.webp" alt="REDのヘルメットをかぶったところ" loading="lazy"><span class="en">RED</span></button>
   </div>
+  <div class="kb-more-wrap"><button type="button" class="btn ghost kb-more-btn" id="kbMore" aria-label="もっと見る"><img src="images/lettering/motto-miru-black.webp" alt="もっと見る" width="662" height="171"></button></div>
 </section>
 
 <section id="about">
@@ -259,9 +293,9 @@
 </section>
 
 <section id="game">
+  <div class="head"><h2 class="hand"><img src="images/lettering/game-corner-black.webp" alt="ゲームコーナー" width="954" height="182"></h2></div>
   <div class="game-block" id="amida" hidden>
-    <h3><span class="en">AMIDA</span> <small>迷ったら、あみだくじで決めよう</small></h3>
-    <p class="lead">上の番号をひとつ選んでね。どの色のおじぞうさんにたどり着くかな？</p>
+    <h3 class="hand-amida"><img src="images/lettering/amida-en-black.webp" alt="AMIDA" width="943" height="276"><img class="sub" src="images/lettering/mayottara-amida-black.webp?v=3" alt="迷ったら、アミダクジで決めよう" width="1417" height="201"></h3>
     <div class="amida-box" id="amidaBox">
       <svg id="amidaSvg" role="img" aria-label="あみだくじ"></svg>
       <div class="amida-result" id="amidaResult"><button class="btn ghost" id="amidaAgain" type="button">もう一回（線を引き直す）</button></div>
@@ -269,7 +303,7 @@
   </div>
 
   <div class="game-block" id="memory">
-    <h3>ヘルメット神経衰弱 <small>同じ色のおじぞうさんを2つそろえよう</small></h3>
+    <h3 class="hand-h3"><img src="images/lettering/helmet-shinkeisuijaku-black.webp" alt="ヘルメット神経衰弱" width="1783" height="275"></h3>
     <a class="game-entry" href="memory.html">
       <span class="cards" aria-hidden="true"><i></i><i class="up"><img src="images/cutout/yellow-1.webp?v=5" alt=""></i><i></i><i class="up"><img src="images/cutout/yellow-3.webp?v=5" alt=""></i></span>
       <span class="txt"><b>あそぶ →</b><small>別のページでひらきます</small></span>
@@ -279,11 +313,11 @@
 
 <section id="guide">
   <div class="head"><h2 class="hand"><img src="images/lettering/konyu-no-nagare-black.webp" alt="購入の流れ" width="900" height="211"></h2></div>
-  <ol class="flow">
-    <li><h4>作品を選ぶ</h4><p>作品をクリックして、写真・サイズ・価格をご確認ください。</p></li>
-    <li><h4>お問い合わせ</h4><p>「購入する」ボタンから作品名を添えてご連絡ください。</p></li>
-    <li><h4>お支払い</h4><p>折り返し、お支払い方法と送料をご案内します。</p></li>
-    <li><h4>発送</h4><p>ご入金確認後、丁寧に梱包してお届けします。</p></li>
+  <ol class="flow hand-flow">
+    <li><h4><img src="images/lettering/step1-black.webp" alt="1 作品をえらぶ" width="1237" height="187"></h4></li>
+    <li><h4><img src="images/lettering/step2-black.webp" alt="2 お問いあわせ" width="1088" height="192"></h4><p>「購入する」ボタンから、申し込みフォームにご記入ください。</p></li>
+    <li><h4><img src="images/lettering/step3-black.webp" alt="3 お支払い" width="915" height="201"></h4><p>折り返し、お支払い方法と送料（発送の場合）をご案内します。</p></li>
+    <li><h4><img src="images/lettering/step4-black.webp" alt="4 発送" width="723" height="189"></h4><p>ご入金確認後、丁寧に梱包してお届けします。アトリエでのお引き取りもできます（その場で現金払いOK）。</p></li>
   </ol>
   <div class="caution">
     <strong>ご注意</strong>
@@ -310,10 +344,10 @@
         <dt>電話番号</dt><dd>080-2817-4662</dd>
         <dt>メールアドレス</dt><dd id="lawMail"></dd>
         <dt>販売価格</dt><dd>各作品ページに記載（税込）</dd>
-        <dt>商品代金以外の費用</dt><dd>送料（地域により異なります。ご注文時にご案内します）、振込手数料</dd>
-        <dt>支払方法</dt><dd>銀行振込</dd>
-        <dt>支払時期</dt><dd>ご注文確定後、7日以内</dd>
-        <dt>引渡時期</dt><dd>ご入金確認後、7日以内に発送</dd>
+        <dt>商品代金以外の費用</dt><dd>送料（発送の場合。地域により異なります。ご注文時にご案内します）、振込手数料（銀行振込の場合）</dd>
+        <dt>支払方法</dt><dd>銀行振込、現金（アトリエでのお引き取りの場合）</dd>
+        <dt>支払時期</dt><dd>銀行振込：ご注文確定後、7日以内／現金：お引き取りの際</dd>
+        <dt>引渡時期</dt><dd>発送：ご入金確認後、7日以内に発送／お引き取り：日時をご相談のうえ、アトリエでお渡し</dd>
         <dt>返品・交換</dt><dd>商品の性質上、お客様都合による返品はお受けできません。破損・誤送の場合は到着後7日以内にご連絡ください。</dd>
       </dl>
     </details>
@@ -346,7 +380,7 @@
   <div class="count" id="lbCount"></div>
 </dialog>
 
-<script src="products.js?v=20261221-13"></script>
+<script src="products.js?v=20261221-15"></script>
 <script>
   const yen = n => n == null ? "ASK" : "¥" + n.toLocaleString("ja-JP");
   const priceHtml = (n, note) => n == null ? `<span style="font-size:.8em">価格はお問い合わせください</span>` : `${yen(n)}<small>${note}</small>`;
@@ -369,8 +403,8 @@
       c.className = "card" + (p.status==="sold" ? " sold" : "");
       c.innerHTML = `
         <div class="ph"><img src="${p.images[0]}" alt="${p.title}" loading="lazy">
-          <span class="badge ${p.status}">${LABEL[p.status]}</span></div>
-        <div class="info"><h3>${p.title}</h3><span class="price">${p.price == null ? "<small>価格はお問い合わせ</small>" : yen(p.price) + "<small>税込</small>"}</span></div>`;
+          ${p.status==="available" ? `<img class="badge-hand" src="images/lettering/onsale.webp?v=2" alt="ON SALE">` : p.status==="sold" ? `<img class="badge-hand sold" src="images/lettering/urikire.webp" alt="SOLD OUT（うりきれ）">` : `<span class="badge ${p.status}">${LABEL[p.status]}</span>`}</div>
+        <div class="info"><h3>${p.hand ? `<img class="hand-name" src="${p.hand}" alt="${p.title}">` : p.title}</h3><span class="price">${p.price == null ? "<small>価格はお問い合わせ</small>" : yen(p.price) + "<small>税込</small>"}</span></div>`;
       c.onclick = () => open(i);
       grid.appendChild(c);
     });
@@ -388,16 +422,18 @@
       t.onclick = () => { cur.k = k; img.src = src; th.querySelectorAll("img").forEach(x=>x.className=""); t.className="on"; };
       th.appendChild(t);
     });
-    document.getElementById("mBadge").innerHTML = `<span class="badge ${p.status}" style="position:static">${LABEL[p.status]}</span>`;
-    document.getElementById("mTitle").textContent = p.title;
+    document.getElementById("mBadge").innerHTML = p.status==="available" ? `<img class="badge-hand static" src="images/lettering/onsale.webp?v=2" alt="ON SALE">` : p.status==="sold" ? `<img class="badge-hand static sold" src="images/lettering/urikire.webp" alt="SOLD OUT（うりきれ）">` : `<span class="badge ${p.status}" style="position:static">${LABEL[p.status]}</span>`;
+    document.getElementById("mTitle").innerHTML = p.hand ? `<img class="hand-name" src="${p.hand}" alt="${p.title}">` : p.title;
     document.getElementById("mPrice").innerHTML = priceHtml(p.price, "税込・送料別") + (p.price ? `<div style="font-size:13px;font-weight:700;color:var(--sub)">（本体 ${yen(Math.round(p.price/1.1))}＋税）</div>` : "");
     document.getElementById("mText").textContent = p.text;
     document.getElementById("mSpec").innerHTML =
       [["サイズ",p.size],["ベース",p.base]].filter(r=>r[1]).map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
     const a = document.getElementById("mActions");
     if (p.status === "available"){
-      a.innerHTML = p.buyUrl
-        ? `<a class="btn" href="${p.buyUrl}" target="_blank" rel="noopener">購入する →</a>`
+      const formUrl = p.buyUrl || (SHOP.orderForm && p.ja ? SHOP.orderForm + encodeURIComponent(p.ja) : "");
+      a.innerHTML = formUrl
+        ? `<a class="btn" href="${formUrl}" target="_blank" rel="noopener">購入する（申し込みフォーム）→</a>
+           <span class="note">申し込みフォームが新しいタブで開きます。送信後、3日以内にメールでご連絡します。</span>`
         : `<a class="btn" href="${mailLink(p.title)}">購入する（メールで申し込む）</a>
            <span class="note">作品名入りのメールが開きます。折り返しお支払い方法をご案内します。</span>`;
     } else {
@@ -427,6 +463,12 @@
   // かぶってみた：写真を押すと拡大表示
   const kb = [...document.querySelectorAll(".kb-item")];
   const kbSet = { title: "かぶってみた", images: kb.map(b => b.querySelector("img").getAttribute("src")) };
+  const kbMore = document.getElementById("kbMore");
+  const kbRest = kb.length - 6;
+  if (kbRest <= 0) kbMore.parentNode.remove();
+  else {
+    kbMore.onclick = () => { document.querySelector(".kb-grid").classList.add("all"); kbMore.parentNode.remove(); };
+  }
   kb.forEach((b,k) => b.onclick = () => { cur = { p: kbSet, k, gallery: true }; lbShow(); lb.showModal(); });
   document.getElementById("mImg").onclick = () => { if (cur){ lbShow(); lb.showModal(); } };
   lbImg.onclick = () => lb.close();
@@ -464,7 +506,23 @@
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const xOf = c => X0 + c*GAP;
     const el = (tag, attrs, parent=svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
-    let rungs, order, cards;
+    let rungs, order, cards, wob;
+    const rnd = (a,b) => a + Math.random()*(b-a);
+    // 縦線のゆらぎ：列ごとに2つの波を重ねる（同じ式で、たどる線も同じ線の上を走る）
+    const railX = (c, y) => { const w = wob[c]; return xOf(c) + w.a*Math.sin(y/w.f + w.p) + w.b*Math.sin(y/w.g + w.q); };
+    function railPath(c, y1, y2){
+      let d = `M${railX(c,y1).toFixed(1)},${y1.toFixed(1)}`;
+      const step = y2 > y1 ? 8 : -8;
+      for (let y = y1 + step; step > 0 ? y < y2 : y > y2; y += step) d += ` L${railX(c,y).toFixed(1)},${y.toFixed(1)}`;
+      return d + ` L${railX(c,y2).toFixed(1)},${y2.toFixed(1)}`;
+    }
+    // 横線：少したわんだ線。from→to の向きで描ける
+    function rungPath(r, fromC, over=0){
+      const toC = fromC === r.c ? r.c+1 : r.c;
+      const x1 = railX(fromC, r.y1), x2 = railX(toC, r.y2), dir = Math.sign(x2-x1);
+      const y1 = fromC === r.c ? r.y1 : r.y2, y2 = fromC === r.c ? r.y2 : r.y1;
+      return `M${(x1 - dir*over).toFixed(1)},${y1.toFixed(1)} Q${((x1+x2)/2).toFixed(1)},${((y1+y2)/2 + r.sag).toFixed(1)} ${(x2 + dir*over).toFixed(1)},${y2.toFixed(1)}`;
+    }
 
     function build(){
       svg.innerHTML = ""; box.classList.remove("busy");
@@ -480,18 +538,27 @@
       for (let c=0; c<n-1; c++) if (!rungs.some(r=>r.c===c)) rungs.push({c, y: Y0 + Math.random()*(Y1-Y0)});
       rungs.sort((a,b)=>a.y-b.y);
       order = items.map(x=>x).sort(()=>Math.random()-.5);   // 下に並ぶ作品の順番
-      for (let c=0; c<n; c++) el("line", {class:"rail", x1:xOf(c), y1:TOP, x2:xOf(c), y2:BOT-40});
-      rungs.forEach(r => el("line", {class:"rung", x1:xOf(r.c), y1:r.y, x2:xOf(r.c+1), y2:r.y}));
+      wob = Array.from({length:n}, () => ({a:rnd(.8,1.8), f:rnd(28,60), p:rnd(0,6.3), b:rnd(.4,1.1), g:rnd(9,17), q:rnd(0,6.3)}));
+      // 横線は左右の高さを少しずらし、たわみを付ける
+      rungs.forEach(r => { const t = rnd(-4,4); r.y1 = r.y - t; r.y2 = r.y + t; r.sag = rnd(-3,3); r.over = rnd(1,4); });
+      const defs = el("defs", {});
+      const f = el("filter", {id:"rough", x:"-5%", y:"-5%", width:"110%", height:"110%"}, defs);
+      el("feTurbulence", {type:"fractalNoise", baseFrequency:"0.035", numOctaves:"2", seed: Math.floor(rnd(1,99)), result:"n"}, f);
+      el("feDisplacementMap", {in:"SourceGraphic", in2:"n", scale:"3.2", xChannelSelector:"R", yChannelSelector:"G"}, f);
+      const ink = el("g", {filter:"url(#rough)", class:"ink"});
+      for (let c=0; c<n; c++) el("path", {class:"rail", d: railPath(c, TOP-2+rnd(-3,3), BOT-40+rnd(-3,2)), fill:"none"}, ink);
+      rungs.forEach(r => el("path", {class:"rung", d: rungPath(r, r.c, r.over), fill:"none"}, ink));
       cards = order.map((it,c) => {
         const g = el("g", {class:"card-q", transform:`translate(${xOf(c)-46},${BOT-40})`});
         el("rect", {x:0, y:0, width:92, height:92, rx:10}, g);
-        el("text", {x:46, y:46}, g).textContent = "?";
+        el("image", {href:`images/lettering/mascot${c+1}-black.webp`, x:6, y:6, width:80, height:80, preserveAspectRatio:"xMidYMid meet"}, g);   // 手描きのマスコット
         return g;
       });
       for (let c=0; c<n; c++){
         const g = el("g", {class:"start", tabindex:0, role:"button", "aria-label":`${c+1}番からスタート`});
-        el("circle", {cx:xOf(c), cy:TOP-6, r:18}, g);
-        el("text", {x:xOf(c), y:TOP-6}, g).textContent = c+1;
+        const cx = railX(c, TOP-6);
+        el("circle", {class:"hit", cx, cy:TOP-6, r:22}, g);     // 押せる範囲（見えない下地）
+        el("image", {href:`images/lettering/num${c+1}-black.webp`, x:cx-22, y:TOP-28, width:44, height:44, preserveAspectRatio:"xMidYMid meet"}, g);
         g.addEventListener("click", () => go(c, g));
         g.addEventListener("keydown", e => { if (e.key==="Enter"||e.key===" "){ e.preventDefault(); go(c, g); } });
       }
@@ -502,23 +569,42 @@
       svg.querySelectorAll(".trail,.dot").forEach(e=>e.remove());
       cards.forEach(g=>g.classList.remove("hit"));
       // 道のり
-      let c = start, y = TOP-6; const pts = [[xOf(c), y]];
+      // 道のり：縦線のゆらぎ → 横線のたわみ → … と同じ形をなぞる
+      let c = start, y = TOP-6, d = `M${railX(c,y).toFixed(1)},${y}`;
       for (const r of rungs){
-        if (r.c === c){ pts.push([xOf(c), r.y]); c = c+1; pts.push([xOf(c), r.y]); }
-        else if (r.c === c-1){ pts.push([xOf(c), r.y]); c = c-1; pts.push([xOf(c), r.y]); }
+        let yy, nc, ny;
+        if (r.c === c){ yy = r.y1; nc = c+1; ny = r.y2; }
+        else if (r.c === c-1){ yy = r.y2; nc = c-1; ny = r.y1; }
+        else continue;
+        d += " " + railPath(c, y, yy).replace(/^M/, "L");
+        d += rungPath(r, c).replace(/^M[^ ]+/, "");
+        c = nc; y = ny;
       }
-      pts.push([xOf(c), BOT-40]);
-      const trail = el("polyline", {class:"trail", points: pts.map(p=>p.join(",")).join(" ")});
+      d += " " + railPath(c, y, BOT-40).replace(/^M/, "L");
+      const pts = [[railX(start, TOP-6), TOP-6]];
+      const trail = el("path", {class:"trail", d, filter:"url(#rough)"});
       svg.insertBefore(trail, svg.querySelector(".card-q"));
       const len = trail.getTotalLength();
       trail.style.strokeDasharray = len; trail.style.strokeDashoffset = len;
-      const dot = el("circle", {class:"dot", r:10, cx:pts[0][0], cy:pts[0][1]});
+      // 線をたどる手描きのキャラクター（口の向きを進む方向に合わせる）
+      const RW = 38, RH = 44;   // 表示サイズ（元画像 504×587）
+      const dot = el("image", {class:"dot", href:"images/lettering/runner.webp", width:RW, height:RH, x:-RW/2, y:-RH/2});
+      function place(p, q){
+        const dx = q.x - p.x, dy = q.y - p.y;
+        let tf;
+        if (Math.abs(dy) >= Math.abs(dx)) tf = "rotate(-67)";              // 下へ：口を下に
+        else if (dx > 0) tf = "scale(-1,1) rotate(23)";                   // 右へ：反転して口を右に
+        else tf = "rotate(23)";                                          // 左へ
+        dot.setAttribute("transform", `translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) ${tf}`);
+      }
+      place({x:pts[0][0], y:pts[0][1]}, {x:pts[0][0], y:pts[0][1]+1});
       const dur = Math.min(4200, 900 + len*2.2), t0 = performance.now();
       const end = c;
       (function step(){
         const k = Math.min(1, (performance.now()-t0)/dur), e = k<.5 ? 2*k*k : 1-Math.pow(-2*k+2,2)/2;
         trail.style.strokeDashoffset = len*(1-e);
-        const p = trail.getPointAtLength(len*e); dot.setAttribute("cx", p.x); dot.setAttribute("cy", p.y);
+        const p = trail.getPointAtLength(len*e), q = trail.getPointAtLength(Math.min(len, len*e + 6));
+        if (len*e < len - 1) place(p, q); else place(p, {x:p.x, y:p.y+1});
         if (k < 1) setTimeout(step, 16); else reveal(end);
       })();
     }
@@ -529,15 +615,14 @@
         const g = cards[k]; g.innerHTML = "";
         el("rect", {x:0, y:0, width:92, height:92, rx:10}, g);
         el("image", {href: it.p.images[0], x:4, y:2, width:84, height:72, preserveAspectRatio:"xMidYMid meet"}, g);
-        const t = el("text", {x:46, y:83, class:"lbl"}, g); t.textContent = it.p.title;
+        if (it.p.hand){ el("image", {href: it.p.hand, x:8, y:72, width:76, height:16, preserveAspectRatio:"xMidYMid meet"}, g); } else { const t = el("text", {x:46, y:83, class:"lbl"}, g); t.textContent = it.p.title; }
         if (k === c) g.classList.add("hit");
       });
       const it = order[c];
       out.querySelectorAll(":scope > :not(#amidaAgain)").forEach(e=>e.remove());
-      const msg = document.createElement("strong"); msg.textContent = `きょうのおじぞうさんは「${it.p.title}」！`;
       const b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = "このヘルメットを見る →";
       b.onclick = () => open(it.i);
-      out.prepend(b); out.prepend(msg);
+      out.prepend(b);
       box.classList.remove("busy");
     }
 
