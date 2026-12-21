@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ヘルメットかぶりゲーム | CHIPPER HELMET</title>
+<meta name="description" content="ヘルメットをかぶって、降ってくる石から頭を守ろう。うんちはアウト！ 何秒たえられるかな？ アートスタジオチッパーのゲーム。">
+<link rel="icon" href="images/cutout/yellow-1.webp?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f0e8; --ink:#141414; --sub:#6b665c; --line:#141414;
+    --accent:#e4572e; --card:#fffdf8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .en{font-family:"Archivo Black",sans-serif;letter-spacing:.02em}
+  /* 手書きの文字（ロゴ・メニュー） */
+  .hand-logo img{display:block;height:30px;width:auto}
+  .hand-logo img.sub{height:15px;margin-bottom:6px;opacity:.75}
+  nav a.hand-nav{display:inline-block;vertical-align:middle}
+  nav a.hand-nav img{display:block;height:22px;width:auto}
+  nav a.hand-nav:hover img{opacity:.6}
+  @media(max-width:640px){.hand-logo img{height:18px} .hand-logo img.sub{height:9px;margin-bottom:4px} nav{white-space:nowrap} nav a.hand-nav{margin-left:10px} nav a.hand-nav img{height:14px}}
+  header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
+  .bar{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+  .logo{text-decoration:none;font-size:20px;line-height:1}
+  .logo small{display:block;font-family:"Zen Kaku Gothic New";font-size:11px;font-weight:700;color:var(--sub);margin-top:4px;letter-spacing:.1em}
+  nav a{text-decoration:none;font-weight:700;font-size:14px;margin-left:24px}
+  nav a:hover{color:var(--accent)}
+  @media(max-width:640px){nav a{margin-left:14px;font-size:13px} nav a.hide-sp{display:none}}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border:2px solid var(--ink);border-radius:999px;cursor:pointer;font-size:15px;font-family:inherit;transition:.15s}
+  .btn:hover{background:var(--accent);border-color:var(--accent)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+  .btn[disabled]{background:#bbb;border-color:#bbb;cursor:not-allowed}
+  section{max-width:1200px;margin:auto;padding:88px 24px}
+  .head{display:flex;align-items:baseline;gap:16px;margin-bottom:36px;flex-wrap:wrap}
+  .head h2{font-size:clamp(36px,6vw,64px);line-height:1}
+  .head p{font-weight:700;color:var(--sub)}
+  .head h2.hand{line-height:0}
+  .head h2.hand img{height:clamp(44px,7vw,76px);width:auto}
+  .head h2.hand.big img{height:clamp(90px,13vw,150px)}
+  .head h2.jp-title{font-size:clamp(32px,5vw,52px);font-weight:900;line-height:1.2}
+  footer{background:var(--ink);color:#888;text-align:center;font-size:12px;padding:24px;border-top:1px solid #333}
+  .back{display:inline-block;margin-bottom:24px;font-weight:700;text-decoration:none;color:var(--sub)}
+  .back:hover{color:var(--accent)}
+  h1{font-size:clamp(30px,5vw,48px);font-weight:900;line-height:1.25}
+  h1.hand-h1 img{display:block;height:clamp(46px,7vw,78px);width:auto;max-width:100%;margin:4px 0 6px}
+  .lead{font-weight:700;color:var(--sub);margin:10px 0 22px}
+  @keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .mem-foot{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap}
+  /* ヘルメットかぶりゲーム */
+  .kb-title{font-size:clamp(28px,5vw,44px);font-weight:900;line-height:1.3;margin:4px 0 8px}
+  .kg-wrap{max-width:480px}
+  .kg-stat{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px;font-weight:700;margin-bottom:8px}
+  .kg-stat b{font-family:"Archivo Black";font-size:20px}
+  .kg-hel{margin-left:auto;padding:2px 10px;border:2px solid var(--line);border-radius:999px;font-size:12px;background:var(--card)}
+  .kg-hel.on{background:#fff3cd;border-color:var(--accent);color:var(--accent)}
+  .kg-stage{position:relative;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);aspect-ratio:2/3;touch-action:none;user-select:none;-webkit-user-select:none}
+  .kg-stage canvas{display:block;width:100%;height:100%}
+  .kg-over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:rgba(255,253,248,.88)}
+  .kg-over[hidden]{display:none}
+  .kg-msg{font-weight:900;font-size:18px;line-height:1.6}
+  .kg-msg b{font-family:"Archivo Black";font-size:40px;display:block;color:var(--accent)}
+  .kg-how{font-size:13px;color:var(--sub);font-weight:700}
+  .kg-stage.hit{animation:shake .3s}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a href="index.html" class="logo hand-logo"><img class="sub" src="images/lettering/art-studio-chipper-line-black.webp" alt="アートスタジオチッパー" width="2407" height="290"><img src="images/lettering/helmet-yasan-kana-black.webp" alt="ヘルメットやさん" width="1048" height="139"></a>
+    <nav>
+      <a href="index.html#works" class="hand-nav"><img src="images/lettering/helmet-black.webp" alt="ヘルメット" width="822" height="168"></a>
+      <a href="index.html#game" class="hand-nav"><img src="images/lettering/game-corner-black.webp" alt="ゲームコーナー" width="954" height="182"></a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <a class="back" href="index.html#game">← ゲームコーナーにもどる</a>
+  <h1 class="kb-title">ヘルメットかぶりゲーム</h1>
+  <p class="lead">上からヘルメットと石と、ときどきうんちが降ってくるよ。赤いあめは1こ1ポイント！ あめを食べると足が少し速くなるよ（3段階まで）。3秒たつともとの速さにもどるよ。<br>ヘルメットをかぶれば、石が当たってもセーフ（ヘルメットはこわれる）。うんちはヘルメットをかぶっていてもアウト！<br>何秒たえられるかな？</p>
+  <div class="kg-wrap">
+    <div class="kg-stat"><span>タイム <b id="kgTime">0.0</b>秒</span><span>あめ <b id="kgPts">0</b>p</span><span>あし Lv<b id="kgSpd">0</b></span><span>ベスト <b id="kgBest">0.0</b>秒</span><span id="kgHelmet" class="kg-hel">ヘルメットなし</span></div>
+    <div class="kg-stage" id="kgStage">
+      <canvas id="kg"></canvas>
+      <div class="kg-over" id="kgOver">
+        <p class="kg-msg" id="kgMsg">ヘルメットをかぶって、石から頭を守ろう！</p>
+        <p class="kg-how">パソコン：← → キー／スマホ：画面を左右になぞる</p>
+        <button class="btn" id="kgStart" type="button">スタート</button>
+      </div>
+    </div>
+  </div>
+  <div class="mem-foot">
+    <a class="btn" href="index.html#works">ヘルメットを見る →</a>
+    <a class="btn ghost" href="index.html#game">ゲームコーナーにもどる</a>
+  </div>
+</section>
+
+<footer>© <span id="y"></span> ART STUDIO CHIPPER</footer>
+
+<script>
+  // ===== ヘルメットかぶりゲーム =====
+  (function(){
+    const stage = document.getElementById("kgStage"), cv = document.getElementById("kg"), ctx = cv.getContext("2d");
+    const over = document.getElementById("kgOver"), msg = document.getElementById("kgMsg"), startBtn = document.getElementById("kgStart");
+    const $pts = document.getElementById("kgPts"), $t = document.getElementById("kgTime"), $best = document.getElementById("kgBest"), $hel = document.getElementById("kgHelmet"), $spd = document.getElementById("kgSpd");
+    const SPEED0 = 150, SPEEDUP = 15, SPEEDMAX = 3, BOOST = 3;   // 足の速さ（1秒に何ドット）、あめ1こで上がる分、最大段階、もとに戻るまでの秒数
+    const W = 360, H = 540;                       // ゲームの中の大きさ（表示はこれを拡大縮小）
+    const COLORS = ["yellow","brown","pink","blue","green","red"];
+    const load = src => { const i = new Image(); i.src = src; return i; };
+    const IMG = { player: load("images/game/player.webp"), stone: load("images/game/stone.webp"), poop: load("images/game/poop.webp"), candy: load("images/game/candy.webp") };
+    COLORS.forEach(c => IMG[c] = load(`images/game/h-${c}.webp`));
+    const ok = im => im.complete && im.naturalWidth;
+    const rnd = (a,b) => a + Math.random()*(b-a);
+    let best = parseFloat(localStorage.getItem("kaburiBest") || "0") || 0;
+    $best.textContent = best.toFixed(1);
+
+    // 表示サイズに合わせてキャンバスの解像度を決める
+    function fit(){
+      const r = stage.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+      ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+      draw();
+    }
+
+    const P = { w:52, h:92, y:H-100 };               // プレーヤー（手描きの男の子）
+    let px, tx, items, bits, pops, pts, t, spawnIn, playing = false, helmet = null, keys = {}, last = 0, hitFlash = 0, face = -1, lastType = null, spd = 0, boostT = 0;
+
+    function reset(){
+      px = tx = W/2; items = []; bits = []; pops = []; pts = 0; t = 0; spawnIn = 0.6; helmet = null; hitFlash = 0; lastType = null; spd = 0; boostT = 0;
+      updateHud();
+    }
+    function updateHud(){
+      $t.textContent = t.toFixed(1); $pts.textContent = pts; $spd.textContent = spd;
+      $hel.textContent = helmet ? "ヘルメットあり" : "ヘルメットなし";
+      $hel.classList.toggle("on", !!helmet);
+    }
+
+    // 降ってくるもの
+    function spawn(){
+      const k = Math.min(t / 60, 1);                 // 60秒かけて難しくなる
+      const pPoop = 0.06 + 0.12*k, pHelmet = (helmet || lastType === "helmet") ? 0 : 0.24;   // ヘルメットはかぶっていない時だけ降る（かぶっている時はその分が石になる）。2回続けては降らない
+      const r = Math.random();
+      const pCandy = 0.34;
+      const type = r < pPoop ? "poop" : r < pPoop + pHelmet ? "helmet" : r < pPoop + pHelmet + pCandy ? "candy" : "stone";
+      // 石はぜんぶ「速い石」（小さめで、1.7倍の速さで落ちる）
+      lastType = type;
+      const fast = type === "stone";
+      const size = type === "helmet" ? 54 : type === "poop" ? 40 : type === "candy" ? 46 : fast ? rnd(26, 32) : rnd(30, 40);
+      const vy = (rnd(150, 200) + 170*k) * (fast ? 1.7 : 1);
+      items.push({ type, fast, x: rnd(size/2, W - size/2), y: -size, s: size,
+        vy, rot: rnd(0, 6.3), vr: fast ? rnd(-8, 8) : rnd(-3, 3),
+        c: COLORS[Math.floor(Math.random()*COLORS.length)], seed: Math.random()*1000 });
+      // ときどき石をもう1つ同時に落とす（石を増やす）
+      if (Math.random() < 0.5 + 0.25*k){
+        const s2 = rnd(26, 32), f2 = true;
+        items.push({ type:"stone", fast:f2, x: rnd(s2/2, W - s2/2), y: -s2 - rnd(0, 80), s: s2,
+          vy: (rnd(150, 200) + 170*k) * (f2 ? 1.7 : 1), rot: rnd(0, 6.3), vr: rnd(-4, 4), seed: Math.random()*1000 });
+      }
+      spawnIn = Math.max(0.24, 0.72 - 0.48*k) * rnd(.7, 1.3);
+    }
+
+    function hitTest(it){
+      // プレーヤーの頭まわり（ヘルメットをかぶっていればその分だけ上に広がる）
+      const top = P.y - (helmet ? 14 : 0), half = P.w/2;
+      return it.y + it.s*0.35 > top && it.y - it.s*0.35 < P.y + P.h*0.55 && Math.abs(it.x - px) < half + it.s*0.3;
+    }
+
+    function crack(x, y, color){
+      for (let i=0; i<10; i++) bits.push({ x, y, vx: rnd(-140,140), vy: rnd(-220,-60), life: 0.8, c: color });
+    }
+
+    function out(reason){
+      playing = false;
+      stage.classList.remove("hit"); void stage.offsetWidth; stage.classList.add("hit");
+      const score = Math.floor(t*10)/10;
+      const isBest = score > best;
+      if (isBest){ best = score; localStorage.setItem("kaburiBest", String(best)); $best.textContent = best.toFixed(1); }
+      msg.innerHTML = `${reason}<b>${score.toFixed(1)}秒</b>あめ ${pts}p ／ ${isBest ? "ベスト記録！" : `ベストは ${best.toFixed(1)}秒`}`;
+      startBtn.textContent = "もう一回";
+      setTimeout(() => { over.hidden = false; startBtn.focus(); }, 500);
+    }
+
+    function step(dt){
+      if (!playing) return;
+      t += dt;
+      // 移動：キーは一定の速さ、なぞるときは指の位置へ寄っていく
+      const kv = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+      // 足の速さ：あめを1こ食べるごとに1段階ずつ速くなる（3段階まで）。最後のあめから3秒たつと最初の速さにもどる
+      if (spd > 0){ boostT -= dt; if (boostT <= 0) spd = 0; }
+      const sp = SPEED0 + SPEEDUP * spd;
+      if (kv){ tx = px + kv * sp * dt; }
+      if (Math.abs(tx - px) > 2) face = tx > px ? 1 : -1;   // ヘルメットのつばを進む向きへ
+      const d = tx - px; px += Math.sign(d) * Math.min(Math.abs(d), sp * dt);
+      px = Math.max(P.w/2, Math.min(W - P.w/2, px)); tx = Math.max(P.w/2, Math.min(W - P.w/2, tx));
+
+      spawnIn -= dt; if (spawnIn <= 0) spawn();
+      for (const it of items){ it.y += it.vy * dt; it.rot += it.vr * dt; }
+      for (const it of items){
+        if (it.dead || !hitTest(it)) continue;
+        it.dead = true;
+        if (it.type === "helmet"){ helmet = it.c; }
+        else if (it.type === "candy"){ pts++; spd = Math.min(spd + 1, SPEEDMAX); boostT = BOOST; pops.push({ x: it.x, y: P.y - 20, life: 0.7 }); }
+        else if (it.type === "stone"){
+          if (helmet){ crack(px, P.y - 10, helmet); helmet = null; hitFlash = 0.25; }
+          else { updateHud(); return out("石が頭にゴツン！ アウト！"); }
+        } else { updateHud(); return out("うんちが落ちてきた…… アウト！"); }
+      }
+      items = items.filter(it => !it.dead && it.y < H + 60);
+      for (const b of bits){ b.x += b.vx*dt; b.y += b.vy*dt; b.vy += 600*dt; b.life -= dt; }
+      bits = bits.filter(b => b.life > 0);
+      for (const p of pops){ p.y -= 50*dt; p.life -= dt; }
+      pops = pops.filter(p => p.life > 0);
+      hitFlash = Math.max(0, hitFlash - dt);
+      updateHud();
+    }
+
+    // ── 描画（手描き風） ──
+    function drawImg(im, x, y, w, rot){
+      if (!ok(im)) return;
+      const h = w * im.naturalHeight / im.naturalWidth;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0); ctx.drawImage(im, -w/2, -h/2, w, h); ctx.restore();
+    }
+    function drawStone(it){
+      if (it.fast){
+        // 速い石：うしろにスピードの線
+        ctx.strokeStyle = "#141414"; ctx.lineWidth = 2; ctx.lineCap = "round";
+        [-0.3, 0, 0.3].forEach((o, i) => { const x = it.x + o*it.s, y0 = it.y - it.s*0.6 - (i===1 ? 6 : 0);
+          ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 - 14 - (i===1 ? 6 : 0)); ctx.stroke(); });
+      }
+      drawImg(IMG.stone, it.x, it.y, it.s, it.rot);
+    }
+    const drawCandy = it => drawImg(IMG.candy, it.x, it.y, it.s, Math.sin(it.rot) * 0.5);
+    const drawPoop = it => drawImg(IMG.poop, it.x, it.y, it.s, Math.sin(it.rot) * 0.2);
+    const drawHelmet = (c, x, y, w, rot) => drawImg(IMG[c], x, y, w, rot);
+    function draw(){
+      ctx.clearRect(0, 0, W, H);
+      // 地面
+      ctx.strokeStyle = "#141414"; ctx.lineWidth = 3; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(8, H-8); for (let x=8; x<=W-8; x+=24) ctx.lineTo(x, H-8 + Math.sin(x*0.7)*1.5); ctx.stroke();
+      // プレーヤー（歩くと少しはねる。左へ動くときは向きを反転）
+      const j = IMG.player;
+      if (ok(j)){
+        const jh = P.h, jw = jh * j.naturalWidth / j.naturalHeight;
+        const moving = Math.abs(tx - px) > 2;
+        const bob = playing && moving ? -Math.abs(Math.sin(t*16)) * 3 : 0;
+        ctx.drawImage(j, px - jw/2, P.y + bob, jw, jh);
+        if (helmet){ ctx.save(); ctx.translate(px, P.y + 1 + bob); if (face > 0) ctx.scale(-1, 1); drawHelmet(helmet, 0, 0, jw * 1.3, 0); ctx.restore(); }
+      }
+      for (const p of pops){ ctx.globalAlpha = Math.min(1, p.life*2); ctx.fillStyle = "#e22630"; ctx.font = "900 22px 'Archivo Black', sans-serif"; ctx.textAlign = "center"; ctx.fillText("+1", p.x, p.y); ctx.globalAlpha = 1; }
+      if (hitFlash > 0){ ctx.fillStyle = `rgba(228,87,46,${hitFlash*1.6})`; ctx.font = "900 22px 'Zen Kaku Gothic New', sans-serif"; ctx.textAlign = "center"; ctx.fillText("パリーン！", px, P.y - 30); }
+      for (const it of items){
+        if (it.type === "stone") drawStone(it);
+        else if (it.type === "poop") drawPoop(it);
+        else if (it.type === "candy") drawCandy(it);
+        else drawHelmet(it.c, it.x, it.y, it.s, Math.sin(it.rot) * 0.3);
+      }
+      for (const b of bits){
+        ctx.fillStyle = getComputedColor(b.c);
+        ctx.globalAlpha = Math.max(0, b.life / 0.8);
+        ctx.beginPath(); ctx.moveTo(b.x, b.y); ctx.lineTo(b.x+7, b.y+2); ctx.lineTo(b.x+2, b.y+7); ctx.closePath(); ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+    const CC = {yellow:"#f5ce1e", brown:"#5c341e", pink:"#ec1e8c", blue:"#2846dc", green:"#199655", red:"#d62824"};
+    function getComputedColor(c){ return CC[c] || "#888"; }
+
+    function frame(now){
+      const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+      step(dt); draw();
+      if (playing) requestAnimationFrame(frame);
+    }
+    function start(){
+      reset(); over.hidden = true; playing = true; last = performance.now();
+      requestAnimationFrame(frame);
+    }
+    startBtn.onclick = start;
+
+    // 操作：キー
+    addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft" || e.key === "a"){ keys.left = true; if (playing) e.preventDefault(); }
+      if (e.key === "ArrowRight" || e.key === "d"){ keys.right = true; if (playing) e.preventDefault(); }
+      if ((e.key === " " || e.key === "Enter") && !playing && document.activeElement !== startBtn){ e.preventDefault(); start(); }
+    });
+    addEventListener("keyup", e => {
+      if (e.key === "ArrowLeft" || e.key === "a") keys.left = false;
+      if (e.key === "ArrowRight" || e.key === "d") keys.right = false;
+    });
+    // 操作：なぞる（マウスでも）
+    function toGameX(e){ const r = stage.getBoundingClientRect(); return (e.clientX - r.left) / r.width * W; }
+    stage.addEventListener("pointerdown", e => { if (playing){ tx = toGameX(e); stage.setPointerCapture(e.pointerId); } });
+    stage.addEventListener("pointermove", e => { if (playing && (e.buttons || e.pointerType !== "mouse")) tx = toGameX(e); });
+    // 画面を離れたら一時停止のかわりに時間を進めない
+    document.addEventListener("visibilitychange", () => { last = performance.now(); keys = {}; });
+
+    addEventListener("resize", fit);
+    Object.values(IMG).forEach(i => i.addEventListener("load", draw));
+    reset(); fit();
+    window.__kaburi = { step, draw, start, get state(){ return { t, playing, helmet, pts, n: items.length }; }, items: () => items, setX: x => { tx = x; } };
+  })();
+  document.getElementById("y").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
