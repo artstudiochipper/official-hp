@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CHIPPER HELMET | アートスタジオチッパー</title>
 <meta name="description" content="アートスタジオチッパーが古いヘルメットに手描きでペイントした、飾って楽しむ一点もののアート作品を紹介・販売しています。">
-<link rel="icon" href="images/cutout/yellow-1.webp?v=3">
+<link rel="icon" href="images/cutout/yellow-1.webp?v=5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
@@ -82,6 +82,49 @@
   .price{font-weight:900;white-space:nowrap}
   .price small{font-size:11px;font-weight:700;color:var(--sub);margin-left:2px}
 
+  /* amida */
+  #amida .lead{font-weight:700;color:var(--sub);margin-bottom:20px}
+  .amida-box{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:20px 12px 24px;max-width:760px}
+  .amida-box svg{width:100%;height:auto;display:block;overflow:visible}
+  .amida-box .rail{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+  .amida-box .rung{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+  .amida-box .trail{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+  .amida-box .dot{fill:var(--accent)}
+  .amida-box .start{cursor:pointer}
+  .amida-box .start circle{fill:var(--ink);transition:transform .15s}
+  .amida-box .start text{fill:#fff;font-family:"Archivo Black";font-size:15px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+  .amida-box .start:hover circle{fill:var(--accent)}
+  .amida-box.busy .start{pointer-events:none}
+  .amida-box .start.used circle{fill:#bbb}
+  .amida-box .card-q rect{fill:#ece8df;stroke:var(--ink);stroke-width:2}
+  .amida-box .card-q text{font-family:"Archivo Black";font-size:22px;text-anchor:middle;dominant-baseline:central;fill:var(--sub)}
+  .amida-box .card-q.hit rect{fill:#fff3cd;stroke:var(--accent);stroke-width:4}
+  .amida-box .card-q .lbl{font-size:10px;fill:var(--ink)}
+  .amida-result{margin-top:18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;min-height:48px}
+  .amida-result strong{font-size:18px}
+  .amida-result .btn{padding:10px 18px;font-size:14px}
+  /* game corner */
+  .head h2.jp-title{font-size:clamp(32px,5vw,52px);font-weight:900;line-height:1.2}
+  .game-block{margin-bottom:64px}
+  .game-block:last-child{margin-bottom:0}
+  .game-block h3{font-size:24px;font-weight:900;margin-bottom:8px}
+  .game-block h3 .en{font-size:clamp(30px,4.5vw,44px);font-weight:400;line-height:1}
+  .game-block h3 small{font-size:14px;font-weight:700;color:var(--sub);margin-left:8px}
+  .game-entry{display:flex;align-items:center;gap:24px;flex-wrap:wrap;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:18px 24px;max-width:760px;text-decoration:none;transition:transform .15s, box-shadow .15s}
+  .game-entry:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+  .game-entry .cards{display:flex;gap:8px}
+  .game-entry .cards i{width:64px;height:64px;border:2px solid var(--line);border-radius:8px;background:var(--ink);background-image:radial-gradient(circle at 30% 30%,#333 0 18%,transparent 19%),radial-gradient(circle at 75% 70%,#333 0 14%,transparent 15%)}
+  .game-entry .cards i.up{background:#fff3cd;border-color:var(--accent);padding:4px}
+  .game-entry .cards img{width:100%;height:100%;object-fit:contain}
+  .game-entry .txt b{display:block;font-size:22px}
+  .game-entry .txt small{color:var(--sub);font-weight:700}
+  /* かぶってみた */
+  .kb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:700px){.kb-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+  .kb-item{position:relative;border:2px solid var(--line);border-radius:10px;overflow:hidden;padding:0;background:#ece8df;cursor:zoom-in;aspect-ratio:3/2;display:block;width:100%}
+  .kb-item img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+  .kb-item:hover img{transform:scale(1.05)}
+  .kb-item span{position:absolute;left:10px;bottom:8px;background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:1px 10px;font-size:11px}
   /* modal */
   dialog{border:2px solid var(--line);border-radius:12px;max-width:920px;width:calc(100% - 32px);padding:0;background:var(--card);color:var(--ink)}
   dialog::backdrop{background:rgba(20,20,20,.6)}
@@ -115,6 +158,7 @@
 
   /* about */
   .about{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:start}
+  .about .big img{width:100%;max-width:460px;height:auto}
   .about .big{font-size:clamp(28px,4vw,44px);font-weight:900;line-height:1.35}
   .about .big em{font-style:normal;color:var(--accent)}
   .about p+p{margin-top:1em}
@@ -169,9 +213,9 @@
     <h1><img src="images/lettering/helmet-ya-san-black.webp" alt="ヘルメット屋さん" width="1400" height="860"></h1>
     <p>役目を終えたヘルメットを、毎日ながめたくなるアートに。<br>アートスタジオチッパーが一つずつ手で描いた、世界にひとつだけのヘルメット作品。</p>
     <p class="hero-note">※ 保護帽（ヘルメット）としての基準は満たしていないため、かぶって身を守る用途には使えません。飾ったり、かぶったりして楽しんでください。</p>
-    <a href="#works" class="btn">作品を見る →</a>
+    <a href="#works" class="btn">ヘルメットを見る →</a>
   </div>
-  <div class="hero-img"><img id="heroImg" src="images/cutout/all-2.webp?v=3" alt="ペイントしたヘルメット作品6個"></div>
+  <div class="hero-img"><img id="heroImg" src="images/cutout/all-2.webp?v=5" alt="ペイントしたヘルメット作品6個"></div>
 </div>
 
 <div class="marquee en" aria-hidden="true"><div>
@@ -180,7 +224,7 @@
 </div></div>
 
 <section id="works">
-  <div class="head"><h2 class="hand big"><img src="images/lettering/ojizo-helmet-black.webp" alt="おじぞうさんヘルメット" width="1000" height="425"></h2><p>作品一覧 — すべて一点ものです</p></div>
+  <div class="head"><h2 class="hand big"><img src="images/lettering/ojizo-helmet-black.webp" alt="おじぞうさんヘルメット" width="1000" height="425"></h2><p>作品一覧</p></div>
   <div class="filter" role="group" aria-label="絞り込み">
     <button class="on" data-f="all">すべて</button>
     <button data-f="available">販売中</button>
@@ -189,20 +233,52 @@
   <div class="grid" id="grid"></div>
 </section>
 
+<section id="kabutte">
+  <div class="head"><h2 class="jp-title">かぶってみた</h2></div>
+  <div class="kb-grid">
+    <button type="button" class="kb-item" data-k="0"><img src="images/kabutte/1660.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
+    <button type="button" class="kb-item" data-k="1"><img src="images/kabutte/1620.webp" alt="REDのヘルメットをかぶったところ" loading="lazy"><span class="en">RED</span></button>
+    <button type="button" class="kb-item" data-k="2"><img src="images/kabutte/1655.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
+    <button type="button" class="kb-item" data-k="3"><img src="images/kabutte/1669.webp" alt="PINKのヘルメットをかぶったところ" loading="lazy"><span class="en">PINK</span></button>
+    <button type="button" class="kb-item" data-k="4"><img src="images/kabutte/1642.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
+    <button type="button" class="kb-item" data-k="5"><img src="images/kabutte/1630.webp" alt="REDのヘルメットをかぶったところ" loading="lazy"><span class="en">RED</span></button>
+    <button type="button" class="kb-item" data-k="6"><img src="images/kabutte/1657.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
+    <button type="button" class="kb-item" data-k="7"><img src="images/kabutte/1649.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
+    <button type="button" class="kb-item" data-k="8"><img src="images/kabutte/1671.webp" alt="PINKのヘルメットをかぶったところ" loading="lazy"><span class="en">PINK</span></button>
+  </div>
+</section>
+
 <section id="about">
-  <div class="head"><h2 class="en">ABOUT</h2><p>チッパーについて</p></div>
   <div class="about">
-    <div class="big">役目を終えたヘルメットを、<br><em>飾っておけるアート</em>に。</div>
+    <div class="big"><img src="images/lettering/oiteoku-dake-de-tanoshii-yo-black.webp" alt="置いておくだけで楽しいよ" width="1000" height="419"></div>
     <div>
-      <p>（仮の文章）古くなって保護具としては使えなくなったヘルメットも、丸いかたちと丈夫なからだはそのまま。アートスタジオチッパーは、そんなヘルメットに絵を描いて、玄関や部屋に飾っておきたくなる作品に生まれ変わらせています。</p>
-      <p>（仮の文章）下地づくりから絵付け、仕上げのコーティングまで、すべて手作業です。</p>
-      <p>（仮の文章）同じ柄は二度と描きません。気になる作品があれば、お早めにお問い合わせください。</p>
+      <p>わたしは山形出身なのですが、通学路にお地蔵さんなのかお釈迦さまの石像がいくつかあった。その前を通る時は、落ち葉や石をお供えして手をあわせていた。なんとなく、それらの石像は自分の登下校を見守ってくれているような気がしていた。</p>
+      <p>現在、子育てしていると、「神様、仏様、どうか、この子をお守りください」と思うことが多々ある。それが、このお地蔵さんをつくったきっかけです。</p>
     </div>
   </div>
 </section>
 
+<section id="game">
+  <div class="game-block" id="amida" hidden>
+    <h3><span class="en">AMIDA</span> <small>迷ったら、あみだくじで決めよう</small></h3>
+    <p class="lead">上の番号をひとつ選んでね。どの色のおじぞうさんにたどり着くかな？</p>
+    <div class="amida-box" id="amidaBox">
+      <svg id="amidaSvg" role="img" aria-label="あみだくじ"></svg>
+      <div class="amida-result" id="amidaResult"><button class="btn ghost" id="amidaAgain" type="button">もう一回（線を引き直す）</button></div>
+    </div>
+  </div>
+
+  <div class="game-block" id="memory">
+    <h3>ヘルメット神経衰弱 <small>同じ色のおじぞうさんを2つそろえよう</small></h3>
+    <a class="game-entry" href="memory.html">
+      <span class="cards" aria-hidden="true"><i></i><i class="up"><img src="images/cutout/yellow-1.webp?v=5" alt=""></i><i></i><i class="up"><img src="images/cutout/yellow-3.webp?v=5" alt=""></i></span>
+      <span class="txt"><b>あそぶ →</b><small>別のページでひらきます</small></span>
+    </a>
+  </div>
+</section>
+
 <section id="guide">
-  <div class="head"><h2 class="hand"><img src="images/lettering/konyu-no-nagare-black.webp" alt="購入の流れ" width="900" height="211"></h2><p class="en">HOW TO BUY</p></div>
+  <div class="head"><h2 class="hand"><img src="images/lettering/konyu-no-nagare-black.webp" alt="購入の流れ" width="900" height="211"></h2></div>
   <ol class="flow">
     <li><h4>作品を選ぶ</h4><p>作品をクリックして、写真・サイズ・価格をご確認ください。</p></li>
     <li><h4>お問い合わせ</h4><p>「購入する」ボタンから作品名を添えてご連絡ください。</p></li>
@@ -270,7 +346,7 @@
   <div class="count" id="lbCount"></div>
 </dialog>
 
-<script src="products.js?v=20261221-10"></script>
+<script src="products.js?v=20261221-13"></script>
 <script>
   const yen = n => n == null ? "ASK" : "¥" + n.toLocaleString("ja-JP");
   const priceHtml = (n, note) => n == null ? `<span style="font-size:.8em">価格はお問い合わせください</span>` : `${yen(n)}<small>${note}</small>`;
@@ -303,7 +379,7 @@
   function open(i){
     const p = PRODUCTS[i];
     const img = document.getElementById("mImg");
-    img.src = p.images[0]; img.alt = p.title; cur = {p, k:0};
+    img.src = p.images[0]; img.alt = p.title; cur = {p, k:0, gallery:false};
     const th = document.getElementById("mThumbs");
     th.innerHTML = "";
     if (p.images.length > 1) p.images.forEach((src,k) => {
@@ -344,9 +420,14 @@
   }
   function lbStep(d){
     cur.k += d; lbShow();
+    if (cur.gallery) return;
     document.getElementById("mImg").src = cur.p.images[cur.k];
     document.querySelectorAll("#mThumbs img").forEach((x,j) => x.className = j===cur.k ? "on" : "");
   }
+  // かぶってみた：写真を押すと拡大表示
+  const kb = [...document.querySelectorAll(".kb-item")];
+  const kbSet = { title: "かぶってみた", images: kb.map(b => b.querySelector("img").getAttribute("src")) };
+  kb.forEach((b,k) => b.onclick = () => { cur = { p: kbSet, k, gallery: true }; lbShow(); lb.showModal(); });
   document.getElementById("mImg").onclick = () => { if (cur){ lbShow(); lb.showModal(); } };
   lbImg.onclick = () => lb.close();
   lb.querySelector(".prev").onclick = () => lbStep(-1);
@@ -370,6 +451,101 @@
   document.getElementById("lawMail").textContent = SHOP.email;
   document.getElementById("y").textContent = new Date().getFullYear();
   document.getElementById("heroImg").src = SHOP.heroImage || (PRODUCTS[0] && PRODUCTS[0].images[0]);
+
+
+  // ===== あみだくじ =====
+  (function(){
+    const items = PRODUCTS.map((p,i)=>({p,i})).filter(x=>x.p.status==="available");
+    if (items.length < 2) return;
+    document.getElementById("amida").hidden = false;
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.getElementById("amidaSvg"), box = document.getElementById("amidaBox"), out = document.getElementById("amidaResult");
+    const n = items.length, GAP = 110, W = GAP*(n-1)+120, X0 = 60, TOP = 40, Y0 = 80, Y1 = 400, BOT = 470, H = 540;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const xOf = c => X0 + c*GAP;
+    const el = (tag, attrs, parent=svg) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+    let rungs, order, cards;
+
+    function build(){
+      svg.innerHTML = ""; box.classList.remove("busy");
+      out.querySelectorAll(":scope > :not(#amidaAgain)").forEach(e=>e.remove());
+      // 横線：段ごとに、となり合う列を重ならないように選ぶ
+      rungs = []; const levels = 9 + Math.floor(Math.random()*3);
+      for (let L=0; L<levels; L++){
+        const y = Y0 + (Y1-Y0)*(L+0.5)/levels + (Math.random()-.5)*14;
+        let c = Math.random()<.5 ? 0 : 1;
+        while (c < n-1){ if (Math.random() < .55){ rungs.push({c, y}); c += 2; } else c += 1; }
+      }
+      // どの列からも必ず1本は横線に触れるように足す
+      for (let c=0; c<n-1; c++) if (!rungs.some(r=>r.c===c)) rungs.push({c, y: Y0 + Math.random()*(Y1-Y0)});
+      rungs.sort((a,b)=>a.y-b.y);
+      order = items.map(x=>x).sort(()=>Math.random()-.5);   // 下に並ぶ作品の順番
+      for (let c=0; c<n; c++) el("line", {class:"rail", x1:xOf(c), y1:TOP, x2:xOf(c), y2:BOT-40});
+      rungs.forEach(r => el("line", {class:"rung", x1:xOf(r.c), y1:r.y, x2:xOf(r.c+1), y2:r.y}));
+      cards = order.map((it,c) => {
+        const g = el("g", {class:"card-q", transform:`translate(${xOf(c)-46},${BOT-40})`});
+        el("rect", {x:0, y:0, width:92, height:92, rx:10}, g);
+        el("text", {x:46, y:46}, g).textContent = "?";
+        return g;
+      });
+      for (let c=0; c<n; c++){
+        const g = el("g", {class:"start", tabindex:0, role:"button", "aria-label":`${c+1}番からスタート`});
+        el("circle", {cx:xOf(c), cy:TOP-6, r:18}, g);
+        el("text", {x:xOf(c), y:TOP-6}, g).textContent = c+1;
+        g.addEventListener("click", () => go(c, g));
+        g.addEventListener("keydown", e => { if (e.key==="Enter"||e.key===" "){ e.preventDefault(); go(c, g); } });
+      }
+    }
+
+    function go(start, startEl){
+      box.classList.add("busy"); startEl.classList.add("used");
+      svg.querySelectorAll(".trail,.dot").forEach(e=>e.remove());
+      cards.forEach(g=>g.classList.remove("hit"));
+      // 道のり
+      let c = start, y = TOP-6; const pts = [[xOf(c), y]];
+      for (const r of rungs){
+        if (r.c === c){ pts.push([xOf(c), r.y]); c = c+1; pts.push([xOf(c), r.y]); }
+        else if (r.c === c-1){ pts.push([xOf(c), r.y]); c = c-1; pts.push([xOf(c), r.y]); }
+      }
+      pts.push([xOf(c), BOT-40]);
+      const trail = el("polyline", {class:"trail", points: pts.map(p=>p.join(",")).join(" ")});
+      svg.insertBefore(trail, svg.querySelector(".card-q"));
+      const len = trail.getTotalLength();
+      trail.style.strokeDasharray = len; trail.style.strokeDashoffset = len;
+      const dot = el("circle", {class:"dot", r:10, cx:pts[0][0], cy:pts[0][1]});
+      const dur = Math.min(4200, 900 + len*2.2), t0 = performance.now();
+      const end = c;
+      (function step(){
+        const k = Math.min(1, (performance.now()-t0)/dur), e = k<.5 ? 2*k*k : 1-Math.pow(-2*k+2,2)/2;
+        trail.style.strokeDashoffset = len*(1-e);
+        const p = trail.getPointAtLength(len*e); dot.setAttribute("cx", p.x); dot.setAttribute("cy", p.y);
+        if (k < 1) setTimeout(step, 16); else reveal(end);
+      })();
+    }
+
+    function reveal(c){
+      // 全部めくる。当たりは強調
+      order.forEach((it,k) => {
+        const g = cards[k]; g.innerHTML = "";
+        el("rect", {x:0, y:0, width:92, height:92, rx:10}, g);
+        el("image", {href: it.p.images[0], x:4, y:2, width:84, height:72, preserveAspectRatio:"xMidYMid meet"}, g);
+        const t = el("text", {x:46, y:83, class:"lbl"}, g); t.textContent = it.p.title;
+        if (k === c) g.classList.add("hit");
+      });
+      const it = order[c];
+      out.querySelectorAll(":scope > :not(#amidaAgain)").forEach(e=>e.remove());
+      const msg = document.createElement("strong"); msg.textContent = `きょうのおじぞうさんは「${it.p.title}」！`;
+      const b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = "このヘルメットを見る →";
+      b.onclick = () => open(it.i);
+      out.prepend(b); out.prepend(msg);
+      box.classList.remove("busy");
+    }
+
+    document.getElementById("amidaAgain").onclick = build;
+    build();
+  })();
+
+
 
   render("all");
 </script>

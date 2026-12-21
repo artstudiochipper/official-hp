@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ヘルメット神経衰弱 | CHIPPER HELMET</title>
+<meta name="description" content="アートスタジオチッパーのおじぞうさんヘルメットで遊ぶ神経衰弱。同じ色のヘルメットを2つそろえよう。">
+<link rel="icon" href="images/cutout/yellow-1.webp?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f0e8; --ink:#141414; --sub:#6b665c; --line:#141414;
+    --accent:#e4572e; --card:#fffdf8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .en{font-family:"Archivo Black",sans-serif;letter-spacing:.02em}
+  header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
+  .bar{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+  .logo{text-decoration:none;font-size:20px;line-height:1}
+  .logo small{display:block;font-family:"Zen Kaku Gothic New";font-size:11px;font-weight:700;color:var(--sub);margin-top:4px;letter-spacing:.1em}
+  nav a{text-decoration:none;font-weight:700;font-size:14px;margin-left:24px}
+  nav a:hover{color:var(--accent)}
+  @media(max-width:640px){nav a{margin-left:14px;font-size:13px} nav a.hide-sp{display:none}}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border:2px solid var(--ink);border-radius:999px;cursor:pointer;font-size:15px;font-family:inherit;transition:.15s}
+  .btn:hover{background:var(--accent);border-color:var(--accent)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+  .btn[disabled]{background:#bbb;border-color:#bbb;cursor:not-allowed}
+  section{max-width:1200px;margin:auto;padding:88px 24px}
+  .head{display:flex;align-items:baseline;gap:16px;margin-bottom:36px;flex-wrap:wrap}
+  .head h2{font-size:clamp(36px,6vw,64px);line-height:1}
+  .head p{font-weight:700;color:var(--sub)}
+  .head h2.hand{line-height:0}
+  .head h2.hand img{height:clamp(44px,7vw,76px);width:auto}
+  .head h2.hand.big img{height:clamp(90px,13vw,150px)}
+  .head h2.jp-title{font-size:clamp(32px,5vw,52px);font-weight:900;line-height:1.2}
+  footer{background:var(--ink);color:#888;text-align:center;font-size:12px;padding:24px;border-top:1px solid #333}
+  .back{display:inline-block;margin-bottom:24px;font-weight:700;text-decoration:none;color:var(--sub)}
+  .back:hover{color:var(--accent)}
+  h1{font-size:clamp(30px,5vw,48px);font-weight:900;line-height:1.25}
+  .lead{font-weight:700;color:var(--sub);margin:10px 0 22px}
+  .mem-box{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:18px;max-width:760px}
+  .mem-stat{display:flex;gap:20px;flex-wrap:wrap;font-weight:700;font-size:14px;color:var(--sub);margin-bottom:14px}
+  .mem-stat b{color:var(--ink);font-family:"Archivo Black";font-weight:400;font-size:16px}
+  .mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media(max-width:560px){.mem-grid{grid-template-columns:repeat(3,1fr)}}
+  .mem-card{display:block;width:100%;border:0;background:none;padding:0;cursor:pointer;font-family:inherit;position:relative}
+  .mem-card::before{content:"";display:block;padding-top:100%}   /* 正方形にする */
+  .mem-card .face{position:absolute;top:0;left:0;width:100%;height:100%;border:2px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center}
+  .mem-card .back{background:var(--ink);color:var(--bg);font-family:"Archivo Black";font-size:26px;background-image:radial-gradient(circle at 30% 30%,#333 0 18%,transparent 19%),radial-gradient(circle at 75% 70%,#333 0 14%,transparent 15%)}
+  .mem-card:hover .back{background-color:#2a2a2a}
+  .mem-card .front{background:#ece8df;flex-direction:column;padding:6px;visibility:hidden}
+  .mem-card.open .front,.mem-card.done .front{visibility:visible}
+  .mem-card.open .back,.mem-card.done .back{visibility:hidden}
+  .mem-card.flip{animation:flip .3s}
+  @keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+  .mem-card .front img{width:100%;height:78%;object-fit:contain}
+  .mem-card .front span{font-family:"Archivo Black";font-size:11px;margin-top:2px}
+  .mem-card.done .front{background:#fff3cd;border-color:var(--accent)}
+  .mem-card.miss{animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .mem-result{margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .mem-result strong{font-size:18px}
+  .mem-result .btn{padding:10px 18px;font-size:14px}
+  .mem-box{margin-top:0}
+  .mem-foot{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a href="index.html" class="logo en">CHIPPER HELMET<small>アートスタジオチッパー</small></a>
+    <nav>
+      <a href="index.html#works">作品</a>
+      <a href="index.html#game">ゲームコーナー</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <a class="back" href="index.html#game">← ゲームコーナーにもどる</a>
+  <h1>ヘルメット神経衰弱</h1>
+  <p class="lead">カードを2枚めくってね。顔の向きがちがっても、同じ色のおじぞうさんならそろうよ。</p>
+  <div class="mem-box">
+    <div class="mem-stat"><span>めくった回数 <b id="memMoves">0</b></span><span>そろった <b id="memPairs">0</b> / <b id="memTotal">0</b></span><span>時間 <b id="memTime">0:00</b></span></div>
+    <div class="mem-grid" id="memGrid"></div>
+    <div class="mem-result" id="memResult"><button class="btn ghost" id="memAgain" type="button">はじめから</button></div>
+  </div>
+  <div class="mem-foot">
+    <a class="btn" href="index.html#works">ヘルメットを見る →</a>
+    <a class="btn ghost" href="index.html#game">ゲームコーナーにもどる</a>
+  </div>
+</section>
+
+<footer>© <span id="y"></span> ART STUDIO CHIPPER</footer>
+
+<script src="products.js?v=20261221-13"></script>
+<script>
+  // ===== ヘルメット神経衰弱 =====
+  (function(){
+    const grid = document.getElementById("memGrid"), res = document.getElementById("memResult");
+    const $ = id => document.getElementById(id);
+    let first = null, lock = false, moves = 0, pairs = 0, total = 0, t0 = 0, timer = null;
+    function fmt(s){ return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+    function tick(){ $("memTime").textContent = fmt(Math.floor((Date.now()-t0)/1000)); }
+    function build(){
+      clearInterval(timer); timer = null; first = null; lock = false; moves = 0; pairs = 0;
+      res.querySelectorAll(":scope > :not(#memAgain)").forEach(e=>e.remove());
+      const deck = [];
+      PRODUCTS.forEach((p,i) => {
+        const a = p.images[0], b = p.images[2] || p.images[1] || p.images[0];   // 顔が左向き・右向き
+        deck.push({k:i, src:a, t:p.title}, {k:i, src:b, t:p.title});
+      });
+      total = deck.length/2;
+      for (let i=deck.length-1; i>0; i--){ const j = Math.floor(Math.random()*(i+1)); [deck[i],deck[j]] = [deck[j],deck[i]]; }
+      $("memMoves").textContent = 0; $("memPairs").textContent = 0; $("memTotal").textContent = total; $("memTime").textContent = "0:00";
+      grid.innerHTML = "";
+      deck.forEach(c => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "mem-card"; b.setAttribute("aria-label", "うらのカード");
+        b.innerHTML = `<div class="face back">?</div><div class="face front"><img src="${c.src}" alt=""><span>${c.t}</span></div>`;
+        b.onclick = () => flip(b, c);
+        grid.appendChild(b);
+      });
+    }
+    function turn(el, show){
+      el.classList.remove("flip"); void el.offsetWidth; el.classList.add("flip");
+      setTimeout(() => el.classList.toggle("open", show), 150);
+      setTimeout(() => el.classList.remove("flip"), 320);
+    }
+    function flip(b, c){
+      if (lock || b.dataset.up === "1" || b.classList.contains("done")) return;
+      b.dataset.up = "1";
+      if (!timer){ t0 = Date.now(); timer = setInterval(tick, 500); }
+      turn(b, true); b.setAttribute("aria-label", c.t);
+      if (!first){ first = {b, c}; return; }
+      moves++; $("memMoves").textContent = moves;
+      const f = first; first = null;
+      if (f.c.k === c.k){
+        setTimeout(() => { [f.b, b].forEach(x => { x.classList.remove("open"); x.classList.add("done"); }); }, 350);
+        pairs++; $("memPairs").textContent = pairs;
+        if (pairs === total) setTimeout(clear, 500);
+      } else {
+        lock = true;
+        setTimeout(() => { [f.b, b].forEach(x => x.classList.add("miss")); }, 350);
+        setTimeout(() => { [f.b, b].forEach(x => { x.classList.remove("miss"); turn(x, false); x.dataset.up = ""; x.setAttribute("aria-label","うらのカード"); }); setTimeout(() => lock = false, 300); }, 1100);
+      }
+    }
+    function clear(){
+      clearInterval(timer); timer = null; tick();
+      const sec = Math.floor((Date.now()-t0)/1000);
+      const rank = moves <= total+2 ? "すごい！記憶の達人！" : moves <= total*2 ? "おみごと！" : "よくがんばりました！";
+      const msg = document.createElement("strong");
+      msg.textContent = `クリア！ ${moves}回・${fmt(sec)}　${rank}`;
+      res.prepend(msg);
+    }
+    $("memAgain").onclick = build;
+    build();
+  })();
+  document.getElementById("y").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
