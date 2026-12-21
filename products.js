@@ -76,7 +76,7 @@ const PRODUCTS = [
 
 /* 問い合わせ先（ここを本物に書きかえる） */
 const SHOP = {
-  email: "info@example.com",        // 購入・問い合わせ用メール
+  email: "chihiro19800530@gmail.com", // 購入・問い合わせ用メール
   instagram: "",                    // 例: "art_studio_chipper"（@なし）。空なら非表示
   formUrl: "",                     // Googleフォームなど。空なら非表示
   heroImage: "images/all-1.jpg"     // トップの大きな写真
