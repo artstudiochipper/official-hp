@@ -73,9 +73,6 @@
   .mem-card .front span{font-family:"Archivo Black";font-size:11px;margin-top:2px}
   .mem-card.done .front{background:#fff3cd;border-color:var(--accent)}
   .mem-card.miss{animation:shake .35s}
-  .mem-oops{height:0;overflow:visible;text-align:center;font-weight:900;color:var(--accent);font-size:18px;opacity:0;position:relative;top:-4px;pointer-events:none}
-  .mem-oops.show{animation:oops 1.6s ease forwards}
-  @keyframes oops{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
   @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
   .mem-result{margin-top:16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .mem-result strong{font-size:18px}
@@ -101,7 +98,6 @@
   <p class="lead">カードを2枚めくってね。顔の向きがちがっても、同じ色のおじぞうさんならそろうよ。<br>まちがえたら、そろえたカードもぜんぶうらに戻って、さいしょから。カードの場所は変わらないので、おぼえておこう！</p>
   <div class="mem-box">
     <div class="mem-stat"><span>めくった回数 <b id="memMoves">0</b></span><span>そろった <b id="memPairs">0</b> / <b id="memTotal">0</b></span><span>やり直し <b id="memRetry">0</b></span><span>時間 <b id="memTime">0:00</b></span></div>
-    <div class="mem-oops" id="memOops" aria-live="polite"></div>
     <div class="mem-grid" id="memGrid"></div>
     <div class="mem-result" id="memResult"><button class="btn ghost" id="memAgain" type="button">はじめから</button></div>
   </div>
@@ -124,7 +120,7 @@
     function tick(){ $("memTime").textContent = fmt(Math.floor((Date.now()-t0)/1000)); }
     function build(){
       clearInterval(timer); timer = null; first = null; lock = false; moves = 0; pairs = 0; retry = 0;
-      $("memRetry").textContent = 0; $("memOops").classList.remove("show");
+      $("memRetry").textContent = 0;
       res.querySelectorAll(":scope > :not(#memAgain)").forEach(e=>e.remove());
       const deck = [];
       PRODUCTS.forEach((p,i) => {
@@ -167,7 +163,6 @@
         setTimeout(() => {
           retry++; $("memRetry").textContent = retry;
           pairs = 0; $("memPairs").textContent = 0;
-          const oops = $("memOops"); oops.textContent = "ざんねん！さいしょから"; oops.classList.remove("show"); void oops.offsetWidth; oops.classList.add("show");
           grid.querySelectorAll(".mem-card").forEach(x => {
             if (!(x === f.b || x === b || x.classList.contains("done"))) return;
             x.classList.remove("miss", "done"); turn(x, false); x.dataset.up = ""; x.setAttribute("aria-label","うらのカード");
