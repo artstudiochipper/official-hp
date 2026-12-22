@@ -38,14 +38,14 @@
   @media(max-width:640px){nav a{margin-left:14px;font-size:13px} nav a.hide-sp{display:none}}
 
   /* hero */
-  .hero{max-width:1200px;margin:auto;padding:72px 24px 56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+  .hero{padding:0 0 56px max(24px,calc(50% - 576px));display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:center}
   .hero h1{margin:0;line-height:0}
   .hero h1 img{width:100%;max-width:620px;height:auto}
   .hero p{margin-top:24px;font-size:17px;font-weight:700;max-width:30em}
   .hero .btn{margin-top:28px}
-  .hero-img{aspect-ratio:1;border:2px solid var(--line);border-radius:50% 50% 8px 8px;overflow:hidden;background:#ece8df}
-  .hero-img img{width:100%;height:100%;object-fit:contain;padding:8%}
-  @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:40px}.hero-img{max-width:360px}}
+  .hero-img{aspect-ratio:1;width:100%;max-height:max(560px,88vh);overflow:hidden}
+  .hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+  @media(max-width:760px){.hero{grid-template-columns:1fr;padding:40px 0 40px}.hero>div:not(.hero-img){padding:0 24px}}
 
   .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border:2px solid var(--ink);border-radius:999px;cursor:pointer;font-size:15px;font-family:inherit;transition:.15s}
   .btn:hover{background:var(--accent);border-color:var(--accent)}
@@ -246,7 +246,7 @@
     <p>飾ってヨシ。かぶってヨシ。<br>大切なあの人へ。プレゼントにも。</p>
     <p class="hero-note">※ 保護帽（ヘルメット）としての基準は満たしていないため、かぶって身を守る用途には使えません。飾ったり、かぶったりして楽しんでください。</p>
   </div>
-  <div class="hero-img"><img id="heroImg" src="images/cutout/all-2.webp?v=5" alt="ペイントしたヘルメット作品6個"></div>
+  <div class="hero-img"><img id="heroImg" src="images/hero-1676.webp" alt="アトリエの床に並んだ、色とりどりのペイントヘルメット"></div>
 </div>
 
 <div class="parade" id="parade" aria-hidden="true"></div>
@@ -268,20 +268,33 @@
     <button type="button" class="kb-item" data-k="1"><img src="images/kabutte/1622.webp" alt="REDのヘルメットをかぶったところ" loading="lazy"><span class="en">RED</span></button>
     <button type="button" class="kb-item" data-k="2"><img src="images/kabutte/1655.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
     <button type="button" class="kb-item" data-k="3"><img src="images/kabutte/1670.webp" alt="PINKのヘルメットをかぶったところ" loading="lazy"><span class="en">PINK</span></button>
-    <button type="button" class="kb-item" data-k="4"><img src="images/kabutte/1649.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
-    <button type="button" class="kb-item" data-k="5"><img src="images/kabutte/1630.webp" alt="REDのヘルメットをかぶったところ" loading="lazy"><span class="en">RED</span></button>
-    <button type="button" class="kb-item kb-more" data-k="6"><img src="images/kabutte/1654.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
-    <button type="button" class="kb-item kb-more" data-k="7"><img src="images/kabutte/1664.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
-    <button type="button" class="kb-item kb-more" data-k="8"><img src="images/kabutte/1610.webp" alt="REDのヘルメットをかぶったところ" loading="lazy"><span class="en">RED</span></button>
-    <button type="button" class="kb-item kb-more" data-k="9"><img src="images/kabutte/1645.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
-    <button type="button" class="kb-item kb-more" data-k="10"><img src="images/kabutte/1652.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
-    <button type="button" class="kb-item kb-more" data-k="11"><img src="images/kabutte/1659.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
-    <button type="button" class="kb-item kb-more" data-k="12"><img src="images/kabutte/1615.webp" alt="REDのヘルメットをかぶったところ" loading="lazy"><span class="en">RED</span></button>
-    <button type="button" class="kb-item kb-more" data-k="13"><img src="images/kabutte/1638.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
-    <button type="button" class="kb-item kb-more" data-k="14"><img src="images/kabutte/1671.webp" alt="PINKのヘルメットをかぶったところ" loading="lazy"><span class="en">PINK</span></button>
-    <button type="button" class="kb-item kb-more" data-k="15"><img src="images/kabutte/1663.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
-    <button type="button" class="kb-item kb-more" data-k="16"><img src="images/kabutte/1653.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
-    <button type="button" class="kb-item kb-more" data-k="17"><img src="images/kabutte/1621.webp" alt="REDのヘルメットをかぶったところ" loading="lazy"><span class="en">RED</span></button>
+    <button type="button" class="kb-item" data-k="4"><img src="images/kabutte/1696.webp" alt="BLUEのヘルメットをかぶったところ" loading="lazy"><span class="en">BLUE</span></button>
+    <button type="button" class="kb-item" data-k="5"><img src="images/kabutte/1732.webp" alt="CHOCOLATEのヘルメットをかぶったところ" loading="lazy"><span class="en">CHOCOLATE</span></button>
+    <button type="button" class="kb-item kb-more" data-k="6"><img src="images/kabutte/1755.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
+    <button type="button" class="kb-item kb-more" data-k="7"><img src="images/kabutte/1749.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
+    <button type="button" class="kb-item kb-more" data-k="8"><img src="images/kabutte/1746.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
+    <button type="button" class="kb-item kb-more" data-k="9"><img src="images/kabutte/1744.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
+    <button type="button" class="kb-item kb-more" data-k="10"><img src="images/kabutte/1710.webp" alt="BLUEのヘルメットをかぶったところ" loading="lazy"><span class="en">BLUE</span></button>
+    <button type="button" class="kb-item kb-more" data-k="11"><img src="images/kabutte/1706.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
+    <button type="button" class="kb-item kb-more" data-k="12"><img src="images/kabutte/1698.webp" alt="BLUEのヘルメットをかぶったところ" loading="lazy"><span class="en">BLUE</span></button>
+    <button type="button" class="kb-item kb-more" data-k="13"><img src="images/kabutte/1690.webp" alt="BLUEのヘルメットを手に持っているところ" loading="lazy"><span class="en">BLUE</span></button>
+    <button type="button" class="kb-item kb-more" data-k="14"><img src="images/kabutte/1687.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
+    <button type="button" class="kb-item kb-more" data-k="15"><img src="images/kabutte/1683.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
+    <button type="button" class="kb-item kb-more" data-k="16"><img src="images/kabutte/1680.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
+    <button type="button" class="kb-item kb-more" data-k="17"><img src="images/kabutte/1649.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
+    <button type="button" class="kb-item kb-more" data-k="18"><img src="images/kabutte/1630.webp" alt="REDのヘルメットをかぶったところ" loading="lazy"><span class="en">RED</span></button>
+    <button type="button" class="kb-item kb-more" data-k="19"><img src="images/kabutte/1654.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
+    <button type="button" class="kb-item kb-more" data-k="20"><img src="images/kabutte/1664.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
+    <button type="button" class="kb-item kb-more" data-k="21"><img src="images/kabutte/1610.webp" alt="REDのヘルメットをかぶったところ" loading="lazy"><span class="en">RED</span></button>
+    <button type="button" class="kb-item kb-more" data-k="22"><img src="images/kabutte/1645.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
+    <button type="button" class="kb-item kb-more" data-k="23"><img src="images/kabutte/1652.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
+    <button type="button" class="kb-item kb-more" data-k="24"><img src="images/kabutte/1659.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
+    <button type="button" class="kb-item kb-more" data-k="25"><img src="images/kabutte/1615.webp" alt="REDのヘルメットをかぶったところ" loading="lazy"><span class="en">RED</span></button>
+    <button type="button" class="kb-item kb-more" data-k="26"><img src="images/kabutte/1638.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
+    <button type="button" class="kb-item kb-more" data-k="27"><img src="images/kabutte/1671.webp" alt="PINKのヘルメットをかぶったところ" loading="lazy"><span class="en">PINK</span></button>
+    <button type="button" class="kb-item kb-more" data-k="28"><img src="images/kabutte/1663.webp" alt="GREENのヘルメットをかぶったところ" loading="lazy"><span class="en">GREEN</span></button>
+    <button type="button" class="kb-item kb-more" data-k="29"><img src="images/kabutte/1653.webp" alt="YELLOWのヘルメットをかぶったところ" loading="lazy"><span class="en">YELLOW</span></button>
+    <button type="button" class="kb-item kb-more" data-k="30"><img src="images/kabutte/1621.webp" alt="REDのヘルメットをかぶったところ" loading="lazy"><span class="en">RED</span></button>
   </div>
   <div class="kb-more-wrap"><button type="button" class="btn ghost kb-more-btn" id="kbMore" aria-label="もっと見る"><img src="images/lettering/motto-miru-black.webp" alt="もっと見る" width="662" height="171"></button></div>
 </section>
@@ -315,8 +328,8 @@
     </a>
   </div>
   <div class="game-block" id="kaburi">
-    <h3>ヘルメットかぶりゲーム <small>石からは守れるけど、うんちはアウト！ あめは1ポイント</small></h3>
-    <a class="game-entry" href="kaburi.html"><span class="cards kg-icons" aria-hidden="true"><img src="images/game/stone.webp" alt=""><img src="images/game/h-yellow.webp" alt=""><img src="images/game/player.webp" alt=""><img src="images/game/poop.webp" alt=""><img src="images/game/candy.webp" alt=""></span><span class="txt"><b>あそぶ →</b><small>別のページでひらきます</small></span></a>
+    <h3>ヘルメットかぶりゲーム <small>石からは守れるけど、うんちはアウト！ あめは1ポイント、さくらんぼは3ポイント。上位10人は名前をのこせるよ</small></h3>
+    <a class="game-entry" href="kaburi.html"><span class="cards kg-icons" aria-hidden="true"><img src="images/game/stone.webp" alt=""><img src="images/game/h-yellow.webp" alt=""><img src="images/game/player.webp" alt=""><img src="images/game/poop.webp" alt=""><img src="images/game/candy.webp?v=2" alt=""><img src="images/game/cherry.webp" alt=""></span><span class="txt"><b>あそぶ →</b><small>別のページでひらきます</small></span></a>
   </div>
 </section>
 
@@ -476,7 +489,19 @@
   const kbRest = kb.length - 6;
   if (kbRest <= 0) kbMore.parentNode.remove();
   else {
-    kbMore.onclick = () => { document.querySelector(".kb-grid").classList.add("all"); kbMore.parentNode.remove(); };
+    const kbGrid = document.querySelector(".kb-grid"), kbMoreImg = kbMore.querySelector("img");
+    kbMore.setAttribute("aria-expanded", "false");
+    kbMore.onclick = () => {
+      const open = kbGrid.classList.toggle("all");
+      const label = open ? "しまう" : "もっと見る";
+      kbMoreImg.src = `images/lettering/${open ? "shimau" : "motto-miru"}-black.webp`;
+      kbMoreImg.width = open ? 476 : 662;
+      kbMoreImg.alt = label;
+      kbMore.setAttribute("aria-label", label);
+      kbMore.setAttribute("aria-expanded", open);
+      // しまったら、「かぶってみた」の頭にもどる
+      if (!open) document.getElementById("kabutte").scrollIntoView();
+    };
   }
   kb.forEach((b,k) => b.onclick = () => { cur = { p: kbSet, k, gallery: true }; lbShow(); lb.showModal(); });
   document.getElementById("mImg").onclick = () => { if (cur){ lbShow(); lb.showModal(); } };

@@ -93,5 +93,5 @@ const SHOP = {
   orderForm: "https://docs.google.com/forms/d/e/1FAIpQLSdC9K9kkgsHVHYO2guFfzK0tPFLA0rewA9z_qzppcWVR_BvYg/viewform?usp=pp_url&entry.2088234959=",
   instagram: "",                    // 例: "art_studio_chipper"（@なし）。空なら非表示
   formUrl: "",                     // Googleフォームなど。空なら非表示
-  heroImage: "images/cutout/all-2.webp?v=5"     // トップの大きな写真
+  heroImage: "images/hero-1676.webp"     // トップの大きな写真
 };
