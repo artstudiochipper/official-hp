@@ -78,6 +78,27 @@
   .mem-result strong{font-size:18px}
   .mem-result .btn{padding:10px 18px;font-size:14px}
   .mem-box{margin-top:0}
+  .kg-form{display:flex;flex-direction:column;gap:6px;width:100%;max-width:300px}
+  .kg-form[hidden]{display:none}
+  .kg-form label{font-weight:900;font-size:14px;color:var(--accent)}
+  .kg-form div{display:flex;gap:8px}
+  .kg-form input{flex:1;min-width:0;font:700 16px "Zen Kaku Gothic New",sans-serif;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;user-select:text;-webkit-user-select:text}
+  .kg-form .btn{padding:8px 18px}
+  .kg-form p{font-size:12px;font-weight:700;color:var(--sub)}
+  .kg-form .kg-err{color:var(--accent)}
+  .kg-form .kg-err:empty{display:none}
+  .kg-rank{margin-top:28px;border:2px solid var(--line);border-radius:12px;background:var(--card);padding:18px 20px}
+  .kg-rank h2{font-size:20px;font-weight:900;line-height:1.4;margin-bottom:8px}
+  .kg-rank h2 small{font-size:12px;color:var(--sub);font-weight:700}
+  .kg-rank ol{list-style:none}
+  .kg-rank li{display:flex;gap:12px;align-items:baseline;padding:6px 4px;border-top:1px solid #d8d3c8;font-weight:700}
+  .kg-rank li i{font:normal 16px "Archivo Black";width:1.8em;text-align:right}
+  .kg-rank li span{flex:1;min-width:0;overflow-wrap:anywhere}
+  .kg-rank li b{font-family:"Archivo Black";font-weight:400}
+  .kg-rank li.empty{color:#b9b3a6}
+  .kg-rank li.me{background:#fff3cd}
+  .kg-rank{max-width:760px}
+  .kg-form{margin-top:16px}
   .mem-foot{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap}
 </style>
 </head>
@@ -95,11 +116,21 @@
 <section>
   <a class="back" href="index.html#game">← ゲームコーナーにもどる</a>
   <h1 class="hand-h1"><img src="images/lettering/helmet-shinkeisuijaku-black.webp" alt="ヘルメット神経衰弱" width="1783" height="275"></h1>
-  <p class="lead">カードを2枚めくってね。顔の向きがちがっても、同じ色のおじぞうさんならそろうよ。<br>まちがえたら、そろえたカードもぜんぶうらに戻って、さいしょから。カードの場所は変わらないので、おぼえておこう！</p>
+  <p class="lead">カードを2枚めくってね。顔の向きがちがっても、同じ色のおじぞうさんならそろうよ。<br>まちがえたら、そろえたカードもぜんぶうらに戻って、さいしょから。カードの場所は変わらないので、おぼえておこう！<br>クリアまでの時間が短い上位10人は、ランキングに名前をのこせるよ！</p>
   <div class="mem-box">
     <div class="mem-stat"><span>めくった回数 <b id="memMoves">0</b></span><span>そろった <b id="memPairs">0</b> / <b id="memTotal">0</b></span><span>やり直し <b id="memRetry">0</b></span><span>時間 <b id="memTime">0:00</b></span></div>
     <div class="mem-grid" id="memGrid"></div>
     <div class="mem-result" id="memResult"><button class="btn ghost" id="memAgain" type="button">はじめから</button></div>
+    <form class="kg-form" id="memForm" hidden>
+      <label for="memName">ランキング入り！ 名前をのこそう（8文字まで）</label>
+      <div><input id="memName" type="text" maxlength="8" autocomplete="off" placeholder="ニックネーム" required><button class="btn" id="memSend" type="submit">のこす</button></div>
+      <p>みんなに見えるので、本名は書かないでね</p>
+      <p class="kg-err" id="memErr" role="alert"></p>
+    </form>
+  </div>
+  <div class="kg-rank">
+    <h2>はやさ ランキング <small id="memRankNote"></small></h2>
+    <ol id="memRank"></ol>
   </div>
   <div class="mem-foot">
     <a class="btn" href="index.html#works">ヘルメットを見る →</a>
@@ -109,7 +140,7 @@
 
 <footer>© <span id="y"></span> ART STUDIO CHIPPER</footer>
 
-<script src="products.js?v=20261221-15"></script>
+<script src="products.js?v=20261222-1"></script>
 <script>
   // ===== ヘルメット神経衰弱 =====
   (function(){
@@ -118,7 +149,59 @@
     let first = null, lock = false, moves = 0, pairs = 0, total = 0, t0 = 0, timer = null, retry = 0;
     function fmt(s){ return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
     function tick(){ $("memTime").textContent = fmt(Math.floor((Date.now()-t0)/1000)); }
+
+    // ── 時間のランキング（短い順に10人）。時間は 0.1秒単位の数 ──
+    const RANK_URL = "https://script.google.com/macros/s/AKfycbzdOliUJb_o6lkD-AFK3tkf4kvxAsEsT9B14QVAWCLRqfxFSNiIBSj8zpL1RbQxUYU/exec";   // 受け口は tools/kaburi-ranking.gs
+    const TOP = 10;
+    const form = $("memForm");
+    let ranking = null, entry = null, endAt = 0;
+    const fmtT = v => Math.floor(v/600) + ":" + String(Math.floor(v%600/10)).padStart(2,"0") + "." + v%10;
+    async function call(url, opt){
+      const c = new AbortController(), to = setTimeout(() => c.abort(), 15000);
+      try {
+        const d = await (await fetch(url, { ...opt, signal: c.signal })).json();
+        if (!d.ok) throw new Error(d.error || "error");
+        if (d.game !== "memory") throw new Error("old");      // 受け口が古いまま
+        return d;
+      } finally { clearTimeout(to); }
+    }
+    function showRank(me){
+      $("memRankNote").textContent = "";
+      $("memRank").replaceChildren(...Array.from({ length: TOP }, (_, i) => {
+        const r = ranking[i], li = document.createElement("li");
+        [["i", i + 1], ["span", r ? r.name : "―"], ["b", r ? fmtT(r.time) : ""]].forEach(([tag, v]) => { const el = document.createElement(tag); el.textContent = v; li.append(el); });
+        if (!r) li.className = "empty"; else if (me === i + 1) li.className = "me";
+        return li;
+      }));
+    }
+    async function refreshRank(){
+      $("memRankNote").textContent = "読みこみ中…";
+      try { ranking = (await call(RANK_URL + "?game=memory")).list; showRank(); }
+      catch (e) { $("memRankNote").textContent = "いまは読みこめません"; }
+    }
+    form.onsubmit = async ev => {
+      ev.preventDefault();
+      const name = $("memName").value.trim(), sent = entry, btn = $("memSend"), err = $("memErr");
+      if (!name || !sent || btn.disabled) return;
+      btn.disabled = true; btn.textContent = "送信中…"; err.textContent = "";
+      try {
+        const d = await call(RANK_URL, { method: "POST", body: JSON.stringify({ game: "memory", name, ...sent }) });
+        localStorage.setItem("kaburiName", name);               // 名前はかぶりゲームと共通
+        ranking = d.list; showRank(d.rank);
+        if (entry === sent){
+          entry = null; form.hidden = true;
+          const p = document.createElement("span"); p.textContent = d.rank ? `${d.rank}位に名前がのこったよ！` : "ほかの人にぬかれて、おしくもランク外…";
+          res.insertBefore(p, $("memAgain"));
+        }
+      } catch (e) {
+        if (entry === sent) err.textContent = e.message === "name" ? "その名前は使えないみたい。別の名前にしてね" : "送れませんでした。もう一度「のこす」を押してね";
+      }
+      btn.disabled = false; btn.textContent = "のこす";
+    };
+
+    let clearT = null;
     function build(){
+      clearTimeout(clearT); entry = null; form.hidden = true; $("memErr").textContent = "";
       clearInterval(timer); timer = null; first = null; lock = false; moves = 0; pairs = 0; retry = 0;
       $("memRetry").textContent = 0;
       res.querySelectorAll(":scope > :not(#memAgain)").forEach(e=>e.remove());
@@ -155,7 +238,7 @@
       if (f.c.k === c.k){
         setTimeout(() => { [f.b, b].forEach(x => { x.classList.remove("open"); x.classList.add("done"); }); }, 350);
         pairs++; $("memPairs").textContent = pairs;
-        if (pairs === total) setTimeout(clear, 500);
+        if (pairs === total){ endAt = Date.now(); clearInterval(timer); clearT = setTimeout(clear, 500); }
       } else {
         lock = true;
         setTimeout(() => { [f.b, b].forEach(x => x.classList.add("miss")); }, 350);
@@ -172,15 +255,21 @@
       }
     }
     function clear(){
-      clearInterval(timer); timer = null; tick();
-      const sec = Math.floor((Date.now()-t0)/1000);
+      timer = null;
+      const time = Math.floor((endAt - t0) / 100);
+      $("memTime").textContent = fmtT(time);
       const rank = retry === 0 ? "すごい！一発クリア！" : retry <= 3 ? "おみごと！" : "よくがんばりました！";
       const msg = document.createElement("strong");
-      msg.textContent = `クリア！ やり直し${retry}回・${fmt(sec)}　${rank}`;
+      msg.textContent = `クリア！ やり直し${retry}回・${fmtT(time)}　${rank}`;
       res.prepend(msg);
+      if (ranking && (ranking.length < TOP || time < ranking[TOP-1].time)){
+        entry = { time, id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10).padEnd(8, "0") };
+        $("memName").value = localStorage.getItem("kaburiName") || "";
+        form.hidden = false;
+      }
     }
     $("memAgain").onclick = build;
-    build();
+    build(); refreshRank();
   })();
   document.getElementById("y").textContent = new Date().getFullYear();
 </script>

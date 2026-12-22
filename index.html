@@ -36,6 +36,8 @@
   nav a{text-decoration:none;font-weight:700;font-size:14px;margin-left:24px}
   nav a:hover{color:var(--accent)}
   @media(max-width:640px){nav a{margin-left:14px;font-size:13px} nav a.hide-sp{display:none}}
+  /* スマホ：メニュー4つが入りきらないので、ロゴの下の段に並べる */
+  @media(max-width:560px){.bar{flex-direction:column;align-items:stretch;gap:12px;padding:10px 24px} .bar nav{display:flex;justify-content:space-between;align-items:center} .bar nav a.hand-nav{margin-left:0;padding:4px 0} .bar nav a.hand-nav img{height:15px} section,.game-block{scroll-margin-top:84px}}
 
   /* hero */
   .hero{padding:0 0 56px max(24px,calc(50% - 576px));display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:center}
@@ -232,6 +234,7 @@
     <a href="#" class="logo hand-logo"><img class="sub" src="images/lettering/art-studio-chipper-line-black.webp" alt="アートスタジオチッパー" width="2407" height="290"><img src="images/lettering/helmet-yasan-kana-black.webp" alt="ヘルメットやさん" width="1048" height="139"></a>
     <nav>
       <a href="#works" class="hand-nav"><img src="images/lettering/helmet-black.webp" alt="ヘルメット" width="822" height="168"></a>
+      <a href="#game" class="hand-nav"><img src="images/lettering/game-black.webp" alt="ゲーム" width="435" height="220"></a>
       <a href="#guide" class="hand-nav"><img src="images/lettering/go-konyu-black.webp" alt="ご購入" width="660" height="196"></a>
       <a href="#contact" class="hand-nav"><img src="images/lettering/otoiawase-black.webp" alt="お問い合わせ" width="1824" height="395"></a>
     </nav>
@@ -399,7 +402,7 @@
   <div class="count" id="lbCount"></div>
 </dialog>
 
-<script src="products.js?v=20261221-15"></script>
+<script src="products.js?v=20261222-1"></script>
 <script>
   const yen = n => n == null ? "ASK" : "¥" + n.toLocaleString("ja-JP");
   const priceHtml = (n, note) => n == null ? `<span style="font-size:.8em">価格はお問い合わせください</span>` : `${yen(n)}<small>${note}</small>`;

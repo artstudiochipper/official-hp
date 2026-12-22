@@ -1,41 +1,57 @@
 /**
- * ヘルメットかぶりゲーム「あめポイント」ランキングの受け口
+ * ゲームのランキングの受け口（ヘルメットかぶりゲーム＝あめポイント／ヘルメット神経衰弱＝時間）
  * 使い方：
  *  1. script.google.com で新しいプロジェクトを作り、これを全部貼り付けて保存
  *  2. 関数「setup」を実行して許可 → 記録用のスプレッドシートができ、実行ログに URL が出ます
  *  3. 「デプロイ」→「新しいデプロイ」→ 種類「ウェブアプリ」
  *     次のユーザーとして実行：自分 ／ アクセスできるユーザー：全員
- *  4. 出てきた URL（https://script.google.com/macros/s/…/exec）を kaburi.html の RANK_URL に入れる
+ *  4. 出てきた URL（https://script.google.com/macros/s/…/exec）を kaburi.html と memory.html の RANK_URL に入れる
+ * 直したとき：「デプロイを管理」→ 鉛筆 →「新バージョン」でデプロイ（URL は変わらない）
  * 名前を消したいとき：スプレッドシートのその行を削除するだけ
  */
 const TOP = 10;
 const NAME_MAX = 8;
 
+const MEMORY_SHEET = '神経衰弱';
+
 function setup() {
-  Logger.log(SpreadsheetApp.openById(sheet_().getParent().getId()).getUrl());
+  sheet_('memory');
+  Logger.log(sheet_('kaburi').getParent().getUrl());
 }
 
-function sheet_() {
+function book_() {
   const props = PropertiesService.getScriptProperties();
   const id = props.getProperty('SHEET_ID');
-  if (id) return SpreadsheetApp.openById(id).getSheets()[0];
+  if (id) return SpreadsheetApp.openById(id);
   const ss = SpreadsheetApp.create('ヘルメットかぶりゲーム ランキング');
   props.setProperty('SHEET_ID', ss.getId());
-  const sh = ss.getSheets()[0];
-  sh.appendRow(['日時', '名前', 'あめポイント', '記録ID']);
+  ss.getSheets()[0].appendRow(['日時', '名前', 'あめポイント', '記録ID']);
+  return ss;
+}
+
+// ゲームごとに記録するシートを分ける
+function sheet_(game) {
+  const ss = book_();
+  if (game !== 'memory') return ss.getSheets().filter(s => s.getName() !== MEMORY_SHEET)[0];
+  let sh = ss.getSheetByName(MEMORY_SHEET);
+  if (!sh) {
+    sh = ss.insertSheet(MEMORY_SHEET, ss.getSheets().length);
+    sh.appendRow(['日時', '名前', '時間（0.1秒）', '記録ID']);
+  }
   return sh;
 }
 
-// 点の高い順。同じ点なら先に出した人が上
-function all_(sh) {
+// かぶりゲームは点の高い順、神経衰弱は時間の短い順。同じなら先に出した人が上
+function all_(sh, game) {
   const n = sh.getLastRow() - 1;
   if (n < 1) return [];
+  const dir = game === 'memory' ? 1 : -1;
   return sh.getRange(2, 1, n, 4).getValues()
-    .map((r, i) => ({ name: String(r[1]), pts: Number(r[2]), id: String(r[3]), i: i }))
-    .filter(r => r.name && r.pts > 0)
-    .sort((a, b) => b.pts - a.pts || a.i - b.i);
+    .map((r, i) => ({ name: String(r[1]), v: Number(r[2]), id: String(r[3]), i: i }))
+    .filter(r => r.name && r.v > 0)
+    .sort((a, b) => dir * (a.v - b.v) || a.i - b.i);
 }
-const public_ = list => list.slice(0, TOP).map(r => ({ name: r.name, pts: r.pts }));
+const public_ = (list, game) => list.slice(0, TOP).map(r => game === 'memory' ? { name: r.name, time: r.v } : { name: r.name, pts: r.v });
 const json_ = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 
 function cleanName_(v) {
@@ -44,31 +60,40 @@ function cleanName_(v) {
   return Array.from(s).slice(0, NAME_MAX).join('');
 }
 
-function doGet() {
-  return json_({ ok: true, list: public_(all_(sheet_())) });
+function doGet(e) {
+  const game = e && e.parameter && e.parameter.game === 'memory' ? 'memory' : 'kaburi';
+  return json_({ ok: true, game: game, list: public_(all_(sheet_(game), game), game) });
 }
 
 function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad' }); }
   if (!d) return json_({ ok: false, error: 'bad' });
-  const name = cleanName_(d.name), pts = Number(d.pts), sec = Number(d.sec), id = String(d.id || '');
+  const game = d.game === 'memory' ? 'memory' : 'kaburi';
+  const name = cleanName_(d.name), id = String(d.id || '');
   if (!name) return json_({ ok: false, error: 'name' });
-  // ありえない点数は受け付けない（多くても1秒に平均2ポイントくらい）
-  if (!Number.isInteger(pts) || pts < 1 || !(sec > 0) || pts > sec * 4 + 10 || !/^[a-z0-9-]{8,40}$/.test(id)) return json_({ ok: false, error: 'bad' });
+  // ありえない記録は受け付けない
+  let v, good;
+  if (game === 'memory') {                       // 時間（0.1秒単位）。3秒〜1時間
+    v = Number(d.time); good = v >= 30 && v <= 36000;
+  } else {                                       // 点は多くても1秒に平均2ポイントくらい
+    v = Number(d.pts); const sec = Number(d.sec); good = v >= 1 && sec > 0 && v <= sec * 4 + 10;
+  }
+  if (!good || !Number.isInteger(v) || !/^[a-z0-9-]{8,40}$/.test(id)) return json_({ ok: false, error: 'bad' });
 
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(10000)) return json_({ ok: false, error: 'busy' });
   try {
-    const sh = sheet_();
-    let list = all_(sh);
+    const sh = sheet_(game);
+    let list = all_(sh, game);
     if (!list.some(r => r.id === id)) {          // 同じ記録を2回送っても1回だけ
-      if (list.length >= TOP && pts <= list[TOP - 1].pts) return json_({ ok: true, rank: 0, list: public_(list) });
-      sh.appendRow([new Date(), name, pts, id]);
+      const last = list[TOP - 1];
+      if (last && (game === 'memory' ? v >= last.v : v <= last.v)) return json_({ ok: true, game: game, rank: 0, list: public_(list, game) });
+      sh.appendRow([new Date(), name, v, id]);
       SpreadsheetApp.flush();
-      list = all_(sh);
+      list = all_(sh, game);
     }
     const rank = list.findIndex(r => r.id === id) + 1;
-    return json_({ ok: true, rank: rank <= TOP ? rank : 0, list: public_(list) });
+    return json_({ ok: true, game: game, rank: rank <= TOP ? rank : 0, list: public_(list, game) });
   } finally { lock.releaseLock(); }
 }
