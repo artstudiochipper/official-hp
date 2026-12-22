@@ -129,7 +129,7 @@
   .game-block h3.hand-amida img.sub{height:clamp(34px,4vw,44px)}
   .game-block h3 .en{font-size:clamp(30px,4.5vw,44px);font-weight:400;line-height:1}
   .game-block h3 small{font-size:14px;font-weight:700;color:var(--sub);margin-left:8px}
-  .game-entry{display:flex;align-items:center;gap:24px;flex-wrap:wrap;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:18px 24px;max-width:760px;text-decoration:none;transition:transform .15s, box-shadow .15s}
+  .game-entry{display:flex;width:fit-content;align-items:center;gap:24px;flex-wrap:wrap;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:18px 24px;max-width:760px;text-decoration:none;transition:transform .15s, box-shadow .15s}
   .game-entry:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
   .game-entry .cards{display:flex;gap:8px}
   .game-entry .cards i{width:64px;height:64px;border:2px solid var(--line);border-radius:8px;background:var(--card) url(images/illust/card-face.webp) center/auto 72% no-repeat}
@@ -138,8 +138,6 @@
   .game-entry .kg-icons{align-items:flex-end;gap:6px}
   .game-entry .kg-icons img{width:auto;height:44px}
   .game-entry .kg-icons img:nth-child(3){height:72px}
-  .game-entry .txt b{display:block;font-size:22px}
-  .game-entry .txt small{color:var(--sub);font-weight:700}
   /* かぶってみた */
   .kb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   @media(max-width:700px){.kb-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
@@ -322,14 +320,13 @@
 
   <div class="game-block" id="memory">
     <h3 class="hand-h3"><img src="images/lettering/helmet-shinkeisuijaku-black.webp" alt="ヘルメット神経衰弱" width="1783" height="275"></h3>
-    <a class="game-entry" href="memory.html">
+    <a class="game-entry" href="memory.html" aria-label="ヘルメット神経衰弱であそぶ">
       <span class="cards" aria-hidden="true"><i></i><i class="up"><img src="images/cutout/yellow-1.webp?v=5" alt=""></i><i></i><i class="up"><img src="images/cutout/yellow-3.webp?v=5" alt=""></i></span>
-      <span class="txt"><b>あそぶ →</b><small>別のページでひらきます</small></span>
     </a>
   </div>
   <div class="game-block" id="kaburi">
     <h3>ヘルメットかぶりゲーム <small>石からは守れるけど、うんちはアウト！ あめは1ポイント、さくらんぼは3ポイント。上位10人は名前をのこせるよ</small></h3>
-    <a class="game-entry" href="kaburi.html"><span class="cards kg-icons" aria-hidden="true"><img src="images/game/stone.webp" alt=""><img src="images/game/h-yellow.webp" alt=""><img src="images/game/player.webp" alt=""><img src="images/game/poop.webp" alt=""><img src="images/game/candy.webp?v=2" alt=""><img src="images/game/cherry.webp" alt=""></span><span class="txt"><b>あそぶ →</b><small>別のページでひらきます</small></span></a>
+    <a class="game-entry" href="kaburi.html" aria-label="ヘルメットかぶりゲームであそぶ"><span class="cards kg-icons" aria-hidden="true"><img src="images/game/stone.webp" alt=""><img src="images/game/h-yellow.webp" alt=""><img src="images/game/player.webp" alt=""><img src="images/game/poop.webp" alt=""><img src="images/game/candy.webp?v=2" alt=""><img src="images/game/cherry.webp" alt=""></span></a>
   </div>
 </section>
 
