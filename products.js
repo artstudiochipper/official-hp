@@ -68,7 +68,7 @@ const SHOP = {
   // 購入申し込みフォーム（Googleフォーム）。末尾に「番号 名前（色）」（ja）をつけて開く
   orderForm: "https://docs.google.com/forms/d/e/1FAIpQLSdC9K9kkgsHVHYO2guFfzK0tPFLA0rewA9z_qzppcWVR_BvYg/viewform?usp=pp_url&entry.2088234959=",
   // 在庫表の受け口（tools/zaiko.gs のウェブアプリURL）。空なら上の status をそのまま使う
-  stockUrl: "",
+  stockUrl: "https://script.google.com/macros/s/AKfycbyGaV2LAb8p2JM_8HJITg8tFHAyl_yEjBIKZf7SZB96sOc9VEIXY9noCacpMDiFoTL6DA/exec",
   instagram: "",                    // 例: "art_studio_chipper"（@なし）。空なら非表示
   formUrl: "",                     // Googleフォームなど。空なら非表示
   heroImage: "images/hero-1676.webp"     // トップの大きな写真
