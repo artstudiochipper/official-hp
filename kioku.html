@@ -62,6 +62,7 @@
   .kk-mode{display:flex;gap:8px;margin-left:auto}
   .kk-mode button{font:700 14px "Zen Kaku Gothic New",sans-serif;color:inherit;background:transparent;border:2px solid var(--line);border-radius:999px;padding:5px 16px;cursor:pointer;white-space:nowrap}
   .kk-mode button[aria-pressed=true]{background:var(--ink);color:#fff}
+  .kk-muki button[aria-pressed=true]{background:var(--accent)}
   .kk-sec .lead{font-size:14px;line-height:1.5;margin:6px 0 10px}
   .kk-box{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px 12px}
   .kk-stat{display:flex;gap:4px 20px;flex-wrap:wrap;align-items:center;font-weight:700;font-size:14px;color:var(--sub)}
@@ -86,7 +87,9 @@
   .kk-card.was{border-color:var(--accent)} .kk-card.was i{background:var(--ink)}
   .kk-card.ng{background:#d9d4c8;animation:shake .35s} .kk-card.ng img{opacity:.45}
   @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-  @media(max-width:640px){.kk-sec{padding:8px 10px 60px} .kk-mode{width:100%;gap:6px} .kk-mode button{flex:1;padding:4px 0;font-size:13px} .kk-sec .lead{font-size:12px;margin:4px 0 6px} .kk-box{padding:7px} .kk-stat{font-size:12px;gap:2px 10px} .kk-again{padding:3px 10px;font-size:12px} .kk-stat b{font-size:15px} .kk-msg{font-size:16px;min-height:42px;gap:10px} .kk-msg.bad{font-size:14px} .kk-msg .btn{padding:6px 14px} .kk-card{padding:2px;border-radius:7px} .kk-card i{width:21px;height:21px;font-size:11px}}
+  @media(max-width:640px){.kk-sec{padding:8px 10px 60px} .kk-mode{width:100%;gap:6px} .kk-mode button{flex:1 1 auto;padding:4px 0;font-size:13px} .kk-sec .lead{font-size:12px;margin:4px 0 6px} .kk-box{padding:7px} .kk-stat{font-size:12px;gap:2px 10px} .kk-again{padding:3px 10px;font-size:12px} .kk-stat b{font-size:15px} .kk-msg{font-size:16px;min-height:42px;gap:10px} .kk-msg.bad{font-size:14px} .kk-msg .btn{padding:6px 14px} .kk-card{padding:2px;border-radius:7px} .kk-card i{width:21px;height:21px;font-size:11px}}
+  @media(max-width:430px){.kk-stat{flex-wrap:nowrap;gap:6px;font-size:11px;white-space:nowrap} .kk-stat b{font-size:14px;margin:0 1px} .kk-again{padding:3px 8px;font-size:11px}}
+  @media(max-width:350px){.kk-stat{gap:4px;font-size:10px;letter-spacing:-.04em} .kk-stat b{font-size:12px} .kk-again{padding:3px 5px;font-size:10px}}
   .btn img.hl,.back img.hl{display:inline-block;height:24px;width:auto;vertical-align:middle}
   .btn.ghost:hover img{filter:invert(1)}
 </style>
@@ -109,6 +112,12 @@
       <button type="button" data-m="easy">やさしい</button>
       <button type="button" data-m="hard">むずかしい</button>
       <button type="button" data-m="max">たいへん</button>
+    </div>
+    <div class="kk-mode kk-muki" id="kkMuki" role="group" aria-label="ヘルメットのむき">
+      <button type="button" data-d="1">正面</button>
+      <button type="button" data-d="2">左むき</button>
+      <button type="button" data-d="3">うしろむき</button>
+      <button type="button" data-d="4">右むき</button>
     </div></div>
   <p class="lead">ヘルメットがパッパッパと出てくるよ。出てきた順番におぼえて、同じ順番でえらんでね！</p>
   <div class="kk-box">
@@ -132,8 +141,9 @@
   // ===== ヘルメット記憶ゲーム =====
   (function(){
     const $ = id => document.getElementById(id);
+    let muki = "1";                                // 写真のむき：1＝正面、2＝左、3＝うしろ、4＝右
     const HELMETS = "ほし あおまん らぶ りんご やま あられ たかし たろう わらび ふらの れもん ぷーる きみ もも ぜり ぶどう ありた そら よる"
-      .split(" ").map((name,i) => ({ name, src: `images/helmet/s/${String(i+1).padStart(2,"0")}-1.webp` }));
+      .split(" ").map((name,i) => ({ name, no: String(i+1).padStart(2,"0"), get src(){ return `images/helmet/s/${this.no}-${muki}.webp`; } }));
     // モード：n＝最初の写真の枚数、up＝何レベルごとに1枚ふえるか、ms＝最初の表示時間（ミリ秒）、cut＝1レベルで短くなる分、min＝いちばん短い時間、
     //         c＝最初にならぶヘルメットの数、cup＝1レベルでふえる数
     const MODES = {
@@ -152,13 +162,15 @@
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const area = $("kkArea"), grid = $("kkGrid"), msg = $("kkMsg");
     let level = 1, answer = [], picked = 0, busy = true;
-    let best = 0;                                  // ベストはモードごと
+    let best = 0;                                  // ベストは、むずかしさとむきの組み合わせごと
+    const bestKey = () => "kiokuBest-" + mode + (muki === "1" ? "" : "-" + muki);
 
     const view = name => ["kkStart","kkShow","kkGrid"].forEach(id => $(id).hidden = id !== name);
     function say(text, mark){ msg.textContent = text; msg.className = "kk-msg" + (mark ? " " + mark : ""); }
 
     // 写真を先に全部読みこむ（途中で写真が出ないのをふせぐ）
-    const loaded = Promise.all(HELMETS.map(h => new Promise(ok => { const im = h.im = new Image(); im.onload = im.onerror = ok; im.src = h.src; })));
+    const loads = {}, keep = [];
+    const loaded = () => loads[muki] ||= Promise.all(HELMETS.map(h => new Promise(ok => { const im = new Image(); keep.push(im); im.onload = im.onerror = ok; im.src = h.src; })));
 
     async function play(){
       busy = true; picked = 0; const my = ++run; $("kkAgain").disabled = true;
@@ -181,7 +193,7 @@
     async function flash(ms, my){
       const im = $("kkImg"), nm = $("kkName"), hide = () => { im.style.visibility = "hidden"; nm.textContent = ""; };
       hide(); view("kkShow");
-      await loaded; await wait(1000); if (my !== run) return false;
+      await loaded(); await wait(1000); if (my !== run) return false;
       for (const h of answer){
         im.src = h.src; im.style.visibility = ""; nm.textContent = h.name;
         await wait(ms); if (my !== run) return false;
@@ -205,7 +217,7 @@
       picked++; b.classList.add("ok"); badge(b, picked);
       if (picked < answer.length) return ask();
       busy = true; $("kkAgain").disabled = true;
-      if (level > best){ best = level; localStorage.setItem("kiokuBest-" + mode, best); $("kkBest").textContent = best; }
+      if (level > best){ best = level; localStorage.setItem(bestKey(), best); $("kkBest").textContent = best; }
       say(`せいかい！ レベル${level}クリア！`, "good");
       const my = run; await wait(900);
       if (my !== run) return;
@@ -229,15 +241,18 @@
       view("kkStart");
     }
     $("kkGo").onclick = play;
-    function setMode(m){
+    function setMode(m, d = muki){
+      muki = d; loaded();
       area.classList.toggle("noname", m !== "easy");
       mode = m; run++; busy = true; level = 1; $("kkAgain").disabled = true;
       $("kkMode").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
-      best = parseInt(localStorage.getItem("kiokuBest-" + m) || "0", 10) || 0;
+      $("kkMuki").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.d === d));
+      best = parseInt(localStorage.getItem(bestKey()) || "0", 10) || 0;
       $("kkBest").textContent = best; ready();
       say("じゅんびができたら、スタートをおしてね");
     }
     $("kkMode").onclick = e => { const b = e.target.closest("button"); if (b && b.dataset.m !== mode) setMode(b.dataset.m); };
+    $("kkMuki").onclick = e => { const b = e.target.closest("button"); if (b && b.dataset.d !== muki) setMode(mode, b.dataset.d); };
 
     // 1画面におさめる：残りの高さから、ゲームの高さとカードの大きさを決める
     function fit(){
