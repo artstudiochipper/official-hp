@@ -214,6 +214,24 @@
   .info h3 .no,#mTitle .no{flex:none;display:grid;place-items:center;width:34px;height:34px;border:2px solid var(--line);border-radius:50%;font-size:16px;background:#fff}
   .info h3 .nm small,#mTitle .nm small{display:block;font-size:12px;font-weight:700;color:var(--sub);line-height:1.3}
   .info h3 .nm{line-height:1.3} #mTitle .no{width:46px;height:46px;font-size:21px}
+  /* スマホ：ヘルメット一覧は3列 */
+  @media(max-width:640px){
+    #works{padding-left:12px;padding-right:12px}
+    .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .card{border-radius:8px}
+    .card .ph{aspect-ratio:1}
+    .card .ph img{padding:16% 5% 4%}
+    .card .ph img.badge-hand{top:3px;left:3px;width:34px;padding:0}
+    .card .ph .badge{top:4px;left:4px;font-size:10px;padding:1px 6px;border-width:1.5px}
+    .card .info{display:block;padding:6px 6px 7px}
+    .info h3{gap:5px}
+    .info h3 .no{width:22px;height:22px;font-size:11px;border-width:1.5px}
+    .info h3 .nm{font-size:14px;line-height:1.2;min-width:0}
+    .info h3 .nm small{font-size:9px;letter-spacing:-.03em;white-space:nowrap}
+    .card .price{display:block;text-align:right;font-size:13px;line-height:1.2;margin-top:3px}
+    .card .price small{font-size:9px}
+  }
+  @media(max-width:370px){.card .info{padding:5px 4px 6px} .info h3{gap:3px} .info h3 .no{width:18px;height:18px;font-size:9px} .info h3 .nm{font-size:12px;white-space:nowrap} .info h3 .nm small{font-size:8px} .card .price{font-size:12px}}
   .flow p{font-size:14px}
   @media(max-width:860px){.flow{grid-template-columns:1fr 1fr}}
   @media(max-width:480px){.flow{grid-template-columns:1fr}}
@@ -448,7 +466,7 @@
       const c = document.createElement("button");
       c.className = "card" + (p.status==="sold" ? " sold" : "");
       c.innerHTML = `
-        <div class="ph"><img src="${p.images[0]}" alt="${p.ja}" loading="lazy">
+        <div class="ph"><img src="${p.images[0]}" srcset="${p.images[0].replace("helmet/","helmet/s/")} 360w, ${p.images[0]} 1400w" sizes="(max-width:640px) 33vw, 280px" alt="${p.ja}" loading="lazy">
           ${p.status==="available" ? `<img class="badge-hand" src="images/lettering/onsale.webp?v=2" alt="ON SALE">` : p.status==="sold" ? `<img class="badge-hand sold" src="images/lettering/urikire.webp" alt="SOLD OUT（うりきれ）">` : `<span class="badge ${p.status}">${LABEL[p.status]}</span>`}</div>
         <div class="info"><h3>${nameHtml(p)}</h3><span class="price">${p.price == null ? "<small>価格はお問い合わせ</small>" : yen(p.price) + "<small>税込</small>"}</span></div>`;
       c.onclick = () => open(i);
