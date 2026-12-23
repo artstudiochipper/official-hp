@@ -93,6 +93,11 @@
   .filter{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap}
   .filter button{font-family:inherit;font-weight:700;font-size:13px;background:transparent;border:2px solid var(--line);border-radius:999px;padding:6px 16px;cursor:pointer}
   .filter button.on{background:var(--ink);color:#fff}
+  .filter .muke{display:flex;gap:8px;margin-left:auto}
+  .filter .muke button{min-width:142px;padding:6px 8px;background:var(--accent);color:#fff}   /* 「なおれ！」に変わっても大きさが変わらないように */
+  .filter .muke button:active{transform:translateY(2px)}
+  @media(max-width:640px){.filter .muke{flex:1 0 100%} .filter .muke button{flex:1 1 0;min-width:0;font-size:13px;padding:9px 2px;white-space:nowrap}}
+  @media(max-width:370px){.filter .muke{gap:5px} .filter .muke button{font-size:12px}}
 
   /* grid */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px}
@@ -309,6 +314,7 @@
     <button class="on" data-f="all">すべて</button>
     <button data-f="available">販売中</button>
     <button data-f="sold">SOLD OUT</button>
+    <span class="muke"><button type="button" data-muke="1">左むけひだり！</button><button type="button" data-muke="2">まわれみぎ！</button><button type="button" data-muke="3">右むけみぎ！</button></span>
   </div>
   <div class="grid" id="grid"></div>
 </section>
@@ -475,8 +481,9 @@
     return `mailto:${SHOP.email}?subject=${s}&body=${b}`;
   }
 
+  let facing = 0, turns = [];                      // facing：止まっているときに見せる写真（0＝正面）
   function render(filter){
-    grid.innerHTML = "";
+    grid.innerHTML = ""; turns = [];
     PRODUCTS.forEach((p,i) => {
       if (filter==="available" && p.status!=="available") return;
       if (filter==="sold" && p.status!=="sold") return;
@@ -487,6 +494,7 @@
           ${p.status==="available" ? `<img class="badge-hand" src="images/lettering/onsale.webp?v=2" alt="ON SALE">` : p.status==="sold" ? `<img class="badge-hand sold" src="images/lettering/urikire.webp" alt="SOLD OUT（うりきれ）">` : `<span class="badge ${p.status}">${LABEL[p.status]}</span>`}</div>
         <div class="info"><h3>${nameHtml(p)}</h3><span class="price">${p.price == null ? "<small>価格はお問い合わせ</small>" : yen(p.price) + "<small>税込</small>"}</span></div>`;
       const turn = spin(c, p);
+      if (turn){ turns.push(turn); if (facing) turn.ready(facing).then(turn.home); }
       // 指でタップ：写真は1回目でくるくる回り、回っている間にもう一度で詳しい画面。名前のところはすぐ詳しい画面
       let touch = false;
       c.addEventListener("pointerdown", e => { touch = e.pointerType === "touch"; });
@@ -506,31 +514,54 @@
   let spinning = null;                             // タップで回しているもの（1つだけ）
   function spin(card, p){
     if (p.images.length < 2) return null;
-    const front = card.querySelector(".ph img");
-    let imgs = null, timer = null, on = false, k = 0;
+    const imgs = [card.querySelector(".ph img")];
+    let timer = null, on = false, k = 0;
+    // n枚目を用意して、読めたかどうかを返す
+    function ready(n){
+      if (!imgs[n]){
+        const src = p.images[n], im = new Image();
+        if (!src) return Promise.resolve(false);
+        im.sizes = SIZES; im.srcset = srcset(src); im.src = src; im.alt = ""; im.className = "turn off";
+        imgs[n] = im; imgs[0].after(im);
+      }
+      const im = imgs[n], ok = () => im.naturalWidth > 0;
+      return im.complete ? Promise.resolve(ok()) : new Promise(done => ["load","error"].forEach(t => im.addEventListener(t, () => done(ok()), {once:true})));
+    }
     const show = n => { k = n; imgs.forEach((im,j) => im.classList.toggle("off", j !== n)); };
+    // 止まっているときの向き（ふだんは正面、「右むけみぎ」などのときはその向き）
+    function home(){
+      if (on) return;
+      const im = imgs[facing];
+      show(im && (facing === 0 || im.naturalWidth > 0) ? facing : 0);
+    }
     async function start(){
       on = true;
-      if (!imgs){
-        imgs = [front, ...p.images.slice(1).map(src => {
-          const im = new Image(); im.sizes = SIZES; im.srcset = srcset(src); im.src = src; im.alt = ""; im.className = "turn off"; return im;
-        })];
-        front.after(...imgs.slice(1));
-      }
-      // 全部読めてから回しはじめる
-      await Promise.all(imgs.map(im => im.complete || new Promise(ok => { im.addEventListener("load", ok); im.addEventListener("error", ok); })));
+      await Promise.all(p.images.map((_,n) => ready(n)));   // 全部読めてから回しはじめる
       if (!on || timer) return;
-      show(1);
-      timer = setInterval(() => card.isConnected ? show((k+1) % imgs.length) : clearInterval(timer), 450);
+      const next = () => show((k+1) % p.images.length);
+      next();
+      timer = setInterval(() => card.isConnected ? next() : clearInterval(timer), 450);
     }
     function stop(){
-      on = false; clearInterval(timer); timer = null;
-      if (imgs) show(0);
+      on = false; clearInterval(timer); timer = null; home();
     }
     card.addEventListener("pointerenter", e => { if (e.pointerType !== "touch") start(); });
     card.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") stop(); });
-    return { start, stop, get on(){ return on; } };
+    return { start, stop, ready, home, get on(){ return on; } };
   }
+
+  // 左むけひだり！（写真の2枚目）・まわれみぎ！（3枚目＝後ろ）・右むけみぎ！（4枚目）：全部の写真をいっせいに向ける。同じボタンをもう一度押すと正面にもどる
+  const muke = [...document.querySelectorAll("[data-muke]")].map(b => ({ b, n: Number(b.dataset.muke), name: b.textContent }));
+  muke.forEach(m => m.b.onclick = async () => {
+    facing = facing === m.n ? 0 : m.n;
+    const want = facing;
+    muke.forEach(x => { x.b.textContent = x.n === want ? "なおれ！" : x.name; });
+    if (spinning){ spinning.stop(); spinning = null; }
+    // 全員の写真がそろってから、いっせいに向く（おそいときは3秒で、読めたものから）
+    const all = turns.map(t => t.ready(want).then(() => t));
+    await Promise.race([Promise.all(all), new Promise(ok => setTimeout(ok, 3000))]);
+    all.forEach(a => a.then(t => { if (facing === want) t.home(); }));
+  });
 
   function open(i){
     const p = PRODUCTS[i];
@@ -614,8 +645,8 @@
   lb.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
   lb.addEventListener("touchend", e => { if (tx==null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) lbStep(dx < 0 ? 1 : -1); tx = null; });
 
-  document.querySelectorAll(".filter button").forEach(b => b.onclick = () => {
-    document.querySelectorAll(".filter button").forEach(x => x.classList.remove("on"));
+  document.querySelectorAll(".filter [data-f]").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".filter [data-f]").forEach(x => x.classList.remove("on"));
     b.classList.add("on"); render(b.dataset.f);
   });
 
@@ -623,7 +654,7 @@
   if (SHOP.stockUrl) fetch(SHOP.stockUrl).then(r => r.json()).then(d => {
     if (!d || !d.ok || !d.stock) return;
     PRODUCTS.forEach(p => { const s = d.stock[p.no]; if (Object.hasOwn(LABEL, s)) p.status = s; });
-    render(document.querySelector(".filter button.on").dataset.f);
+    render(document.querySelector(".filter .on").dataset.f);
     if (window.amidaRefresh) window.amidaRefresh();
   }).catch(() => {});
 
