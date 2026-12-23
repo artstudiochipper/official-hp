@@ -61,8 +61,11 @@
   .kg-wrap{max-width:480px}
   .kg-stat{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:14px;font-weight:700;margin-bottom:8px}
   .kg-stat b{font-family:"Archivo Black";font-size:20px}
-  .kg-hel{margin-left:auto;padding:2px 10px;border:2px solid var(--line);border-radius:999px;font-size:12px;background:var(--card)}
-  .kg-hel.on{background:#fff3cd;border-color:var(--accent);color:var(--accent)}
+  .kg-snd{font:700 12px "Zen Kaku Gothic New",sans-serif;color:inherit;display:inline-flex;align-items:center;gap:2px;padding:3px 3px 3px 10px;border:2px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;white-space:nowrap}
+  .kg-stat{row-gap:6px} .kg-snd{margin-left:auto}
+  @media(max-width:480px){.kg-stat{column-gap:10px} .kg-snd{padding-left:8px;gap:0}}
+  .kg-snd i{font-style:normal;padding:2px 9px;border-radius:999px;color:var(--sub)}
+  .kg-snd[aria-checked=true] i:first-of-type,.kg-snd[aria-checked=false] i:last-of-type{background:var(--ink);color:#fff}
   .kg-stage{position:relative;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);aspect-ratio:2/3;touch-action:none;user-select:none;-webkit-user-select:none}
   .kg-stage canvas{display:block;width:100%;height:100%}
   .kg-over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:rgba(255,253,248,.88)}
@@ -111,7 +114,7 @@
   <h1 class="kb-title">ヘルメットかぶりゲーム</h1>
   <p class="lead">上からヘルメットと石と、ときどきうんちが降ってくるよ。黄色いあめは1こ1ポイント、赤いさくらんぼは3ポイント！ 食べると足が少し速くなるよ（3段階まで）。3秒たつともとの速さにもどるよ。<br>ヘルメットをかぶれば、石が当たってもセーフ（ヘルメットはこわれる）。うんちはヘルメットをかぶっていてもアウト！<br>何ポイントとれるかな？ 上位10人はランキングに名前をのこせるよ！</p>
   <div class="kg-wrap">
-    <div class="kg-stat"><span>あめ <b id="kgPts">0</b>p</span><span>あし Lv<b id="kgSpd">0</b></span><span>ベスト <b id="kgBest">0</b>p</span><span id="kgHelmet" class="kg-hel">ヘルメットなし</span></div>
+    <div class="kg-stat"><span>あめ <b id="kgPts">0</b>p</span><span>あし Lv<b id="kgSpd">0</b></span><span>ベスト <b id="kgBest">0</b>p</span><button type="button" class="kg-snd" id="kgSnd" role="switch" aria-checked="true" aria-label="サウンド">サウンド <i>オン</i><i>オフ</i></button></div>
     <div class="kg-stage" id="kgStage">
       <canvas id="kg"></canvas>
       <div class="kg-over" id="kgOver">
@@ -144,7 +147,7 @@
   (function(){
     const stage = document.getElementById("kgStage"), cv = document.getElementById("kg"), ctx = cv.getContext("2d");
     const over = document.getElementById("kgOver"), msg = document.getElementById("kgMsg"), startBtn = document.getElementById("kgStart");
-    const $pts = document.getElementById("kgPts"), $best = document.getElementById("kgBest"), $hel = document.getElementById("kgHelmet"), $spd = document.getElementById("kgSpd");
+    const $pts = document.getElementById("kgPts"), $best = document.getElementById("kgBest"), $spd = document.getElementById("kgSpd");
     const SPEED0 = 150, SPEEDUP = 15, SPEEDMAX = 3, BOOST = 3;   // 足の速さ（1秒に何ドット）、あめ1こで上がる分、最大段階、もとに戻るまでの秒数
     const W = 360, H = 540;                       // ゲームの中の大きさ（表示はこれを拡大縮小）
     const COLORS = ["yellow","pink","blue","green","red","sky","purple"];
@@ -156,6 +159,69 @@
     const rnd = (a,b) => a + Math.random()*(b-a);
     let best = parseInt(localStorage.getItem("kaburiBestPts") || "0", 10) || 0;
     $best.textContent = best;
+
+    // ── 音（音声ファイルは使わず、その場で作って鳴らす） ──
+    const snd = (() => {
+      let ac = null, bus = null, on = localStorage.getItem("kaburiSound") !== "off";
+      // 1つの音：f の並びの高さをなめらかに通る。type＝音色、d＝長さ、v＝大きさ
+      function tone(c, o, t, f, d, v = 0.2, type = "triangle"){
+        const s = c.createOscillator(), g = c.createGain(), fs = [].concat(f);
+        s.type = type; s.frequency.setValueAtTime(fs[0], t);
+        fs.slice(1).forEach((x,i) => s.frequency.exponentialRampToValueAtTime(x, t + d*(i+1)/(fs.length-1)));
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        s.connect(g).connect(o); s.start(t); s.stop(t + d + 0.02);
+      }
+      // ザッという音：type のフィルターで from→to の高さにしぼる
+      function noise(c, o, t, d, v, type, from, to = from, q = 1){
+        const n = Math.ceil(c.sampleRate * d), b = c.createBuffer(1, n, c.sampleRate), a = b.getChannelData(0);
+        for (let i=0; i<n; i++) a[i] = Math.random()*2 - 1;
+        const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+        s.buffer = b; f.type = type; f.Q.value = q; f.frequency.setValueAtTime(from, t); f.frequency.exponentialRampToValueAtTime(to, t + d);
+        g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        s.connect(f).connect(g).connect(o); s.start(t);
+      }
+      const SOUNDS = {
+        // スタート：ピッ ピッ ピー
+        start: (c,o,t) => { tone(c,o,t,523,.12,.2,"square"); tone(c,o,t+.15,523,.12,.2,"square"); tone(c,o,t+.3,1047,.35,.2,"square"); },
+        // あめ：ピロン
+        candy: (c,o,t) => { tone(c,o,t,988,.08,.3); tone(c,o,t+.07,1319,.2,.3); },
+        // さくらんぼ：あめより長いキラキラ
+        cherry: (c,o,t) => [1047,1319,1568,2093].forEach((f,i) => tone(c,o,t+i*.065,f,.22,.28)),
+        // かぶる：カポッ
+        helmet: (c,o,t) => { tone(c,o,t,[180,420],.09,.5,"sine"); noise(c,o,t+.08,.05,.35,"bandpass",1500,900,2); tone(c,o,t+.08,[320,150],.14,.55,"sine"); },
+        // こわれる：ガシャッ＋パリン
+        crack: (c,o,t) => { tone(c,o,t,[220,70],.15,.5); noise(c,o,t,.14,.6,"lowpass",3000,600); noise(c,o,t+.03,.35,.3,"highpass",3500,5500); [2637,3520,3136,4186].forEach((f,i) => tone(c,o,t+.05+i*.05,f,.16,.1)); },
+        // うんち：ブリッ、ベチャッ
+        poop: (c,o,t) => { tone(c,o,t,[170,105,150,75],.32,.6,"sawtooth"); noise(c,o,t+.02,.3,1,"lowpass",1400,250,4); noise(c,o,t+.3,.16,1,"bandpass",600,1300,1.5); },
+        // ゲームオーバー：だんだん下がる
+        over: (c,o,t) => { [392,370,349].forEach((f,i) => tone(c,o,t+i*.2,f,.19,.18,"square")); tone(c,o,t+.6,[330,311,330,294,247],.75,.2,"square"); },
+        // ランキング入り：ファンファーレ
+        rank: (c,o,t) => { [523,523,523,659,784].forEach((f,i) => tone(c,o,t+[0,.12,.24,.36,.52][i],f,.14,.2,"square")); [1047,784,659].forEach(f => tone(c,o,t+.7,f,.9,.13,"square")); [2093,2637,3136].forEach((f,i) => tone(c,o,t+.8+i*.1,f,.4,.1)); }
+      };
+      // スマホは、押したときでないと音を出せるようにならない
+      function unlock(){
+        if (!on) return;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        ac = ac || new AC();
+        if (ac.state !== "running") ac.resume().catch(() => {});
+      }
+      function hush(){ if (bus) bus.gain.value = 0; bus = null; }     // 鳴っている音・これから鳴る音を止める
+      return {
+        SOUNDS, unlock, hush,
+        play(name, wait = 0){
+          if (!on || !ac || ac.state === "closed") return;
+          if (!bus){ bus = ac.createGain(); bus.gain.value = 0.6; bus.connect(ac.destination); }
+          SOUNDS[name](ac, bus, ac.currentTime + 0.01 + wait);
+        },
+        get on(){ return on; },
+        set on(v){ on = v; localStorage.setItem("kaburiSound", v ? "on" : "off"); if (v) unlock(); else hush(); }
+      };
+    })();
+    const sndBtn = document.getElementById("kgSnd");
+    const showSnd = () => { sndBtn.setAttribute("aria-checked", snd.on); };
+    sndBtn.onclick = () => { snd.on = !snd.on; showSnd(); if (snd.on) snd.play("candy"); sndBtn.blur(); };
+    showSnd();
 
     // ── あめポイントのランキング（上位10人） ──
     // GAS のウェブアプリの URL（作り方は tools/kaburi-ranking.gs）。空なら、この端末の中だけのランキングになる
@@ -234,8 +300,6 @@
     }
     function updateHud(){
       $pts.textContent = pts; $spd.textContent = spd;
-      $hel.textContent = helmet ? "ヘルメットあり" : "ヘルメットなし";
-      $hel.classList.toggle("on", !!helmet);
     }
 
     // 降ってくるもの
@@ -272,13 +336,17 @@
       for (let i=0; i<10; i++) bits.push({ x, y, vx: rnd(-140,140), vy: rnd(-220,-60), life: 0.8, c: color });
     }
 
-    function out(reason){
+    function out(reason, poop){
       playing = false;
+      if (poop) snd.play("poop");
+      const wait = poop ? 0.5 : 0;
+      snd.play("over", wait);
       stage.classList.remove("hit"); void stage.offsetWidth; stage.classList.add("hit");
       const isBest = pts > best;
       if (isBest){ best = pts; localStorage.setItem("kaburiBestPts", String(best)); $best.textContent = best; }
       msg.innerHTML = `${reason}<b>${pts}p</b>${isBest ? "ベスト記録！" : `ベストは ${best}p`}`;
       entry = canEnter(pts) ? { pts, sec: Math.ceil(t), id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10).padEnd(8, "0") } : null;
+      if (entry) snd.play("rank", wait + 1.5);        // ゲームオーバーの音のあとに
       form.hidden = !entry; $err.textContent = "";
       if (entry) $name.value = localStorage.getItem("kaburiName") || "";
       startBtn.innerHTML = `<img class="hl" src="images/lettering/mou-ikkai-white.webp" alt="もう一回" width="628" height="180">`;
@@ -303,12 +371,12 @@
       for (const it of items){
         if (it.dead || !hitTest(it)) continue;
         it.dead = true;
-        if (it.type === "helmet"){ helmet = it.c; }
-        else if (it.type === "candy" || it.type === "cherry"){ const got = it.type === "cherry" ? 3 : 1; pts += got; spd = Math.min(spd + 1, SPEEDMAX); boostT = BOOST; pops.push({ x: it.x, y: P.y - 20, life: 0.7, n: got }); }
+        if (it.type === "helmet"){ helmet = it.c; snd.play("helmet"); }
+        else if (it.type === "candy" || it.type === "cherry"){ const got = it.type === "cherry" ? 3 : 1; pts += got; snd.play(it.type); spd = Math.min(spd + 1, SPEEDMAX); boostT = BOOST; pops.push({ x: it.x, y: P.y - 20, life: 0.7, n: got }); }
         else if (it.type === "stone"){
-          if (helmet){ crack(px, P.y - 10, helmet); helmet = null; hitFlash = 0.25; }
+          if (helmet){ crack(px, P.y - 10, helmet); helmet = null; hitFlash = 0.25; snd.play("crack"); }
           else { updateHud(); return out("石が頭にゴツン！ アウト！"); }
-        } else { updateHud(); return out("うんちが落ちてきた…… アウト！"); }
+        } else { updateHud(); return out("うんちが落ちてきた…… アウト！", true); }
       }
       items = items.filter(it => !it.dead && it.y < H + 60);
       for (const b of bits){ b.x += b.vx*dt; b.y += b.vy*dt; b.vy += 600*dt; b.life -= dt; }
@@ -378,6 +446,7 @@
     }
     function start(){
       entry = null; form.hidden = true;
+      snd.hush(); snd.unlock(); snd.play("start");
       reset(); over.hidden = true; playing = true; last = performance.now();
       requestAnimationFrame(frame);
     }
@@ -395,7 +464,7 @@
     });
     // 操作：なぞる（マウスでも）
     function toGameX(e){ const r = stage.getBoundingClientRect(); return (e.clientX - r.left) / r.width * W; }
-    stage.addEventListener("pointerdown", e => { if (playing){ tx = toGameX(e); stage.setPointerCapture(e.pointerId); } });
+    stage.addEventListener("pointerdown", e => { if (playing){ snd.unlock(); tx = toGameX(e); stage.setPointerCapture(e.pointerId); } });
     stage.addEventListener("pointermove", e => { if (playing && (e.buttons || e.pointerType !== "mouse")) tx = toGameX(e); });
     // 画面を離れたら一時停止のかわりに時間を進めない
     document.addEventListener("visibilitychange", () => { last = performance.now(); keys = {}; });
@@ -403,7 +472,7 @@
     addEventListener("resize", fit);
     Object.values(IMG).forEach(i => i.addEventListener("load", draw));
     reset(); fit(); refreshRank();
-    window.__kaburi = { step, draw, start, get state(){ return { t, playing, helmet, pts, n: items.length }; }, items: () => items, setX: x => { tx = x; } };
+    window.__kaburi = { snd, step, draw, start, get state(){ return { t, playing, helmet, pts, n: items.length }; }, items: () => items, setX: x => { tx = x; } };
   })();
   document.getElementById("y").textContent = new Date().getFullYear();
 </script>
