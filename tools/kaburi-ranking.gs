@@ -12,10 +12,12 @@
 const TOP = 10;
 const NAME_MAX = 8;
 
-const MEMORY_SHEET = '神経衰弱';
+// 神経衰弱はむずかしさごとにシートを分ける（memory＝やさしい6組、normal＝むずかしい10組、hard＝たいへん19組）
+const MEMORY = { 'memory': '神経衰弱', 'memory-normal': '神経衰弱 10組', 'memory-hard': '神経衰弱 19組' };
+const isMem_ = game => Object.prototype.hasOwnProperty.call(MEMORY, game);
 
 function setup() {
-  sheet_('memory');
+  Object.keys(MEMORY).forEach(sheet_);
   Logger.log(sheet_('kaburi').getParent().getUrl());
 }
 
@@ -32,10 +34,10 @@ function book_() {
 // ゲームごとに記録するシートを分ける
 function sheet_(game) {
   const ss = book_();
-  if (game !== 'memory') return ss.getSheets().filter(s => s.getName() !== MEMORY_SHEET)[0];
-  let sh = ss.getSheetByName(MEMORY_SHEET);
+  if (!isMem_(game)) return ss.getSheets().filter(s => !Object.values(MEMORY).includes(s.getName()))[0];
+  let sh = ss.getSheetByName(MEMORY[game]);
   if (!sh) {
-    sh = ss.insertSheet(MEMORY_SHEET, ss.getSheets().length);
+    sh = ss.insertSheet(MEMORY[game], ss.getSheets().length);
     sh.appendRow(['日時', '名前', '時間（0.1秒）', '記録ID']);
   }
   return sh;
@@ -45,13 +47,13 @@ function sheet_(game) {
 function all_(sh, game) {
   const n = sh.getLastRow() - 1;
   if (n < 1) return [];
-  const dir = game === 'memory' ? 1 : -1;
+  const dir = isMem_(game) ? 1 : -1;
   return sh.getRange(2, 1, n, 4).getValues()
     .map((r, i) => ({ name: String(r[1]), v: Number(r[2]), id: String(r[3]), i: i }))
     .filter(r => r.name && r.v > 0)
     .sort((a, b) => dir * (a.v - b.v) || a.i - b.i);
 }
-const public_ = (list, game) => list.slice(0, TOP).map(r => game === 'memory' ? { name: r.name, time: r.v } : { name: r.name, pts: r.v });
+const public_ = (list, game) => list.slice(0, TOP).map(r => isMem_(game) ? { name: r.name, time: r.v } : { name: r.name, pts: r.v });
 const json_ = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 
 function cleanName_(v) {
@@ -61,7 +63,7 @@ function cleanName_(v) {
 }
 
 function doGet(e) {
-  const game = e && e.parameter && e.parameter.game === 'memory' ? 'memory' : 'kaburi';
+  const game = e && e.parameter && isMem_(e.parameter.game) ? e.parameter.game : 'kaburi';
   return json_({ ok: true, game: game, list: public_(all_(sheet_(game), game), game) });
 }
 
@@ -69,12 +71,12 @@ function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad' }); }
   if (!d) return json_({ ok: false, error: 'bad' });
-  const game = d.game === 'memory' ? 'memory' : 'kaburi';
+  const game = isMem_(d.game) ? d.game : 'kaburi';
   const name = cleanName_(d.name), id = String(d.id || '');
   if (!name) return json_({ ok: false, error: 'name' });
   // ありえない記録は受け付けない
   let v, good;
-  if (game === 'memory') {                       // 時間（0.1秒単位）。3秒〜1時間
+  if (isMem_(game)) {                       // 時間（0.1秒単位）。3秒〜1時間
     v = Number(d.time); good = v >= 30 && v <= 36000;
   } else {                                       // 点は多くても1秒に平均2ポイントくらい
     v = Number(d.pts); const sec = Number(d.sec); good = v >= 1 && sec > 0 && v <= sec * 4 + 10;
@@ -88,7 +90,7 @@ function doPost(e) {
     let list = all_(sh, game);
     if (!list.some(r => r.id === id)) {          // 同じ記録を2回送っても1回だけ
       const last = list[TOP - 1];
-      if (last && (game === 'memory' ? v >= last.v : v <= last.v)) return json_({ ok: true, game: game, rank: 0, list: public_(list, game) });
+      if (last && (isMem_(game) ? v >= last.v : v <= last.v)) return json_({ ok: true, game: game, rank: 0, list: public_(list, game) });
       sh.appendRow([new Date(), name, v, id]);
       SpreadsheetApp.flush();
       list = all_(sh, game);
