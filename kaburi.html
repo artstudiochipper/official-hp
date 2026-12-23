@@ -90,6 +90,9 @@
   .kg-rank li.empty{color:#b9b3a6}
   .kg-rank li.me{background:#fff3cd}
   .kg-stage.hit{animation:shake .3s}
+  /* ボタンの中の手書き文字 */
+  .btn img.hl,.back img.hl,.txt img.hl{display:inline-block;height:24px;width:auto;vertical-align:middle}
+  .btn.ghost:hover img{filter:invert(1)}
 </style>
 </head>
 <body>
@@ -104,7 +107,7 @@
 </header>
 
 <section>
-  <a class="back" href="index.html#game">← ゲームコーナーにもどる</a>
+  <a class="back" href="index.html#game" aria-label="ゲームコーナーにもどる">← <img class="hl" src="images/lettering/modoru-black.webp" alt="" width="344" height="180"></a>
   <h1 class="kb-title">ヘルメットかぶりゲーム</h1>
   <p class="lead">上からヘルメットと石と、ときどきうんちが降ってくるよ。黄色いあめは1こ1ポイント、赤いさくらんぼは3ポイント！ 食べると足が少し速くなるよ（3段階まで）。3秒たつともとの速さにもどるよ。<br>ヘルメットをかぶれば、石が当たってもセーフ（ヘルメットはこわれる）。うんちはヘルメットをかぶっていてもアウト！<br>何ポイントとれるかな？ 上位10人はランキングに名前をのこせるよ！</p>
   <div class="kg-wrap">
@@ -130,7 +133,7 @@
   </div>
   <div class="mem-foot">
     <a class="btn" href="index.html#works">ヘルメットを見る →</a>
-    <a class="btn ghost" href="index.html#game">ゲームコーナーにもどる</a>
+    <a class="btn ghost" href="index.html#game" aria-label="ゲームコーナーにもどる"><img class="hl" src="images/lettering/modoru-black.webp" alt="" width="344" height="180"></a>
   </div>
 </section>
 
@@ -147,6 +150,7 @@
     const COLORS = ["yellow","pink","blue","green","red","sky","purple"];
     const load = src => { const i = new Image(); i.src = src; return i; };
     const IMG = { player: load("images/game/player.webp"), stone: load("images/game/stone.webp"), poop: load("images/game/poop.webp"), candy: load("images/game/candy.webp?v=2"), cherry: load("images/game/cherry.webp") };
+    load("images/lettering/mou-ikkai-white.webp");   // 先に読みこんでおく
     COLORS.forEach(c => IMG[c] = load(`images/game/h-${c}.webp`));
     const ok = im => im.complete && im.naturalWidth;
     const rnd = (a,b) => a + Math.random()*(b-a);
@@ -277,7 +281,7 @@
       entry = canEnter(pts) ? { pts, sec: Math.ceil(t), id: Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10).padEnd(8, "0") } : null;
       form.hidden = !entry; $err.textContent = "";
       if (entry) $name.value = localStorage.getItem("kaburiName") || "";
-      startBtn.textContent = "もう一回";
+      startBtn.innerHTML = `<img class="hl" src="images/lettering/mou-ikkai-white.webp" alt="もう一回" width="628" height="180">`;
       setTimeout(() => { over.hidden = false; if (!entry) startBtn.focus({ preventScroll: true }); }, 500);
     }
 

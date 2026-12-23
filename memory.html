@@ -100,6 +100,9 @@
   .kg-rank{max-width:760px}
   .kg-form{margin-top:16px}
   .mem-foot{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap}
+  /* ボタンの中の手書き文字 */
+  .btn img.hl,.back img.hl,.txt img.hl{display:inline-block;height:24px;width:auto;vertical-align:middle}
+  .btn.ghost:hover img{filter:invert(1)}
 </style>
 </head>
 <body>
@@ -114,7 +117,7 @@
 </header>
 
 <section>
-  <a class="back" href="index.html#game">← ゲームコーナーにもどる</a>
+  <a class="back" href="index.html#game" aria-label="ゲームコーナーにもどる">← <img class="hl" src="images/lettering/modoru-black.webp" alt="" width="344" height="180"></a>
   <h1 class="hand-h1"><img src="images/lettering/helmet-shinkeisuijaku-black.webp" alt="ヘルメット神経衰弱" width="1783" height="275"></h1>
   <p class="lead">カードを2枚めくってね。顔の向きがちがっても、同じ色のおじぞうさんならそろうよ。<br>まちがえたら、そろえたカードもぜんぶうらに戻って、さいしょから。カードの場所は変わらないので、おぼえておこう！<br>クリアまでの時間が短い上位10人は、ランキングに名前をのこせるよ！</p>
   <div class="mem-box">
@@ -134,7 +137,7 @@
   </div>
   <div class="mem-foot">
     <a class="btn" href="index.html#works">ヘルメットを見る →</a>
-    <a class="btn ghost" href="index.html#game">ゲームコーナーにもどる</a>
+    <a class="btn ghost" href="index.html#game" aria-label="ゲームコーナーにもどる"><img class="hl" src="images/lettering/modoru-black.webp" alt="" width="344" height="180"></a>
   </div>
 </section>
 
