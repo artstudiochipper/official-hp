@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ヘルメット記憶ゲーム | CHIPPER HELMET</title>
+<meta name="description" content="パッパッパと出てくるヘルメットを、出てきた順番におぼえてえらぶゲーム。アートスタジオチッパーのゲーム。">
+<link rel="icon" href="images/cutout/yellow-1.webp?v=5">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f0e8; --ink:#141414; --sub:#6b665c; --line:#141414;
+    --accent:#e4572e; --card:#fffdf8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .en{font-family:"Archivo Black",sans-serif;letter-spacing:.02em}
+  /* 手書きの文字（ロゴ・メニュー） */
+  .hand-logo img{display:block;height:30px;width:auto}
+  .hand-logo img.sub{height:15px;margin-bottom:6px;opacity:.75}
+  nav a.hand-nav{display:inline-block;vertical-align:middle}
+  nav a.hand-nav img{display:block;height:22px;width:auto}
+  nav a.hand-nav:hover img{opacity:.6}
+  @media(max-width:640px){.hand-logo img{height:18px} .hand-logo img.sub{height:9px;margin-bottom:4px} nav{white-space:nowrap} nav a.hand-nav{margin-left:10px} nav a.hand-nav img{height:14px}}
+  header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
+  .bar{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+  .logo{text-decoration:none;font-size:20px;line-height:1}
+  .logo small{display:block;font-family:"Zen Kaku Gothic New";font-size:11px;font-weight:700;color:var(--sub);margin-top:4px;letter-spacing:.1em}
+  nav a{text-decoration:none;font-weight:700;font-size:14px;margin-left:24px}
+  nav a:hover{color:var(--accent)}
+  @media(max-width:640px){nav a{margin-left:14px;font-size:13px} nav a.hide-sp{display:none}}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border:2px solid var(--ink);border-radius:999px;cursor:pointer;font-size:15px;font-family:inherit;transition:.15s}
+  .btn:hover{background:var(--accent);border-color:var(--accent)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+  .btn[disabled]{background:#bbb;border-color:#bbb;cursor:not-allowed}
+  section{max-width:1200px;margin:auto;padding:88px 24px}
+  .head{display:flex;align-items:baseline;gap:16px;margin-bottom:36px;flex-wrap:wrap}
+  .head h2{font-size:clamp(36px,6vw,64px);line-height:1}
+  .head p{font-weight:700;color:var(--sub)}
+  .head h2.hand{line-height:0}
+  .head h2.hand img{height:clamp(44px,7vw,76px);width:auto}
+  .head h2.hand.big img{height:clamp(90px,13vw,150px)}
+  .head h2.jp-title{font-size:clamp(32px,5vw,52px);font-weight:900;line-height:1.2}
+  footer{background:var(--ink);color:#888;text-align:center;font-size:12px;padding:24px;border-top:1px solid #333}
+  .back{display:inline-block;margin-bottom:24px;font-weight:700;text-decoration:none;color:var(--sub)}
+  .back:hover{color:var(--accent)}
+  h1{font-size:clamp(30px,5vw,48px);font-weight:900;line-height:1.25}
+  h1.hand-h1 img{display:block;height:clamp(46px,7vw,78px);width:auto;max-width:100%;margin:4px 0 6px}
+  .lead{font-weight:700;color:var(--sub);margin:10px 0 22px}
+  .mem-foot{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap}
+  /* ヘルメット記憶ゲーム */
+  .kk-sec{padding-top:14px}
+  .kk-top{display:flex;align-items:center;gap:6px 20px;flex-wrap:wrap}
+  .kk-top .back{margin:0}
+  .kk-top h1{font-size:clamp(20px,3.4vw,34px)}
+  .kk-mode{display:flex;gap:8px;margin-left:auto}
+  .kk-mode button{font:700 14px "Zen Kaku Gothic New",sans-serif;color:inherit;background:transparent;border:2px solid var(--line);border-radius:999px;padding:5px 16px;cursor:pointer;white-space:nowrap}
+  .kk-mode button[aria-pressed=true]{background:var(--ink);color:#fff}
+  .kk-sec .lead{font-size:14px;line-height:1.5;margin:6px 0 10px}
+  .kk-box{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px 12px}
+  .kk-stat{display:flex;gap:4px 20px;flex-wrap:wrap;align-items:center;font-weight:700;font-size:14px;color:var(--sub)}
+  .kk-stat b{color:var(--ink);font-family:"Archivo Black";font-weight:400;font-size:18px;margin:0 2px}
+  .kk-again{margin-left:auto;transition:none;padding:4px 16px;font-size:14px}
+  .kk-again[disabled]{background:transparent;border-color:#cfc9bc;color:#b9b3a6}
+  .kk-msg{display:flex;align-items:center;justify-content:center;gap:14px;min-height:46px;font-weight:900;font-size:19px;line-height:1.3;text-align:center}
+  .kk-msg.good,.kk-msg.bad{color:var(--accent)}
+  .kk-msg .btn{padding:6px 18px}
+  .kk-area{display:grid;place-items:center;touch-action:manipulation}
+  .kk-area>[hidden]{display:none}
+  .kk-show{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#ece8df;border-radius:10px}
+  .kk-show img{width:min(78%,360px);height:min(72%,360px);object-fit:contain}
+  .kk-show b{font-size:26px;font-weight:900;line-height:1.5;height:1.5em}
+  .kk-area.noname .kk-show b,.kk-area.noname .kk-card span{display:none}   /* むずかしい・たいへん：名前を出さない */
+  .kk-grid{display:grid;justify-content:center}
+  .kk-card{position:relative;width:var(--s);height:var(--s);display:flex;flex-direction:column;align-items:center;padding:4px;background:#ece8df;border:2px solid var(--line);border-radius:9px;color:inherit;cursor:pointer;font:900 clamp(10px,calc(var(--s)*.14),18px)/1.25 "Zen Kaku Gothic New",sans-serif;white-space:nowrap;touch-action:manipulation}
+  .kk-card img{width:100%;flex:1;min-height:0;object-fit:contain}
+  @media(hover:hover){.kk-card:hover{background:#fff3cd}}
+  .kk-card i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font:normal 13px "Archivo Black"}
+  .kk-card.ok{background:#fff3cd;border-color:var(--accent)}
+  .kk-card.was{border-color:var(--accent)} .kk-card.was i{background:var(--ink)}
+  .kk-card.ng{background:#d9d4c8;animation:shake .35s} .kk-card.ng img{opacity:.45}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  @media(max-width:640px){.kk-sec{padding:8px 10px 60px} .kk-mode{width:100%;gap:6px} .kk-mode button{flex:1;padding:4px 0;font-size:13px} .kk-sec .lead{font-size:12px;margin:4px 0 6px} .kk-box{padding:7px} .kk-stat{font-size:12px;gap:2px 10px} .kk-again{padding:3px 10px;font-size:12px} .kk-stat b{font-size:15px} .kk-msg{font-size:16px;min-height:42px;gap:10px} .kk-msg.bad{font-size:14px} .kk-msg .btn{padding:6px 14px} .kk-card{padding:2px;border-radius:7px} .kk-card i{width:21px;height:21px;font-size:11px}}
+  .btn img.hl,.back img.hl{display:inline-block;height:24px;width:auto;vertical-align:middle}
+  .btn.ghost:hover img{filter:invert(1)}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a href="index.html" class="logo hand-logo"><img class="sub" src="images/lettering/art-studio-chipper-line-black.webp" alt="アートスタジオチッパー" width="2407" height="290"><img src="images/lettering/helmet-yasan-kana-black.webp" alt="ヘルメットやさん" width="1048" height="139"></a>
+    <nav>
+      <a href="index.html#works" class="hand-nav"><img src="images/lettering/helmet-black.webp" alt="ヘルメット" width="822" height="168"></a>
+      <a href="index.html#game" class="hand-nav"><img src="images/lettering/game-corner-black.webp" alt="ゲームコーナー" width="954" height="182"></a>
+    </nav>
+  </div>
+</header>
+
+<section class="kk-sec">
+  <div class="kk-top"><a class="back" href="index.html#game" aria-label="ゲームコーナーにもどる">← <img class="hl" src="images/lettering/modoru-black.webp" alt="" width="344" height="180"></a>
+    <h1>ヘルメット記憶ゲーム</h1>
+    <div class="kk-mode" id="kkMode" role="group" aria-label="むずかしさ">
+      <button type="button" data-m="easy">やさしい</button>
+      <button type="button" data-m="hard">むずかしい</button>
+      <button type="button" data-m="max">たいへん</button>
+    </div></div>
+  <p class="lead">ヘルメットがパッパッパと出てくるよ。出てきた順番におぼえて、同じ順番でえらんでね！</p>
+  <div class="kk-box">
+    <div class="kk-stat"><span>レベル <b id="kkLevel">1</b></span><span>写真 <b id="kkCount">3</b>枚</span><span>ベスト レベル<b id="kkBest">0</b></span><button class="btn kk-again" id="kkAgain" type="button" disabled>もう一回見る</button></div>
+    <p class="kk-msg" id="kkMsg" role="status"></p>
+    <div class="kk-area" id="kkArea">
+      <div class="kk-start" id="kkStart"><button class="btn" id="kkGo" type="button">スタート</button></div>
+      <div class="kk-show" id="kkShow" hidden><img id="kkImg" alt=""><b id="kkName"></b></div>
+      <div class="kk-grid" id="kkGrid" hidden></div>
+    </div>
+  </div>
+  <div class="mem-foot">
+    <a class="btn" href="index.html#works">ヘルメットを見る →</a>
+    <a class="btn ghost" href="index.html#game" aria-label="ゲームコーナーにもどる"><img class="hl" src="images/lettering/modoru-black.webp" alt="" width="344" height="180"></a>
+  </div>
+</section>
+
+<footer>© <span id="y"></span> ART STUDIO CHIPPER</footer>
+
+<script>
+  // ===== ヘルメット記憶ゲーム =====
+  (function(){
+    const $ = id => document.getElementById(id);
+    const HELMETS = "ほし あおまん らぶ りんご やま あられ たかし たろう わらび ふらの れもん ぷーる きみ もも ぜり ぶどう ありた そら よる"
+      .split(" ").map((name,i) => ({ name, src: `images/helmet/s/${String(i+1).padStart(2,"0")}-1.webp` }));
+    // モード：n＝最初の写真の枚数、up＝何レベルごとに1枚ふえるか、ms＝最初の表示時間（ミリ秒）、cut＝1レベルで短くなる分、min＝いちばん短い時間、
+    //         c＝最初にならぶヘルメットの数、cup＝1レベルでふえる数
+    const MODES = {
+      easy: { n:3, up:3, ms:1200, cut:50, min:500, c:6,  cup:.5 },
+      hard: { n:4, up:2, ms:800,  cut:60, min:250, c:9,  cup:1 },
+      max:  { n:5, up:1, ms:500,  cut:40, min:180, c:19, cup:0 }
+    };
+    let mode = "easy", run = 0;                    // run は、途中でモードを変えたときに前の回を止めるための番号
+    const rule = lv => { const m = MODES[mode]; return {
+      count: Math.min(m.n + Math.floor((lv-1)/m.up), HELMETS.length),
+      ms: Math.max(m.min, m.ms - m.cut*(lv-1)),
+      choices: Math.min(HELMETS.length, m.c + Math.floor((lv-1)*m.cup))
+    }; };
+    const GAP = 180;                               // 写真と写真のあいだ（ミリ秒）
+    const shuffle = a => { for (let i=a.length-1; i>0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const area = $("kkArea"), grid = $("kkGrid"), msg = $("kkMsg");
+    let level = 1, answer = [], picked = 0, busy = true;
+    let best = 0;                                  // ベストはモードごと
+
+    const view = name => ["kkStart","kkShow","kkGrid"].forEach(id => $(id).hidden = id !== name);
+    function say(text, mark){ msg.textContent = text; msg.className = "kk-msg" + (mark ? " " + mark : ""); }
+
+    // 写真を先に全部読みこむ（途中で写真が出ないのをふせぐ）
+    const loaded = Promise.all(HELMETS.map(h => new Promise(ok => { const im = h.im = new Image(); im.onload = im.onerror = ok; im.src = h.src; })));
+
+    async function play(){
+      busy = true; picked = 0; const my = ++run; $("kkAgain").disabled = true;
+      const r = rule(level), all = shuffle([...HELMETS]);
+      answer = all.slice(0, r.count);
+      const choices = shuffle(all.slice(0, Math.max(r.choices, r.count)));
+      $("kkLevel").textContent = level; $("kkCount").textContent = r.count;
+      say(`レベル${level}　よく見ててね…`);
+      if (!await flash(r.ms, my)) return;
+      grid.replaceChildren(...choices.map(h => {
+        const b = document.createElement("button"), im = document.createElement("img"), s = document.createElement("span");
+        b.type = "button"; b.className = "kk-card"; im.src = h.src; im.alt = ""; s.textContent = h.name;
+        b.append(im, s); b.onclick = () => pick(b, h); h.btn = b;
+        return b;
+      }));
+      view("kkGrid"); fit(); ask(); busy = false;
+      $("kkAgain").disabled = false;               // 「もう一回見る」は1レベルに1回だけ
+    }
+    // 写真を順番に見せる。途中で止められたら false
+    async function flash(ms, my){
+      const im = $("kkImg"), nm = $("kkName"), hide = () => { im.style.visibility = "hidden"; nm.textContent = ""; };
+      hide(); view("kkShow");
+      await loaded; await wait(1000); if (my !== run) return false;
+      for (const h of answer){
+        im.src = h.src; im.style.visibility = ""; nm.textContent = h.name;
+        await wait(ms); if (my !== run) return false;
+        hide();
+        await wait(GAP); if (my !== run) return false;
+      }
+      return true;
+    }
+    $("kkAgain").onclick = async () => {
+      if (busy) return;
+      busy = true; $("kkAgain").disabled = true; say("もう一回だけ流すよ…");
+      if (!await flash(rule(level).ms, run)) return;
+      view("kkGrid"); ask(); busy = false;         // えらんだ所までは、そのまま続きから
+    };
+    const ask = () => say(`${picked + 1}番目に出てきたのは？（${picked}／${answer.length}）`);
+    const badge = (b, n) => { const i = document.createElement("i"); i.textContent = n; b.append(i); };
+
+    async function pick(b, h){
+      if (busy || b.classList.contains("ok")) return;
+      if (h !== answer[picked]) return miss(b);
+      picked++; b.classList.add("ok"); badge(b, picked);
+      if (picked < answer.length) return ask();
+      busy = true; $("kkAgain").disabled = true;
+      if (level > best){ best = level; localStorage.setItem("kiokuBest-" + mode, best); $("kkBest").textContent = best; }
+      say(`せいかい！ レベル${level}クリア！`, "good");
+      const my = run; await wait(900);
+      if (my !== run) return;
+      level++; ready();                            // 次のレベルは、スタートを押してから
+    }
+    function miss(b){
+      busy = true; $("kkAgain").disabled = true; b.classList.add("ng");
+      // 正しい順番を見せる
+      answer.forEach((h,i) => { if (i >= picked){ h.btn.classList.add("was"); badge(h.btn, i+1); } });
+      say(level > 1 ? `ざんねん！ レベル${level-1}までクリア` : "ざんねん！", "bad");
+      const again = document.createElement("button");
+      again.type = "button"; again.className = "btn"; again.setAttribute("aria-label", "もう一回");
+      again.innerHTML = `<img class="hl" src="images/lettering/mou-ikkai-white.webp" alt="" width="628" height="180">`;
+      again.onclick = start; msg.append(again);
+    }
+    function start(){ level = 1; play(); }
+    // スタートボタンの画面
+    function ready(){
+      $("kkLevel").textContent = level; $("kkCount").textContent = rule(level).count;
+      $("kkGo").textContent = level > 1 ? `レベル${level} スタート` : "スタート";
+      view("kkStart");
+    }
+    $("kkGo").onclick = play;
+    function setMode(m){
+      area.classList.toggle("noname", m !== "easy");
+      mode = m; run++; busy = true; level = 1; $("kkAgain").disabled = true;
+      $("kkMode").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
+      best = parseInt(localStorage.getItem("kiokuBest-" + m) || "0", 10) || 0;
+      $("kkBest").textContent = best; ready();
+      say("じゅんびができたら、スタートをおしてね");
+    }
+    $("kkMode").onclick = e => { const b = e.target.closest("button"); if (b && b.dataset.m !== mode) setMode(b.dataset.m); };
+
+    // 1画面におさめる：残りの高さから、ゲームの高さとカードの大きさを決める
+    function fit(){
+      const small = innerWidth <= 640, g = small ? 5 : 8;
+      const H = Math.max(260, Math.min(560, innerHeight - (area.getBoundingClientRect().top + scrollY) - (small ? 14 : 26)));
+      area.style.height = H + "px";
+      const n = grid.children.length, W = area.clientWidth;
+      if (!n) return;
+      let best = { s: 0 };
+      for (let cols = 2; cols <= n; cols++){
+        const rows = Math.ceil(n / cols), s = Math.min(170, Math.floor(Math.min((W - g*(cols-1)) / cols, (H - g*(rows-1)) / rows)));
+        if (s > best.s) best = { s, cols };
+      }
+      grid.style.gap = g + "px"; grid.style.setProperty("--s", best.s + "px");
+      grid.style.gridTemplateColumns = `repeat(${best.cols}, ${best.s}px)`;
+    }
+    let lastW = innerWidth;
+    addEventListener("resize", () => {
+      if (innerWidth === lastW && matchMedia("(pointer:coarse)").matches) return;   // スマホのアドレスバーの出入りでは変えない
+      lastW = innerWidth; fit();
+    });
+    setMode("easy"); fit(); document.fonts.ready.then(fit);
+    window.__kioku = { rule, get answer(){ return answer; }, get busy(){ return busy; }, get level(){ return level; } };
+  })();
+  document.getElementById("y").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

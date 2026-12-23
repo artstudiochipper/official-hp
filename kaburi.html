@@ -70,6 +70,10 @@
   .kg-stage canvas{display:block;width:100%;height:100%}
   .kg-over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:rgba(255,253,248,.88)}
   .kg-over[hidden]{display:none}
+  /* スマホ：プレイ中はゲーム画面の中にもポイントを出す */
+  .kg-hud{display:none;position:absolute;top:8px;left:10px;align-items:center;gap:6px;pointer-events:none;font-weight:900;font-size:16px;line-height:1;text-shadow:0 0 4px #fffdf8,0 0 4px #fffdf8,0 0 4px #fffdf8}
+  .kg-hud b{font-family:"Archivo Black";font-weight:400;font-size:32px}
+  @media(max-width:640px),(pointer:coarse){.kg-over[hidden] + .kg-hud{display:flex}}
   .kg-msg{font-weight:900;font-size:18px;line-height:1.6}
   .kg-msg b{font-family:"Archivo Black";font-size:40px;display:block;color:var(--accent)}
   .kg-how{font-size:13px;color:var(--sub);font-weight:700}
@@ -128,6 +132,7 @@
         </form>
         <button class="btn" id="kgStart" type="button">スタート</button>
       </div>
+      <div class="kg-hud" aria-hidden="true"><span>あめ <b id="kgHud">0</b>p</span></div>
     </div>
     <div class="kg-rank">
       <h2>あめポイント ランキング <small id="kgRankNote"></small></h2>
@@ -147,7 +152,7 @@
   (function(){
     const stage = document.getElementById("kgStage"), cv = document.getElementById("kg"), ctx = cv.getContext("2d");
     const over = document.getElementById("kgOver"), msg = document.getElementById("kgMsg"), startBtn = document.getElementById("kgStart");
-    const $pts = document.getElementById("kgPts"), $best = document.getElementById("kgBest"), $spd = document.getElementById("kgSpd");
+    const $pts = document.getElementById("kgPts"), $hud = document.getElementById("kgHud"), $best = document.getElementById("kgBest"), $spd = document.getElementById("kgSpd");
     const SPEED0 = 150, SPEEDUP = 15, SPEEDMAX = 3, BOOST = 3;   // 足の速さ（1秒に何ドット）、あめ1こで上がる分、最大段階、もとに戻るまでの秒数
     const W = 360, H = 540;                       // ゲームの中の大きさ（表示はこれを拡大縮小）
     const COLORS = ["yellow","pink","blue","green","red","sky","purple"];
@@ -299,7 +304,7 @@
       updateHud();
     }
     function updateHud(){
-      $pts.textContent = pts; $spd.textContent = spd;
+      $pts.textContent = $hud.textContent = pts; $spd.textContent = spd;
     }
 
     // 降ってくるもの
