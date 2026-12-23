@@ -61,13 +61,21 @@
   .btn[disabled]{background:#bbb;border-color:#bbb;cursor:not-allowed}
 
   /* イラストのパレード（右から左へ流れる） */
-  .parade{position:relative;height:170px;overflow:hidden;margin:10px 0}
+  /* 来場者カウンター：流れてくるおじぞうさんのふきだし */
+  .visit{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}   /* 読み上げ用（目には見えない） */
+  .fuki{position:absolute;left:50%;bottom:calc(100% + 13px);z-index:2;translate:-50% 0;white-space:nowrap;padding:4px 18px 5px;background:var(--card);border:2.5px solid var(--line);border-radius:26px 20px 28px 18px/20px 26px 18px 28px;font-weight:900;font-size:16px;line-height:1.35;animation:talk 1.1s ease-in-out infinite alternate}
+  .fuki b{font-family:"Gochi Hand",cursive;font-weight:400;font-size:1.75em;line-height:1;margin:0 5px;color:var(--accent);vertical-align:-.06em}
+  .fuki::after{content:"";position:absolute;left:50%;bottom:-9px;width:13px;height:13px;margin-left:-7px;background:var(--card);border:solid var(--line);border-width:0 2.5px 2.5px 0;transform:rotate(38deg) skew(12deg,12deg)}
+  @keyframes talk{0%{transform:rotate(-1deg)}100%{transform:rotate(1.2deg) translateY(-2px)}}
+  @media(max-width:640px){.fuki{font-size:13px;padding:2px 14px 3px;border-width:2px;bottom:calc(100% + 10px)} .fuki::after{border-width:0 2px 2px 0;bottom:-8px;width:11px;height:11px}}
+  @media(prefers-reduced-motion:reduce){.fuki{animation:none}}
+  .parade{position:relative;height:184px;overflow:hidden;margin:10px 0}
   .parade .pi{position:absolute;left:0;bottom:10px;will-change:transform}
   .parade .pi img{display:block;height:100%;width:auto;animation:var(--mv) var(--d) ease-in-out var(--dl) infinite alternate}
   @keyframes hop{0%{transform:translateY(0) rotate(-2deg)}100%{transform:translateY(-8px) rotate(2deg)}}
   @keyframes sway{0%{transform:rotate(-3deg)}100%{transform:rotate(3deg)}}
   @keyframes fly{0%{transform:translateY(-10px) rotate(-4deg)}100%{transform:translateY(12px) rotate(5deg)}}
-  @media(max-width:640px){.parade{height:120px}}
+  @media(max-width:640px){.parade{height:138px}}
   .about .sign{margin-top:22px;display:flex;justify-content:flex-end;align-items:center;gap:8px 20px;flex-wrap:wrap}
   .about .sign img{height:24px;width:auto} .about .sign img.nm{height:38px}
 
@@ -291,6 +299,8 @@
 </div>
 
 <div class="parade" id="parade" aria-hidden="true"></div>
+
+<p class="visit" id="visit"></p>
 
 <section id="works">
   <div class="head"><h2 class="hand big"><img src="images/lettering/ojizo-helmet-black.webp" alt="おじぞうさんヘルメット" width="1000" height="425"></h2><p>ヘルメット一覧</p></div>
@@ -616,6 +626,28 @@
     if (window.amidaRefresh) window.amidaRefresh();
   }).catch(() => {});
 
+  // ===== 来場者カウンター（受け口は tools/kaburi-ranking.gs）。同じ端末は1日1回だけ数える =====
+  let visitNo = 0;
+  (async function(){
+    const URL_ = "https://script.google.com/macros/s/AKfycbzdOliUJb_o6lkD-AFK3tkf4kvxAsEsT9B14QVAWCLRqfxFSNiIBSj8zpL1RbQxUYU/exec";
+    const today = new Date().toLocaleDateString("sv"), KEY = "visit";
+    let mine = null;
+    try { mine = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    let n = mine && mine.day === today ? mine.n : 0;
+    if (!n){
+      try {
+        const local = location.protocol === "file:";      // 手元のプレビューでは数えない
+        const d = await (await (local ? fetch(URL_ + "?game=visit") : fetch(URL_, { method: "POST", body: JSON.stringify({ game: "visit" }) }))).json();
+        if (!d.ok || d.game !== "visit" || !(d.n >= 0)) return;
+        n = d.n;
+        if (!local) localStorage.setItem(KEY, JSON.stringify({ day: today, n }));
+      } catch (e) { return; }                             // 読めないときは出さない
+    }
+    if (!n) return;
+    document.getElementById("visit").textContent = `あなたは${n}人めの来場者です`;
+    visitNo = n; if (window.paradeSay) paradeSay();       // おじぞうさんがしゃべる
+  })();
+
   // contact
   const cb = document.getElementById("contactBtns");
   cb.innerHTML = `<a class="btn" href="mailto:${SHOP.email}">メールで問い合わせる</a>`
@@ -644,6 +676,34 @@
     const picker = list => () => { const c = list.filter(it => !onScreen.has(it.f)); return c.length ? c[Math.floor(Math.random()*c.length)] : null; };
     const nextG = picker(GROUND), nextS = picker(SKY);
 
+    // 「あなたは○人めの来場者です」のふきだし。しゃべるのは一度に1体だけ
+    const walkers = new Set();
+    let talker = null;
+    function bubble(){
+      const f = document.createElement("div"), b = document.createElement("b");
+      f.className = "fuki"; b.textContent = visitNo;
+      f.append("あなたは", b, "人めの来場者です");
+      return f;
+    }
+    function talk(o){
+      talker = o;
+      const f = bubble(); o.d.append(f);
+      // ふきだしが左右の端で急に出たり消えたりしないように、流れる道のりをのばす（速さは同じ）
+      const ext = Math.max(0, Math.ceil((f.offsetWidth - o.w)/2) + 8);
+      const t = o.a.currentTime;
+      o.a.effect.setKeyframes([{transform:`translateX(${o.W}px)`},{transform:`translateX(${-o.w - ext}px)`}]);
+      o.a.effect.updateTiming({duration:(o.W + o.w + ext) / o.speed * 1000});
+      o.a.currentTime = t;
+    }
+    window.paradeSay = () => {
+      if (!visitNo || talker) return;
+      if (reduce){ const f = bubble(); f.style.bottom = "auto"; f.style.top = "8px"; f.style.left = "50%"; box.append(f); talker = f; return; }
+      // いま画面にいる中で、まだ右のほうにいて長く見えるおじぞうさん
+      const x = o => o.W - o.a.currentTime / 1000 * o.speed;
+      const c = [...walkers].filter(o => x(o) > o.W * .45).sort((a,b) => x(a) - x(b))[0];
+      if (c) talk(c);
+    };
+
     function spawn(it, sky, startAt){
       const H = box.clientHeight, W = box.clientWidth;
       const h = Math.round(H * it.h * rnd(.85,1.12)), w = Math.round(h * SIZE[it.f][0] / SIZE[it.f][1]);
@@ -661,7 +721,9 @@
       const a = d.animate([{transform:`translateX(${W}px)`},{transform:`translateX(${-w}px)`}], {duration:dur, easing:"linear"});
       if (startAt) a.currentTime = startAt * dur;
       onScreen.add(it.f);
-      a.onfinish = () => { d.remove(); onScreen.delete(it.f); };
+      const o = {d, a, w, W, speed};
+      a.onfinish = () => { d.remove(); onScreen.delete(it.f); walkers.delete(o); if (talker === o){ talker = null; paradeSay(); } };
+      if (!sky){ walkers.add(o); if (visitNo && !talker && !startAt) talk(o); }
       if (document.hidden) a.pause();
       return {w, speed};
     }
@@ -698,10 +760,10 @@
     if (reduce){
       // 動きを減らす設定の人には、止まった絵を並べるだけ
       GROUND.forEach(it => { const im = document.createElement("img"); im.src = P+it.f+".webp"; im.alt=""; im.style.cssText = `height:${Math.round(box.clientHeight*it.h)}px;margin:0 14px;vertical-align:bottom`; box.appendChild(im); });
-      box.style.whiteSpace = "nowrap"; return;
+      box.style.whiteSpace = "nowrap"; paradeSay(); return;
     }
     document.addEventListener("visibilitychange", () => box.getAnimations({subtree:true}).forEach(a => document.hidden ? a.pause() : a.play()));
-    lane(nextG, false);
+    lane(nextG, false); paradeSay();
     setTimeout(() => lane(nextS, true), 1500);
   })();
 

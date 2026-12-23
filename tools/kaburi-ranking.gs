@@ -1,5 +1,5 @@
 /**
- * ゲームのランキングの受け口（ヘルメットかぶりゲーム＝あめポイント／ヘルメット神経衰弱＝時間）
+ * ゲームのランキング（ヘルメットかぶりゲーム＝あめポイント／ヘルメット神経衰弱＝時間）と、来場者カウンターの受け口
  * 使い方：
  *  1. script.google.com で新しいプロジェクトを作り、これを全部貼り付けて保存
  *  2. 関数「setup」を実行して許可 → 記録用のスプレッドシートができ、実行ログに URL が出ます
@@ -14,6 +14,7 @@ const NAME_MAX = 8;
 
 // 神経衰弱はむずかしさごとにシートを分ける（memory＝やさしい6組、normal＝むずかしい10組、hard＝たいへん19組）
 const MEMORY = { 'memory': '神経衰弱', 'memory-normal': '神経衰弱 10組', 'memory-hard': '神経衰弱 19組' };
+const VISIT_SHEET = '来場者';                     // 来場者カウンター。B1 の数字を書きかえると、その続きから数える
 const isMem_ = game => Object.prototype.hasOwnProperty.call(MEMORY, game);
 
 function setup() {
@@ -34,7 +35,7 @@ function book_() {
 // ゲームごとに記録するシートを分ける
 function sheet_(game) {
   const ss = book_();
-  if (!isMem_(game)) return ss.getSheets().filter(s => !Object.values(MEMORY).includes(s.getName()))[0];
+  if (!isMem_(game)) return ss.getSheets().filter(s => s.getName() !== VISIT_SHEET && !Object.values(MEMORY).includes(s.getName()))[0];
   let sh = ss.getSheetByName(MEMORY[game]);
   if (!sh) {
     sh = ss.insertSheet(MEMORY[game], ss.getSheets().length);
@@ -62,7 +63,25 @@ function cleanName_(v) {
   return Array.from(s).slice(0, NAME_MAX).join('');
 }
 
+// 来場者カウンター：add が 1 なら1人ふやす。0 なら今の人数を見るだけ
+function visit_(add) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(10000)) return json_({ ok: false, error: 'busy' });
+  try {
+    const ss = book_();
+    let sh = ss.getSheetByName(VISIT_SHEET);
+    if (!sh) {
+      sh = ss.insertSheet(VISIT_SHEET, ss.getSheets().length);
+      sh.appendRow(['来場者の数', 0]);
+    }
+    const cell = sh.getRange(1, 2), n = Math.max(0, Math.floor(Number(cell.getValue())) || 0) + add;
+    if (add) { cell.setValue(n); SpreadsheetApp.flush(); }
+    return json_({ ok: true, game: 'visit', n: n });
+  } finally { lock.releaseLock(); }
+}
+
 function doGet(e) {
+  if (e && e.parameter && e.parameter.game === 'visit') return visit_(0);
   const game = e && e.parameter && isMem_(e.parameter.game) ? e.parameter.game : 'kaburi';
   return json_({ ok: true, game: game, list: public_(all_(sheet_(game), game), game) });
 }
@@ -71,6 +90,7 @@ function doPost(e) {
   let d;
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad' }); }
   if (!d) return json_({ ok: false, error: 'bad' });
+  if (d.game === 'visit') return visit_(1);
   const game = isMem_(d.game) ? d.game : 'kaburi';
   const name = cleanName_(d.name), id = String(d.id || '');
   if (!name) return json_({ ok: false, error: 'name' });
