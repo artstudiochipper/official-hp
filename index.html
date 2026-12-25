@@ -228,6 +228,16 @@
   .info h3 .no,#mTitle .no{flex:none;display:grid;place-items:center;width:34px;height:34px;border:2px solid var(--line);border-radius:50%;font-size:16px;background:#fff}
   .info h3 .nm small,#mTitle .nm small{display:block;font-size:12px;font-weight:700;color:var(--sub);line-height:1.3}
   .info h3 .nm{line-height:1.3} #mTitle .no{width:46px;height:46px;font-size:21px}
+  /* PC：ヘルメット一覧は5列。値段は名前の下の段 */
+  @media(min-width:1000px){
+    .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+    .card .ph{aspect-ratio:8/7}
+    .card .ph img{padding:9% 3% 3%}
+    .card .ph img.badge-hand{top:5px;left:5px;width:46px;padding:0}
+    .card .info{display:block;padding:9px 12px 8px}
+    .info h3 .nm{white-space:nowrap}
+    .card .price{display:block;text-align:right;line-height:1.3;margin-top:2px}
+  }
   /* スマホ：ヘルメット一覧は3列 */
   @media(max-width:640px){
     #works{padding-left:12px;padding-right:12px}
